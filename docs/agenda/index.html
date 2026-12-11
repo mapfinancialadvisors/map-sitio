@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+<style>
+body { margin: 0; background: #06101d; }
+.map-agenda-reservas {
+  width: min(1080px, calc(100% - 24px));
+  margin: 0 auto;
+  padding: 20px 0;
+  text-align: center;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+.map-agenda-reservas iframe { display: block; width: 100%; min-height: 760px; border: 0; }
+.map-agenda-reservas a { color: #8fd0ff; }
+</style>
+</head>
+<body>
+<style>
+  body:has(> #map-agenda-header) {
+    margin: 0;
+  }
+
+  #map-agenda-header,
+  #map-agenda-header * {
+    box-sizing: border-box;
+  }
+
+  #map-agenda-header {
+    --map-navy: #173862;
+    --map-ivory: var(--map-identidad-fondo);
+    --map-ivory-border: var(--map-identidad-borde);
+    position: relative;
+    z-index: 1000;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body > #map-agenda-header {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #map-agenda-header a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #map-agenda-header .map-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  #map-agenda-header .map-header {
+    width: 100%;
+    border-bottom: 1px solid var(--map-ivory-border);
+    background: var(--map-ivory);
+  }
+
+  #map-agenda-header .map-header-inner {
+    display: grid;
+    min-height: 96px;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+
+  #map-agenda-header .map-logo-link {
+    display: inline-flex;
+    width: 106px;
+    align-items: center;
+  }
+
+  #map-agenda-header .map-logo-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #map-agenda-header .map-desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  #map-agenda-header .map-desktop-nav a {
+    position: relative;
+    padding: 10px 0;
+    color: var(--map-navy);
+    font-size: 16px;
+    font-weight: 550;
+  }
+
+  #map-agenda-header .map-desktop-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  #map-agenda-header .map-desktop-nav a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 980px) {
+    #map-agenda-header .map-container {
+      width: min(calc(100% - 36px), 760px);
+    }
+
+    #map-agenda-header .map-header-inner {
+      min-height: 88px;
+      grid-template-columns: 126px 1fr;
+      gap: 28px;
+    }
+
+    #map-agenda-header .map-logo-link {
+      width: 96px;
+    }
+
+    #map-agenda-header .map-desktop-nav {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #map-agenda-header .map-container {
+      width: min(calc(100% - 28px), 560px);
+    }
+
+    #map-agenda-header .map-header-inner {
+      min-height: 80px;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+    }
+
+    #map-agenda-header .map-logo-link {
+      width: 84px;
+    }
+
+    #map-agenda-header .map-desktop-nav a {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<div id="map-agenda-header">
+  <header class="map-header">
+    <div class="map-container map-header-inner">
+      <a
+        class="map-logo-link"
+        href="../inicio/"
+        aria-label="Ir al inicio de MAP Financial Advisors"
+      >
+        <img
+          src="../assets/map-logo-web.webp"
+          alt="MAP Financial Advisors"
+          width="600"
+          height="453"
+        >
+      </a>
+
+      <nav class="map-desktop-nav" aria-label="Navegación principal">
+        <a href="../inicio/">Inicio</a>
+      </nav>
+    </div>
+  </header>
+</div>
+<main class="map-agenda-reservas" aria-label="Agenda de asesorías">
+  <iframe id="map-calendario-agenda" title="Diagnóstico Patrimonial Gratuito" src="https://api.leadconnectorhq.com/widget/booking/Pah4CMpJWwhssQLF72xm"></iframe>
+  <p><a href="https://api.leadconnectorhq.com/widget/booking/Pah4CMpJWwhssQLF72xm" target="_blank" rel="noopener">Abrir calendario en otra pestaña</a></p>
+</main>
+<script src="https://link.ghlespanol.com/js/form_embed.js" defer></script>
+<style>
+  body:has(> #map-agenda-footer) {
+    margin: 0;
+  }
+
+  #map-agenda-footer,
+  #map-agenda-footer * {
+    box-sizing: border-box;
+  }
+
+  #map-agenda-footer {
+    --map-navy: #173862;
+    --map-ivory: var(--map-identidad-fondo);
+    --map-ivory-border: var(--map-identidad-borde);
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body > #map-agenda-footer {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #map-agenda-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #map-agenda-footer a:hover {
+    text-decoration: underline;
+  }
+
+  #map-agenda-footer .map-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  #map-agenda-footer .map-footer {
+    padding: 10px 0 8px;
+    background: var(--map-ivory);
+    color: var(--map-navy);
+    border-top: 1px solid var(--map-ivory-border);
+  }
+
+  #map-agenda-footer .map-footer-minimal-main {
+    min-height: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 28px;
+    align-items: center;
+  }
+
+  #map-agenda-footer .map-footer-minimal-logo {
+    display: block;
+    width: 60px;
+    max-width: 100%;
+    height: auto;
+  }
+
+  #map-agenda-footer .map-footer-minimal-domain {
+    grid-column: 3;
+    justify-self: end;
+    color: var(--map-navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  #map-agenda-footer .map-footer-minimal-main::after {
+    content: "";
+    grid-column: 2;
+  }
+
+  #map-agenda-footer .map-footer-minimal-bottom {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 5px;
+    padding-top: 6px;
+    border-top: 1px solid var(--map-ivory-border);
+    color: #334155;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  #map-agenda-footer .map-footer-minimal-legal-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    justify-self: end;
+    text-align: right;
+  }
+
+  #map-agenda-footer .map-footer-minimal-legal-right a {
+    color: var(--map-navy);
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 980px) {
+    #map-agenda-footer .map-container {
+      width: min(calc(100% - 36px), 760px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    #map-agenda-footer .map-container {
+      width: min(calc(100% - 28px), 560px);
+    }
+
+    #map-agenda-footer .map-footer-minimal-bottom {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    #map-agenda-footer .map-footer-minimal-legal-right {
+      justify-self: start;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+  }
+</style>
+
+<div id="map-agenda-footer">
+  <footer class="map-footer">
+    <div class="map-container">
+      <div class="map-footer-minimal-main">
+        <a
+          href="../inicio/"
+          aria-label="Ir al inicio de MAP Financial Advisors"
+        >
+          <img
+            src="../assets/map-logo-web.webp"
+            alt="MAP Financial Advisors"
+            class="map-footer-minimal-logo"
+            width="600"
+            height="453"
+          >
+        </a>
+
+        <a
+          class="map-footer-minimal-domain"
+          href="../inicio/"
+        >
+          mapfinancialadvisors.com
+        </a>
+      </div>
+
+      <div class="map-footer-minimal-bottom">
+        <span>© <span data-map-agenda-current-year></span> MAP Financial Advisors.</span>
+        <span class="map-footer-minimal-legal-right">
+          <span>Contenido educativo e informativo. No sustituye una asesoría financiera personalizada.</span>
+          <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    document
+      .querySelectorAll("#map-agenda-footer [data-map-agenda-current-year]")
+      .forEach(function (element) {
+        element.textContent = new Date().getFullYear();
+      });
+  })();
+</script>
+</body>
+</html>

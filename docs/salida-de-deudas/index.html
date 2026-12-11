@@ -1,0 +1,2378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salida de Deudas | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<style>
+  /* =========================================================
+     MAP FINANCIAL ADVISORS
+     PÁGINA EXPLICATIVA — SALIDA DE DEUDAS
+  ========================================================== */
+
+  body:has(> #map-debt-page),
+  body:has(#preview-container .custom-code-container > #map-debt-page) {
+    margin: 0;
+  }
+
+  /* Contenedores del bloque Salida de Deudas en GHL. */
+  #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #map-debt-page) {
+    padding: 0;
+  }
+
+  #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #map-debt-page) > .inner {
+    width: 100%;
+    max-width: none;
+  }
+
+  body > #map-debt-page,
+  #preview-container .custom-code-container > #map-debt-page {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  #map-debt-page,
+  #map-debt-page * {
+    box-sizing: border-box;
+  }
+
+  #map-debt-page {
+    --map-navy: #173862;
+    --map-ivory: var(--map-identidad-fondo);
+    --map-ivory-border: var(--map-identidad-borde);
+    --map-header-height: 96px;
+    --map-navy-dark: #0d2748;
+    --map-navy-deep: #081a31;
+    --map-gold: #d9a441;
+    --map-gold-light: #efd28c;
+    --map-cream: #f4f0ed;
+    --map-cream-light: #faf8f6;
+    --map-white: #ffffff;
+    --map-ink: #102039;
+    --map-text: #34445a;
+    --map-muted: #69778a;
+    --map-border: rgba(23, 56, 98, 0.14);
+    --map-shadow: 0 24px 60px rgba(16, 32, 57, 0.13);
+    --map-green: #1f7a5a;
+
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    overflow-x: clip;
+    background: var(--map-white);
+    color: var(--map-text);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #map-debt-page img {
+    display: block;
+    max-width: 100%;
+  }
+
+  #map-debt-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #map-debt-page button,
+  #map-debt-page a {
+    font-family: inherit;
+  }
+
+  #map-debt-page .map-debt-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  #map-debt-page .map-debt-section {
+    padding: 96px 0;
+  }
+
+  #map-debt-page .map-debt-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--map-gold);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #map-debt-page .map-debt-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  #map-debt-page .map-debt-heading {
+    max-width: 860px;
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(43px, 5.4vw, 70px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+
+  #map-debt-page .map-debt-heading-medium {
+    max-width: 860px;
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(35px, 4.3vw, 55px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  #map-debt-page .map-debt-lead {
+    max-width: 760px;
+    margin: 23px 0 0;
+    color: var(--map-text);
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.72;
+  }
+
+  #map-debt-page .map-debt-button {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 27px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--map-gold);
+    color: var(--map-ink);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  #map-debt-page .map-debt-button:hover {
+    transform: translateY(-2px);
+    background: var(--map-gold-light);
+    box-shadow: 0 14px 30px rgba(217, 164, 65, 0.25);
+  }
+
+  #map-debt-page .map-debt-button-outline {
+    border-color: rgba(23, 56, 98, 0.3);
+    background: transparent;
+    color: var(--map-navy);
+  }
+
+  #map-debt-page .map-debt-button-outline:hover {
+    border-color: var(--map-navy);
+    background: rgba(23, 56, 98, 0.05);
+    box-shadow: none;
+  }
+
+  #map-debt-page .map-debt-button-light {
+    border-color: rgba(255, 255, 255, 0.36);
+    background: transparent;
+    color: var(--map-white);
+  }
+
+  #map-debt-page .map-debt-button-light:hover {
+    border-color: var(--map-white);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+
+  /* =========================
+     HEADER
+  ========================== */
+
+  #map-debt-page .map-debt-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--map-ivory-border);
+    background: var(--map-ivory);
+  }
+
+  #map-debt-page .map-debt-header-inner {
+    display: grid;
+    min-height: var(--map-header-height);
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+
+  #map-debt-page .map-debt-logo {
+    display: inline-flex;
+    width: 106px;
+    align-items: center;
+  }
+
+  #map-debt-page .map-debt-logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  #map-debt-page .map-debt-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  #map-debt-page .map-debt-nav a {
+    position: relative;
+    padding: 10px 0;
+    color: var(--map-navy);
+    font-size: 16px;
+    font-weight: 550;
+  }
+
+  #map-debt-page .map-debt-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  #map-debt-page .map-debt-nav a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+
+  #map-debt-page .map-debt-header-button {
+    min-height: 54px;
+    padding: 14px 25px;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+
+  #map-debt-page .map-debt-mobile-toggle {
+    display: none;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 10px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--map-navy);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #map-debt-page .map-debt-hamburger {
+    display: grid;
+    width: 24px;
+    gap: 5px;
+  }
+
+  #map-debt-page .map-debt-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 10px;
+    background: currentColor;
+  }
+
+  #map-debt-page .map-debt-mobile-panel {
+    position: fixed;
+    z-index: 1600;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    visibility: hidden;
+    overflow-y: auto;
+    padding: 28px;
+    background: var(--map-navy);
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
+  }
+
+  #map-debt-page .map-debt-mobile-panel.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #map-debt-page .map-debt-mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #map-debt-page .map-debt-mobile-logo {
+    width: 125px;
+    height: auto;
+    padding: 6px;
+    border-radius: 6px;
+    background: var(--map-ivory);
+  }
+
+  #map-debt-page .map-debt-mobile-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #map-debt-page .map-debt-mobile-close {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.27);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--map-white);
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  #map-debt-page .map-debt-mobile-links {
+    display: grid;
+    align-content: center;
+    gap: 8px;
+  }
+
+  #map-debt-page .map-debt-mobile-links a {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    color: var(--map-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  #map-debt-page .map-debt-mobile-links a:hover {
+    color: var(--map-gold-light);
+  }
+
+  #map-debt-page .map-debt-mobile-bottom {
+    align-self: end;
+  }
+
+  #map-debt-page main [id] {
+    scroll-margin-top: calc(var(--map-header-height) + 8px);
+  }
+
+  /* =========================
+     HERO
+  ========================== */
+
+  #map-debt-page .map-debt-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 94px 0 82px;
+    background:
+      radial-gradient(
+        circle at 87% 14%,
+        rgba(217, 164, 65, 0.2),
+        transparent 27%
+      ),
+      linear-gradient(135deg, #f8f5f2 0%, #eee7df 100%);
+  }
+
+  #map-debt-page .map-debt-hero::before {
+    content: "";
+    position: absolute;
+    top: -185px;
+    right: -135px;
+    width: 510px;
+    height: 510px;
+    border: 1px solid rgba(23, 56, 98, 0.08);
+    border-radius: 50%;
+  }
+
+  #map-debt-page .map-debt-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(350px, 0.92fr);
+    align-items: center;
+    gap: 76px;
+  }
+
+  #map-debt-page .map-debt-step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 8px 13px;
+    border: 1px solid rgba(23, 56, 98, 0.16);
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.68);
+    color: var(--map-navy);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  #map-debt-page .map-debt-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--map-gold);
+  }
+
+  #map-debt-page .map-debt-hero strong {
+    color: var(--map-navy);
+  }
+
+  #map-debt-page[data-theme="dark"] .map-debt-hero .map-debt-heading strong {
+    color: #8FD0FF;
+  }
+
+  #map-debt-page .map-debt-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  #map-debt-page .map-debt-visual {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 20px;
+    background:
+      radial-gradient(
+        circle at 74% 18%,
+        rgba(217, 164, 65, 0.25),
+        transparent 28%
+      ),
+      var(--map-navy);
+    box-shadow: var(--map-shadow);
+  }
+
+  #map-debt-page .map-debt-visual::before {
+    content: "";
+    position: absolute;
+    top: -110px;
+    right: -85px;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(217, 164, 65, 0.34);
+    border-radius: 50%;
+  }
+
+  #map-debt-page .map-debt-visual-label {
+    position: relative;
+    z-index: 2;
+    color: var(--map-gold-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #map-debt-page .map-debt-visual h2 {
+    position: relative;
+    z-index: 2;
+    margin: 20px 0 0;
+    color: var(--map-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 37px;
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  #map-debt-page .map-debt-progress {
+    position: relative;
+    z-index: 2;
+    margin-top: 38px;
+  }
+
+  #map-debt-page .map-debt-progress-row {
+    display: grid;
+    margin-top: 18px;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+  }
+
+  #map-debt-page .map-debt-progress-row:first-child {
+    margin-top: 0;
+  }
+
+  #map-debt-page .map-debt-progress-bar {
+    grid-column: 1 / -1;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  #map-debt-page .map-debt-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      var(--map-gold),
+      var(--map-gold-light)
+    );
+  }
+
+  #map-debt-page .map-debt-progress-fill-one {
+    width: 100%;
+  }
+
+  #map-debt-page .map-debt-progress-fill-two {
+    width: 72%;
+  }
+
+  #map-debt-page .map-debt-progress-fill-three {
+    width: 43%;
+  }
+
+  #map-debt-page .map-debt-note {
+    position: relative;
+    z-index: 2;
+    margin-top: 29px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* =========================
+     FRANJA
+  ========================== */
+
+  #map-debt-page .map-debt-value-strip {
+    background: var(--map-navy-dark);
+  }
+
+  #map-debt-page .map-debt-value-grid {
+    display: grid;
+    min-height: 108px;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+  }
+
+  #map-debt-page .map-debt-value {
+    display: grid;
+    align-content: center;
+    padding: 25px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  #map-debt-page .map-debt-value:last-child {
+    border-right: 0;
+  }
+
+  #map-debt-page .map-debt-value strong {
+    color: var(--map-gold-light);
+    font-size: 14px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  #map-debt-page .map-debt-value span {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+  }
+
+  /* =========================
+     EXPLICACIÓN
+  ========================== */
+
+  #map-debt-page .map-debt-explanation {
+    background: var(--map-white);
+  }
+
+  #map-debt-page .map-debt-explanation-grid {
+    display: grid;
+    grid-template-columns: 0.83fr 1.17fr;
+    align-items: start;
+    gap: 88px;
+  }
+
+  #map-debt-page .map-debt-definition {
+    position: sticky;
+    top: 132px;
+    padding: 34px;
+    border: 1px solid var(--map-border);
+    border-radius: 18px;
+    background: var(--map-cream);
+  }
+
+  #map-debt-page .map-debt-definition small {
+    color: var(--map-gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #map-debt-page .map-debt-definition p {
+    margin: 18px 0 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  #map-debt-page .map-debt-explanation-copy p {
+    margin: 27px 0 0;
+    color: var(--map-text);
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  #map-debt-page .map-debt-explanation-copy strong {
+    color: var(--map-navy);
+  }
+
+  /* =========================
+     DATOS NECESARIOS
+  ========================== */
+
+  #map-debt-page .map-debt-preparation {
+    background: var(--map-cream);
+  }
+
+  #map-debt-page .map-debt-preparation-grid {
+    display: grid;
+    margin-top: 52px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  #map-debt-page .map-debt-preparation-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 245px;
+    padding: 34px;
+    border: 1px solid var(--map-border);
+    border-radius: 17px;
+    background: var(--map-white);
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  #map-debt-page .map-debt-preparation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(16, 32, 57, 0.09);
+  }
+
+  #map-debt-page .map-debt-preparation-card::after {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -45px;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(217, 164, 65, 0.27);
+    border-radius: 50%;
+  }
+
+  #map-debt-page .map-debt-preparation-number {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(76, 168, 235, 0.12);
+    color: var(--map-navy);
+    font-weight: 900;
+  }
+
+  #map-debt-page[data-theme="dark"] .map-debt-preparation-number {
+    color: #8FD0FF;
+  }
+
+  #map-debt-page .map-debt-preparation-card h3 {
+    margin: 23px 0 10px;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1.22;
+  }
+
+  #map-debt-page .map-debt-preparation-card p {
+    margin: 0;
+    color: var(--map-muted);
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  /* =========================
+     PROCESO
+  ========================== */
+
+  #map-debt-page .map-debt-process {
+    background: var(--map-navy);
+  }
+
+  #map-debt-page .map-debt-process .map-debt-heading-medium {
+    color: var(--map-white);
+  }
+
+  #map-debt-page .map-debt-process .map-debt-lead {
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  #map-debt-page .map-debt-process-grid {
+    display: grid;
+    margin-top: 52px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  #map-debt-page .map-debt-process-card {
+    min-height: 285px;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  #map-debt-page .map-debt-process-number {
+    color: var(--map-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 54px;
+    line-height: 1;
+  }
+
+  #map-debt-page .map-debt-process-card h3 {
+    margin: 25px 0 10px;
+    color: var(--map-white);
+    font-size: 20px;
+  }
+
+  #map-debt-page .map-debt-process-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* =========================
+     RESULTADOS
+  ========================== */
+
+  #map-debt-page .map-debt-results {
+    background: var(--map-white);
+  }
+
+  #map-debt-page .map-debt-result-list {
+    display: grid;
+    margin-top: 48px;
+    gap: 16px;
+  }
+
+  #map-debt-page .map-debt-result-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 21px;
+    padding: 25px;
+    border: 1px solid var(--map-border);
+    border-radius: 14px;
+    background: var(--map-cream);
+  }
+
+  #map-debt-page .map-debt-result-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--map-navy);
+    color: var(--map-white);
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  #map-debt-page .map-debt-result-item h3 {
+    margin: 0;
+    color: var(--map-ink);
+    font-size: 20px;
+  }
+
+  #map-debt-page .map-debt-result-item p {
+    margin: 6px 0 0;
+    color: var(--map-muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* =========================
+     USO RESPONSABLE
+  ========================== */
+
+  #map-debt-page .map-debt-guidance {
+    background: var(--map-cream);
+  }
+
+  #map-debt-page .map-debt-guidance-box {
+    display: grid;
+    overflow: hidden;
+    grid-template-columns: 0.78fr 1.22fr;
+    border-radius: 20px;
+    background: var(--map-white);
+    box-shadow: var(--map-shadow);
+  }
+
+  #map-debt-page .map-debt-guidance-side {
+    position: relative;
+    display: grid;
+    min-height: 410px;
+    place-items: center;
+    padding: 40px;
+    overflow: hidden;
+    background:
+      radial-gradient(
+        circle at 73% 22%,
+        rgba(217, 164, 65, 0.3),
+        transparent 24%
+      ),
+      var(--map-navy-dark);
+  }
+
+  #map-debt-page .map-debt-guidance-side::before,
+  #map-debt-page .map-debt-guidance-side::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+  }
+
+  #map-debt-page .map-debt-guidance-side::before {
+    width: 270px;
+    height: 270px;
+  }
+
+  #map-debt-page .map-debt-guidance-side::after {
+    width: 185px;
+    height: 185px;
+  }
+
+  #map-debt-page .map-debt-guidance-symbol {
+    position: relative;
+    z-index: 2;
+    color: var(--map-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 104px;
+    line-height: 0.9;
+    text-align: center;
+  }
+
+  #map-debt-page .map-debt-guidance-symbol span {
+    display: block;
+    margin-top: 23px;
+    color: var(--map-white);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #map-debt-page .map-debt-guidance-copy {
+    display: grid;
+    align-content: center;
+    padding: 58px;
+  }
+
+  #map-debt-page .map-debt-guidance-copy h2 {
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 51px);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  #map-debt-page .map-debt-guidance-copy p {
+    margin: 22px 0 0;
+    color: var(--map-muted);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  #map-debt-page .map-debt-guidance-copy strong {
+    color: var(--map-navy);
+  }
+
+  #map-debt-page .map-debt-guidance-list {
+    display: grid;
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  #map-debt-page .map-debt-guidance-row {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: start;
+    gap: 10px;
+    color: var(--map-text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  #map-debt-page .map-debt-guidance-check {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(31, 122, 90, 0.13);
+    color: var(--map-green);
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  /* =========================
+     CTA
+  ========================== */
+
+  #map-debt-page .map-debt-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0;
+    background:
+      linear-gradient(
+        115deg,
+        rgba(13, 39, 72, 0.98),
+        rgba(23, 56, 98, 0.97)
+      ),
+      var(--map-navy);
+  }
+
+  #map-debt-page .map-debt-cta::before {
+    content: "";
+    position: absolute;
+    top: -230px;
+    right: -150px;
+    width: 530px;
+    height: 530px;
+    border: 1px solid rgba(217, 164, 65, 0.24);
+    border-radius: 50%;
+  }
+
+  #map-debt-page .map-debt-cta-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+  }
+
+  #map-debt-page .map-debt-cta .map-debt-heading-medium {
+    max-width: 770px;
+    color: var(--map-white);
+  }
+
+  #map-debt-page .map-debt-cta .map-debt-lead {
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  #map-debt-page .map-debt-cta-actions {
+    display: grid;
+    min-width: 280px;
+    gap: 12px;
+  }
+
+  /* =========================
+     FOOTER
+  ========================== */
+
+  #map-debt-page .map-debt-footer {
+    padding: 10px 0 8px;
+    background: var(--map-ivory);
+    color: var(--map-navy);
+    border-top: 1px solid var(--map-ivory-border);
+  }
+
+  #map-debt-page .map-debt-footer-grid {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  #map-debt-page .map-debt-footer-logo {
+    width: 60px;
+    height: auto;
+  }
+
+  #map-debt-page .map-debt-footer-description,
+  #map-debt-page .map-debt-footer-links {
+    display: none;
+  }
+
+  #map-debt-page .map-debt-footer-domain {
+    color: var(--map-navy);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  #map-debt-page .map-debt-footer-bottom {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 24px;
+    margin-top: 5px;
+    padding-top: 6px;
+    border-top: 1px solid var(--map-ivory-border);
+    color: #334155;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  #map-debt-page .map-debt-footer-legal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    text-align: right;
+  }
+
+  #map-debt-page .map-debt-footer-legal a {
+    color: var(--map-navy);
+    font-weight: 600;
+  }
+
+  #map-debt-page .map-debt-footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* =========================
+     RESPONSIVE
+  ========================== */
+
+  @media (min-width: 981px) and (max-width: 1120px) {
+    #map-debt-page .map-debt-header-inner {
+      grid-template-columns: 106px 1fr auto;
+      column-gap: 24px;
+    }
+
+    #map-debt-page .map-debt-nav {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 980px) {
+    #map-debt-page {
+      --map-header-height: 88px;
+    }
+
+    #map-debt-page .map-debt-container {
+      width: min(100% - 36px, 760px);
+    }
+
+    #map-debt-page .map-debt-section {
+      padding: 76px 0;
+    }
+
+    #map-debt-page .map-debt-header-inner {
+      grid-template-columns: 1fr auto;
+    }
+
+    #map-debt-page .map-debt-logo {
+      width: 96px;
+    }
+
+    #map-debt-page .map-debt-nav,
+    #map-debt-page .map-debt-header-button {
+      display: none;
+    }
+
+    #map-debt-page .map-debt-mobile-toggle {
+      display: inline-flex;
+    }
+
+    #map-debt-page .map-debt-hero {
+      padding: 74px 0 68px;
+    }
+
+    #map-debt-page .map-debt-hero-grid,
+    #map-debt-page .map-debt-explanation-grid,
+    #map-debt-page .map-debt-guidance-box,
+    #map-debt-page .map-debt-cta-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #map-debt-page .map-debt-hero-grid {
+      gap: 50px;
+    }
+
+    #map-debt-page .map-debt-value-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    #map-debt-page .map-debt-value:nth-child(2) {
+      border-right: 0;
+    }
+
+    #map-debt-page .map-debt-value:nth-child(-n + 2) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #map-debt-page .map-debt-explanation-grid {
+      gap: 42px;
+    }
+
+    #map-debt-page .map-debt-definition {
+      position: static;
+    }
+
+    #map-debt-page .map-debt-preparation-grid,
+    #map-debt-page .map-debt-process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #map-debt-page .map-debt-guidance-side {
+      min-height: 320px;
+    }
+
+    #map-debt-page .map-debt-cta-actions {
+      min-width: 0;
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #map-debt-page {
+      --map-header-height: 80px;
+    }
+
+    #map-debt-page .map-debt-container {
+      width: min(100% - 28px, 560px);
+    }
+
+    #map-debt-page .map-debt-section {
+      padding: 62px 0;
+    }
+
+    #map-debt-page .map-debt-header-inner {
+      gap: 12px;
+    }
+
+    #map-debt-page .map-debt-logo {
+      width: 84px;
+    }
+
+    #map-debt-page .map-debt-heading {
+      font-size: clamp(42px, 13vw, 56px);
+    }
+
+    #map-debt-page .map-debt-heading-medium {
+      font-size: clamp(35px, 10vw, 46px);
+    }
+
+    #map-debt-page .map-debt-lead {
+      font-size: 17px;
+    }
+
+    #map-debt-page .map-debt-hero {
+      padding: 57px 0 53px;
+    }
+
+    #map-debt-page .map-debt-hero-actions {
+      display: grid;
+    }
+
+    #map-debt-page .map-debt-button {
+      width: 100%;
+    }
+
+    #map-debt-page .map-debt-visual {
+      padding: 29px 24px;
+    }
+
+    #map-debt-page .map-debt-visual h2 {
+      font-size: 33px;
+    }
+
+    #map-debt-page .map-debt-value-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #map-debt-page .map-debt-value,
+    #map-debt-page .map-debt-value:nth-child(2) {
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #map-debt-page .map-debt-value:last-child {
+      border-bottom: 0;
+    }
+
+    #map-debt-page .map-debt-definition,
+    #map-debt-page .map-debt-preparation-card {
+      padding: 27px 24px;
+    }
+
+    #map-debt-page .map-debt-definition p {
+      font-size: 23px;
+    }
+
+    #map-debt-page .map-debt-explanation-copy p {
+      font-size: 17px;
+    }
+
+    #map-debt-page .map-debt-preparation-card,
+    #map-debt-page .map-debt-process-card {
+      min-height: 0;
+    }
+
+    #map-debt-page .map-debt-preparation-card h3 {
+      font-size: 25px;
+    }
+
+    #map-debt-page .map-debt-process-card {
+      padding: 28px 23px;
+    }
+
+    #map-debt-page .map-debt-result-item {
+      grid-template-columns: 52px 1fr;
+      padding: 19px;
+    }
+
+    #map-debt-page .map-debt-result-icon {
+      width: 48px;
+      height: 48px;
+      font-size: 18px;
+    }
+
+    #map-debt-page .map-debt-guidance-side {
+      min-height: 270px;
+    }
+
+    #map-debt-page .map-debt-guidance-symbol {
+      font-size: 82px;
+    }
+
+    #map-debt-page .map-debt-guidance-copy {
+      padding: 36px 25px;
+    }
+
+    #map-debt-page .map-debt-cta {
+      padding: 76px 0;
+    }
+
+    #map-debt-page .map-debt-cta-actions {
+      width: 100%;
+    }
+
+    #map-debt-page .map-debt-footer-bottom {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    #map-debt-page .map-debt-footer-legal {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      text-align: left;
+    }
+
+    #map-debt-page .map-debt-mobile-panel {
+      padding: 23px;
+    }
+
+    #map-debt-page .map-debt-mobile-links a {
+      font-size: 27px;
+    }
+  }
+
+/* =========================================================
+   MAP STANDARD — SALIDA DE DEUDAS v1
+   Alineado con MAP Design System aprobado
+========================================================== */
+
+#map-debt-page{
+  --map-gold:#4ca8eb !important;
+  --map-gold-light:#8fd0ff !important;
+  --map-cta:#4ca8eb;
+  --map-cta-hover:#3d95d2;
+  --map-dark:#06101d;
+  --map-dark-surface:#0d2032;
+}
+
+/* Tema predeterminado */
+#map-debt-page[data-theme="light"]{
+  --map-bg-a:#ffffff;
+  --map-bg-b:#f4f0ed;
+  --map-surface:#ffffff;
+  --map-heading:#102039;
+  --map-copy:#334155;
+  --map-muted-text:#687386;
+  --map-border-theme:rgba(23,56,98,.14);
+  background:var(--map-bg-a);
+  color:var(--map-copy);
+}
+#map-debt-page[data-theme="dark"]{
+  --map-bg-a:#06101d;
+  --map-bg-b:#0d2032;
+  --map-surface:#0d2032;
+  --map-heading:#f7fbff;
+  --map-copy:#d7e2ed;
+  --map-muted-text:#a9bbcb;
+  --map-border-theme:rgba(112,178,228,.18);
+  background:var(--map-bg-a);
+  color:var(--map-copy);
+}
+
+/* Contraste de la navegación sobre marfil y sobre el panel azul. */
+#map-debt-page .map-debt-nav a{
+  color:var(--map-navy) !important;
+  -webkit-text-fill-color:var(--map-navy) !important;
+}
+#map-debt-page .map-debt-mobile-links a{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+
+/* CTA: todos los botones visibles comparten el mismo tratamiento */
+#map-debt-page .map-debt-button,
+#map-debt-page .map-debt-button-outline,
+#map-debt-page .map-debt-button-light,
+#map-debt-page .map-debt-header-button{
+  background:var(--map-cta) !important;
+  border-color:var(--map-cta) !important;
+  color:#06101d !important;
+  -webkit-text-fill-color:#06101d !important;
+  box-shadow:none !important;
+}
+#map-debt-page .map-debt-button:hover,
+#map-debt-page .map-debt-button-outline:hover,
+#map-debt-page .map-debt-button-light:hover,
+#map-debt-page .map-debt-header-button:hover{
+  background:var(--map-cta-hover) !important;
+  border-color:var(--map-cta-hover) !important;
+  color:#06101d !important;
+  -webkit-text-fill-color:#06101d !important;
+}
+
+/* Theme toggle */
+#map-debt-page .map-debt-theme-toggle{
+  display:inline-flex;
+  min-height:32px;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:5px 9px;
+  border:1px solid var(--map-ivory-border);
+  border-radius:999px;
+  background:transparent;
+  color:var(--map-navy);
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#map-debt-page .map-debt-theme-toggle:hover{
+  background:rgba(23,56,98,.06);
+}
+
+#map-debt-page .map-debt-mobile-top .map-debt-theme-toggle{
+  background:var(--map-ivory);
+}
+
+/* Light: solo dos fondos */
+#map-debt-page[data-theme="light"] .map-debt-hero,
+#map-debt-page[data-theme="light"] .map-debt-explanation,
+#map-debt-page[data-theme="light"] .map-debt-results,
+#map-debt-page[data-theme="light"] .map-debt-guidance{
+  background:#fff !important;
+}
+#map-debt-page[data-theme="light"] .map-debt-preparation,
+#map-debt-page[data-theme="light"] .map-debt-process,
+#map-debt-page[data-theme="light"] .map-debt-cta,
+#map-debt-page[data-theme="light"] .map-debt-value-strip{
+  background:#f4f0ed !important;
+}
+
+/* Dark: solo dos fondos */
+#map-debt-page[data-theme="dark"] .map-debt-hero,
+#map-debt-page[data-theme="dark"] .map-debt-explanation,
+#map-debt-page[data-theme="dark"] .map-debt-results,
+#map-debt-page[data-theme="dark"] .map-debt-guidance{
+  background:#06101d !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-preparation,
+#map-debt-page[data-theme="dark"] .map-debt-process,
+#map-debt-page[data-theme="dark"] .map-debt-cta,
+#map-debt-page[data-theme="dark"] .map-debt-value-strip{
+  background:#0d2032 !important;
+}
+
+/* Tarjetas */
+#map-debt-page[data-theme="light"] .map-debt-definition,
+#map-debt-page[data-theme="light"] .map-debt-preparation-card,
+#map-debt-page[data-theme="light"] .map-debt-process-card,
+#map-debt-page[data-theme="light"] .map-debt-result-item,
+#map-debt-page[data-theme="light"] .map-debt-guidance-box{
+  background:#fff !important;
+  border-color:rgba(23,56,98,.14) !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-definition,
+#map-debt-page[data-theme="dark"] .map-debt-preparation-card,
+#map-debt-page[data-theme="dark"] .map-debt-process-card,
+#map-debt-page[data-theme="dark"] .map-debt-result-item,
+#map-debt-page[data-theme="dark"] .map-debt-guidance-box{
+  background:#0d2032 !important;
+  border-color:rgba(112,178,228,.18) !important;
+}
+
+/* Contraste light */
+#map-debt-page[data-theme="light"] .map-debt-heading,
+#map-debt-page[data-theme="light"] .map-debt-heading-medium,
+#map-debt-page[data-theme="light"] .map-debt-definition p,
+#map-debt-page[data-theme="light"] .map-debt-preparation-card h3,
+#map-debt-page[data-theme="light"] .map-debt-process-card h3,
+#map-debt-page[data-theme="light"] .map-debt-result-item h3,
+#map-debt-page[data-theme="light"] .map-debt-guidance-copy h2{
+  color:#102039 !important;
+}
+#map-debt-page[data-theme="light"] .map-debt-lead,
+#map-debt-page[data-theme="light"] .map-debt-explanation-copy p,
+#map-debt-page[data-theme="light"] .map-debt-preparation-card p,
+#map-debt-page[data-theme="light"] .map-debt-process-card p,
+#map-debt-page[data-theme="light"] .map-debt-result-item p,
+#map-debt-page[data-theme="light"] .map-debt-guidance-copy p,
+#map-debt-page[data-theme="light"] .map-debt-guidance-row{
+  color:#687386 !important;
+}
+
+/* Contraste dark */
+#map-debt-page[data-theme="dark"] .map-debt-heading,
+#map-debt-page[data-theme="dark"] .map-debt-heading-medium,
+#map-debt-page[data-theme="dark"] .map-debt-definition p,
+#map-debt-page[data-theme="dark"] .map-debt-preparation-card h3,
+#map-debt-page[data-theme="dark"] .map-debt-process-card h3,
+#map-debt-page[data-theme="dark"] .map-debt-result-item h3,
+#map-debt-page[data-theme="dark"] .map-debt-guidance-copy h2{
+  color:#f7fbff !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-lead,
+#map-debt-page[data-theme="dark"] .map-debt-explanation-copy p,
+#map-debt-page[data-theme="dark"] .map-debt-preparation-card p,
+#map-debt-page[data-theme="dark"] .map-debt-process-card p,
+#map-debt-page[data-theme="dark"] .map-debt-result-item p,
+#map-debt-page[data-theme="dark"] .map-debt-guidance-copy p,
+#map-debt-page[data-theme="dark"] .map-debt-guidance-row{
+  color:#a9bbcb !important;
+}
+
+/* Bloque visual hero */
+#map-debt-page[data-theme="light"] .map-debt-visual{
+  background:#173862 !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-visual{
+  background:#0d2032 !important;
+}
+#map-debt-page .map-debt-visual h2{
+  color:#fff !important;
+}
+#map-debt-page .map-debt-visual-label{
+  color:#8fd0ff !important;
+}
+#map-debt-page .map-debt-progress-fill{
+  background:#4ca8eb !important;
+}
+
+/* Value strip */
+#map-debt-page[data-theme="light"] .map-debt-value strong{
+  color:#173862 !important;
+}
+#map-debt-page[data-theme="light"] .map-debt-value span{
+  color:#687386 !important;
+}
+#map-debt-page[data-theme="light"] .map-debt-value{
+  border-right-color:rgba(23,56,98,.12) !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-value strong{
+  color:#8fd0ff !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-value span{
+  color:#a9bbcb !important;
+}
+
+/* Quitar adornos geométricos no funcionales */
+#map-debt-page .map-debt-hero::before,
+#map-debt-page .map-debt-visual::before,
+#map-debt-page .map-debt-preparation-card::after,
+#map-debt-page .map-debt-guidance-side::before,
+#map-debt-page .map-debt-guidance-side::after,
+#map-debt-page .map-debt-cta::before{
+  content:none !important;
+  display:none !important;
+}
+
+/* Simplificar guidance */
+#map-debt-page[data-theme="light"] .map-debt-guidance-side{
+  background:#f4f0ed !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-guidance-side{
+  background:#0d2032 !important;
+}
+#map-debt-page .map-debt-guidance-symbol{
+  color:#4ca8eb !important;
+}
+#map-debt-page[data-theme="light"] .map-debt-guidance-symbol span{
+  color:#173862 !important;
+}
+#map-debt-page[data-theme="dark"] .map-debt-guidance-symbol span{
+  color:#f7fbff !important;
+}
+
+/* Header controls */
+#map-debt-page .map-debt-header-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+@media(max-width:980px){
+  #map-debt-page .map-debt-header-controls{
+    display:none;
+  }
+}
+
+</style>
+
+<div id="map-debt-page" data-theme="dark">
+
+  <!-- MENÚ MÓVIL -->
+  <div
+    class="map-debt-mobile-panel"
+    id="map-debt-mobile-panel"
+    aria-hidden="true"
+  >
+    <div class="map-debt-mobile-top">
+      <img
+        class="map-debt-mobile-logo"
+        src="../assets/map-logo-web.webp"
+        alt="MAP Financial Advisors"
+        width="600"
+        height="453"
+      >
+
+      <div class="map-debt-mobile-controls">
+        <button type="button" class="map-debt-theme-toggle" data-map-debt-theme aria-label="Cambiar a modo claro">
+          <span aria-hidden="true">☀</span><span>Light</span>
+        </button>
+        <button
+          type="button"
+          class="map-debt-mobile-close"
+          id="map-debt-mobile-close"
+          aria-label="Cerrar menú"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <nav class="map-debt-mobile-links" aria-label="Navegación móvil">
+      <a href="../inicio/">Inicio</a>
+      <a href="#que-es">Qué es</a>
+      <a href="#preparacion">Qué necesita</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#resultado">Qué obtendrá</a>
+
+      <a href="../mapa-salida-de-deudas/">
+        Crear mi mapa
+      </a>
+    </nav>
+
+    <div class="map-debt-mobile-bottom">
+      <a
+        href="../mapa-salida-de-deudas/"
+        class="map-debt-button"
+      >
+        Crear mi mapa de salida
+      </a>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="map-debt-header">
+    <div class="map-debt-container map-debt-header-inner">
+
+      <a
+        class="map-debt-logo"
+        href="../inicio/"
+        aria-label="Ir al inicio"
+      >
+        <img
+          src="../assets/map-logo-web.webp"
+          alt="MAP Financial Advisors"
+          width="600"
+          height="453"
+        >
+      </a>
+
+      <nav class="map-debt-nav" aria-label="Navegación principal">
+        <a href="../inicio/">Inicio</a>
+        <a href="#que-es">Qué es</a>
+        <a href="#preparacion">Qué necesita</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#resultado">Resultado</a>
+      </nav>
+
+      <div class="map-debt-header-controls">
+        <a
+          href="../mapa-salida-de-deudas/"
+          class="map-debt-button map-debt-header-button"
+        >
+          Crear mi mapa
+        </a>
+
+        <button
+          type="button"
+          class="map-debt-theme-toggle"
+          data-map-debt-theme
+          aria-label="Cambiar a modo claro"
+        >
+          <span aria-hidden="true">☀</span>
+          <span>Light</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="map-debt-mobile-toggle"
+        id="map-debt-mobile-toggle"
+        aria-controls="map-debt-mobile-panel"
+        aria-expanded="false"
+      >
+        <span>Menú</span>
+
+        <span class="map-debt-hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="map-debt-hero">
+      <div class="map-debt-container map-debt-hero-grid">
+
+        <div>
+          <div class="map-debt-step-label">
+            <span class="map-debt-step-dot"></span>
+            Paso 1 de 2: comprenda la herramienta
+          </div>
+
+          <div class="map-debt-eyebrow">
+            Salida de deudas
+          </div>
+
+          <h1 class="map-debt-heading">
+            Convierta sus deudas en un plan con
+            <strong>orden, prioridades y seguimiento.</strong>
+          </h1>
+
+          <p class="map-debt-lead">
+            Organice la información de sus obligaciones y construya una ruta
+            para visualizar qué pagar, en qué orden y cómo podría avanzar con
+            los recursos disponibles.
+          </p>
+
+          <div class="map-debt-hero-actions">
+            <a
+              href="../mapa-salida-de-deudas/"
+              class="map-debt-button"
+            >
+              Crear mi mapa de salida
+            </a>
+
+            <a
+              href="#que-es"
+              class="map-debt-button map-debt-button-outline"
+            >
+              Entender cómo funciona
+            </a>
+          </div>
+        </div>
+
+        <aside class="map-debt-visual">
+          <div class="map-debt-visual-label">
+            De la incertidumbre al orden
+          </div>
+
+          <h2>
+            Una deuda sin estrategia se siente interminable. Un mapa permite ver el siguiente paso.
+          </h2>
+
+          <div class="map-debt-progress">
+
+            <div class="map-debt-progress-row">
+              <span>Deuda 1</span>
+              <span>Próxima a completar</span>
+
+              <div class="map-debt-progress-bar">
+                <div
+                  class="map-debt-progress-fill map-debt-progress-fill-one"
+                ></div>
+              </div>
+            </div>
+
+            <div class="map-debt-progress-row">
+              <span>Deuda 2</span>
+              <span>En progreso</span>
+
+              <div class="map-debt-progress-bar">
+                <div
+                  class="map-debt-progress-fill map-debt-progress-fill-two"
+                ></div>
+              </div>
+            </div>
+
+            <div class="map-debt-progress-row">
+              <span>Deuda 3</span>
+              <span>Planificada</span>
+
+              <div class="map-debt-progress-bar">
+                <div
+                  class="map-debt-progress-fill map-debt-progress-fill-three"
+                ></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="map-debt-note">
+            El objetivo no es ignorar las demás obligaciones, sino mantener sus
+            pagos y dirigir el esfuerzo adicional de forma organizada.
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- FRANJA -->
+    <section class="map-debt-value-strip">
+      <div class="map-debt-container map-debt-value-grid">
+
+        <div class="map-debt-value">
+          <strong>Saldos</strong>
+          <span>Cuánto debe actualmente</span>
+        </div>
+
+        <div class="map-debt-value">
+          <strong>Pagos</strong>
+          <span>Qué debe cubrir cada mes</span>
+        </div>
+
+        <div class="map-debt-value">
+          <strong>Prioridad</strong>
+          <span>En qué orden avanzar</span>
+        </div>
+
+        <div class="map-debt-value">
+          <strong>Seguimiento</strong>
+          <span>Cómo cambia su posición</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- QUÉ ES -->
+    <section
+      class="map-debt-section map-debt-explanation"
+      id="que-es"
+    >
+      <div class="map-debt-container map-debt-explanation-grid">
+
+        <aside class="map-debt-definition">
+          <small>Definición sencilla</small>
+
+          <p>
+            Un mapa de salida de deudas organiza sus obligaciones y convierte
+            una situación general en una secuencia concreta de acciones.
+          </p>
+        </aside>
+
+        <div class="map-debt-explanation-copy">
+          <div class="map-debt-eyebrow">
+            Qué es esta herramienta
+          </div>
+
+          <h2 class="map-debt-heading-medium">
+            Pagar deudas requiere más que enviar dinero cada mes.
+          </h2>
+
+          <p>
+            Cuando existen varias obligaciones, es común dividir el dinero sin
+            saber cuál debería recibir el esfuerzo principal o cuánto tiempo
+            podría tomar completar el proceso.
+          </p>
+
+          <p>
+            La herramienta reúne la información en un solo lugar para que pueda
+            observar saldos, pagos y prioridades dentro de una ruta más clara.
+          </p>
+
+          <p>
+            El propósito es ayudarle a pasar de
+            <strong>
+              “estoy pagando lo que puedo” a “sé qué deuda estoy atacando y cuál
+              será la siguiente”.
+            </strong>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PREPARACIÓN -->
+    <section
+      class="map-debt-section map-debt-preparation"
+      id="preparacion"
+    >
+      <div class="map-debt-container">
+
+        <div class="map-debt-eyebrow">
+          Qué necesita tener a mano
+        </div>
+
+        <h2 class="map-debt-heading-medium">
+          Prepare información real para construir una ruta útil.
+        </h2>
+
+        <p class="map-debt-lead">
+          Evite trabajar con cifras aproximadas cuando pueda consultar estados
+          de cuenta, contratos o plataformas de cada acreedor.
+        </p>
+
+        <div class="map-debt-preparation-grid">
+
+          <article class="map-debt-preparation-card">
+            <div class="map-debt-preparation-number">01</div>
+
+            <h3>Saldo actualizado</h3>
+
+            <p>
+              Registre cuánto debe actualmente en cada tarjeta, préstamo,
+              financiamiento u otra obligación.
+            </p>
+          </article>
+
+          <article class="map-debt-preparation-card">
+            <div class="map-debt-preparation-number">02</div>
+
+            <h3>Pago mínimo o cuota</h3>
+
+            <p>
+              Anote el monto que debe cubrir periódicamente para mantener cada
+              obligación al día.
+            </p>
+          </article>
+
+          <article class="map-debt-preparation-card">
+            <div class="map-debt-preparation-number">03</div>
+
+            <h3>Tasa o costo financiero</h3>
+
+            <p>
+              Consulte la tasa de interés o el costo aplicable cuando esté
+              disponible en la documentación de la deuda.
+            </p>
+          </article>
+
+          <article class="map-debt-preparation-card">
+            <div class="map-debt-preparation-number">04</div>
+
+            <h3>Dinero adicional disponible</h3>
+
+            <p>
+              Determine cuánto puede dirigir al plan después de cubrir gastos
+              esenciales y los pagos requeridos de todas sus obligaciones.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section
+      class="map-debt-section map-debt-process"
+      id="como-funciona"
+    >
+      <div class="map-debt-container">
+
+        <div class="map-debt-eyebrow">
+          Cómo funciona
+        </div>
+
+        <h2 class="map-debt-heading-medium">
+          Registre sus obligaciones y conviértalas en una secuencia.
+        </h2>
+
+        <p class="map-debt-lead">
+          La calidad del resultado depende de que la información ingresada sea
+          completa y se mantenga actualizada.
+        </p>
+
+        <div class="map-debt-process-grid">
+
+          <article class="map-debt-process-card">
+            <div class="map-debt-process-number">01</div>
+
+            <h3>Ingrese cada deuda</h3>
+
+            <p>
+              Registre las obligaciones que desea incluir junto con sus saldos,
+              pagos y demás datos solicitados.
+            </p>
+          </article>
+
+          <article class="map-debt-process-card">
+            <div class="map-debt-process-number">02</div>
+
+            <h3>Defina el esfuerzo disponible</h3>
+
+            <p>
+              Establezca cuánto dinero adicional puede dirigir al plan sin
+              descuidar necesidades esenciales ni pagos obligatorios.
+            </p>
+          </article>
+
+          <article class="map-debt-process-card">
+            <div class="map-debt-process-number">03</div>
+
+            <h3>Siga y actualice el mapa</h3>
+
+            <p>
+              Registre los avances y ajuste los saldos para mantener una visión
+              realista del proceso.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section
+      class="map-debt-section map-debt-results"
+      id="resultado"
+    >
+      <div class="map-debt-container">
+
+        <div class="map-debt-eyebrow">
+          Qué obtendrá
+        </div>
+
+        <h2 class="map-debt-heading-medium">
+          Una visión organizada de su situación y de los próximos pasos.
+        </h2>
+
+        <p class="map-debt-lead">
+          El mapa funciona como una herramienta de planificación y seguimiento,
+          no como una promesa automática de cancelación.
+        </p>
+
+        <div class="map-debt-result-list">
+
+          <div class="map-debt-result-item">
+            <div class="map-debt-result-icon">1</div>
+
+            <div>
+              <h3>Inventario centralizado</h3>
+
+              <p>
+                Visualice las obligaciones incluidas en el plan sin depender de
+                múltiples estados de cuenta abiertos al mismo tiempo.
+              </p>
+            </div>
+          </div>
+
+          <div class="map-debt-result-item">
+            <div class="map-debt-result-icon">2</div>
+
+            <div>
+              <h3>Orden de trabajo</h3>
+
+              <p>
+                Identifique cuál obligación recibe el esfuerzo principal y cuál
+                será la siguiente dentro de la secuencia.
+              </p>
+            </div>
+          </div>
+
+          <div class="map-debt-result-item">
+            <div class="map-debt-result-icon">3</div>
+
+            <div>
+              <h3>Referencia de avance</h3>
+
+              <p>
+                Observe cómo cambian los saldos y la posición general a medida
+                que registra los pagos.
+              </p>
+            </div>
+          </div>
+
+          <div class="map-debt-result-item">
+            <div class="map-debt-result-icon">4</div>
+
+            <div>
+              <h3>Base para tomar decisiones</h3>
+
+              <p>
+                Utilice la información para revisar presupuesto, capacidad de
+                pago y posibles ajustes dentro de su estrategia financiera.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- USO RESPONSABLE -->
+    <section class="map-debt-section map-debt-guidance">
+      <div class="map-debt-container">
+
+        <div class="map-debt-guidance-box">
+
+          <div class="map-debt-guidance-side">
+            <div class="map-debt-guidance-symbol">
+              →
+              <span>avance con dirección</span>
+            </div>
+          </div>
+
+          <div class="map-debt-guidance-copy">
+            <h2>
+              El plan debe ser exigente, pero también sostenible.
+            </h2>
+
+            <p>
+              Dirigir todo el dinero disponible a las deudas sin considerar
+              gastos esenciales o imprevistos puede provocar que posteriormente
+              necesite volver a utilizar crédito.
+            </p>
+
+            <p>
+              Antes de aumentar pagos, revise que pueda mantener sus
+              obligaciones básicas y que el monto adicional sea realista.
+            </p>
+
+            <div class="map-debt-guidance-list">
+
+              <div class="map-debt-guidance-row">
+                <span class="map-debt-guidance-check">✓</span>
+                <span>Mantenga al día los pagos requeridos.</span>
+              </div>
+
+              <div class="map-debt-guidance-row">
+                <span class="map-debt-guidance-check">✓</span>
+                <span>Evite agregar nuevas deudas al plan sin actualizarlo.</span>
+              </div>
+
+              <div class="map-debt-guidance-row">
+                <span class="map-debt-guidance-check">✓</span>
+                <span>Revise el mapa cuando cambien sus ingresos o gastos.</span>
+              </div>
+
+              <div class="map-debt-guidance-row">
+                <span class="map-debt-guidance-check">✓</span>
+                <span>
+                  Busque orientación profesional cuando exista mora, cobro
+                  judicial, riesgo sobre una garantía o dificultad para cubrir
+                  necesidades esenciales.
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="map-debt-cta">
+      <div class="map-debt-container map-debt-cta-grid">
+
+        <div>
+          <div class="map-debt-eyebrow">
+            Paso 2 de 2
+          </div>
+
+          <h2 class="map-debt-heading-medium">
+            Organice sus obligaciones y construya su mapa de salida.
+          </h2>
+
+          <p class="map-debt-lead">
+            Reúna la información, ingrese cada deuda y utilice el resultado para
+            dar seguimiento a su avance.
+          </p>
+        </div>
+
+        <div class="map-debt-cta-actions">
+          <a
+            href="../mapa-salida-de-deudas/"
+            class="map-debt-button"
+          >
+            Crear mi mapa de salida
+          </a>
+
+          <a
+            href="../agenda/"
+            class="map-debt-button map-debt-button-light"
+          >
+            Agendar asesoría
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="map-debt-footer">
+    <div class="map-debt-container">
+
+      <div class="map-debt-footer-grid">
+
+        <div>
+          <a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors">
+            <img
+              class="map-debt-footer-logo"
+              src="../assets/map-logo-web.webp"
+              alt="MAP Financial Advisors"
+              width="600"
+              height="453"
+            >
+          </a>
+
+          <p class="map-debt-footer-description">
+            Acompañamiento patrimonial para estructurar protección, inversión,
+            retiro y decisiones financieras dentro de una estrategia clara.
+          </p>
+        </div>
+
+        <nav
+          class="map-debt-footer-links"
+          aria-label="Enlaces del pie de página"
+        >
+          <a href="../inicio/">
+            Inicio
+          </a>
+
+          <a href="#que-es">
+            Qué es
+          </a>
+
+          <a href="#preparacion">
+            Qué necesita
+          </a>
+
+          <a href="#como-funciona">
+            Cómo funciona
+          </a>
+
+          <a href="#resultado">
+            Resultado
+          </a>
+
+          <a href="../mapa-salida-de-deudas/">
+            Abrir herramienta
+          </a>
+
+        </nav>
+
+        <a class="map-debt-footer-domain" href="../inicio/">mapfinancialadvisors.com</a>
+
+      </div>
+
+      <div class="map-debt-footer-bottom">
+
+        <span>
+          © <span id="map-debt-year"></span> MAP Financial Advisors.
+          Todos los derechos reservados.
+        </span>
+
+        <span class="map-debt-footer-legal">
+          <span>
+            Esta herramienta tiene fines educativos y de planificación. No
+            modifica contratos, tasas, cuotas ni condiciones establecidas por los
+            acreedores y no sustituye asesoría financiera, legal o crediticia
+            individual.
+          </span>
+          <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+        </span>
+
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const root = document.getElementById("map-debt-page");
+
+    if (!root || root.dataset.initialized === "true") {
+      return;
+    }
+
+    root.dataset.initialized = "true";
+
+
+    const themeButtons = root.querySelectorAll("[data-map-debt-theme]");
+    const themeKey = "map-theme";
+
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      const nextLight = theme === "dark";
+      themeButtons.forEach(function (button) {
+        button.firstElementChild.textContent = nextLight ? "☀" : "☾";
+        button.lastElementChild.textContent = nextLight ? "Light" : "Dark";
+        button.setAttribute("aria-label", "Cambiar a modo " + (nextLight ? "claro" : "oscuro"));
+      });
+    }
+
+    let initialTheme = "dark";
+    try {
+      if (localStorage.getItem(themeKey) === "light") initialTheme = "light";
+    } catch {
+      // El selector también funciona sin almacenamiento local.
+    }
+
+    setTheme(initialTheme);
+    themeButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(theme);
+        try {
+          localStorage.setItem(themeKey, theme);
+        } catch {
+          // El tema sigue activo durante la visita.
+        }
+      });
+    });
+
+    const panel = root.querySelector("#map-debt-mobile-panel");
+    const toggle = root.querySelector("#map-debt-mobile-toggle");
+    const closeButton = root.querySelector("#map-debt-mobile-close");
+    const year = root.querySelector("#map-debt-year");
+    let previousOverflow = "";
+
+    function openMenu() {
+      if (!panel || !toggle || panel.classList.contains("is-open")) {
+        return;
+      }
+
+      previousOverflow = document.documentElement.style.overflow;
+      panel.classList.add("is-open");
+      panel.setAttribute("aria-hidden", "false");
+      toggle.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      if (closeButton) closeButton.focus({preventScroll: true});
+    }
+
+    function closeMenu() {
+      if (!panel || !toggle || !panel.classList.contains("is-open")) {
+        return;
+      }
+
+      toggle.focus({preventScroll: true});
+      panel.classList.remove("is-open");
+      panel.setAttribute("aria-hidden", "true");
+      toggle.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = previousOverflow;
+    }
+
+    if (toggle) {
+      toggle.addEventListener("click", openMenu);
+    }
+
+    if (closeButton) {
+      closeButton.addEventListener("click", closeMenu);
+    }
+
+    if (panel) {
+      panel.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    root.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        const targetId = link.getAttribute("href");
+
+        if (!targetId || targetId === "#") {
+          return;
+        }
+
+        const target = root.querySelector(targetId);
+
+        if (target) {
+          event.preventDefault();
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* Fondo y bordes del encabezado y el pie de todas las páginas. */
+:root {
+  --map-identidad-fondo: #F3F1EB;
+  --map-identidad-borde: rgba(23, 56, 98, 0.18);
+}

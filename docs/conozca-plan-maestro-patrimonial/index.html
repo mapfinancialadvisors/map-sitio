@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan Maestro Patrimonial | MAP Financial Advisors</title>
+<style>
+:root{--navy:#173862;--dark:#06101d;--dark2:#0d2032;--cream:#f4f0ed;--white:#fff;--ink:#102039;--muted:#687386;--cta:#4ca8eb;--ctaHover:#3d95d2;--serif:Georgia,"Times New Roman",serif;--sans:Inter,Arial,Helvetica,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}
+#pmp-page{
+  --pmp-guide-ivory:var(--map-identidad-fondo);
+  --pmp-guide-ivory-border:var(--map-identidad-borde);
+  --pmp-guide-header-height:96px;
+  width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip;font-family:var(--sans);line-height:1.6;
+}
+
+/* Contenedores del bloque Plan Maestro Patrimonial en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #pmp-page){padding:0}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #pmp-page) > .inner{width:100%;max-width:none}
+body > #pmp-page,
+#preview-container .custom-code-container > #pmp-page{width:100%;margin-left:0}
+
+#pmp-page[data-theme=light]{--a:#fff;--b:#f4f0ed;--surface:#fff;--heading:#102039;--copy:#334155;--muted2:#687386;--border:rgba(23,56,98,.14);background:var(--a);color:var(--copy)}#pmp-page[data-theme=dark]{--a:#06101d;--b:#0d2032;--surface:#0d2032;--heading:#f7fbff;--copy:#d7e2ed;--muted2:#a9bbcb;--border:rgba(112,178,228,.18);background:var(--a);color:var(--copy)}#pmp-page a{color:inherit;text-decoration:none}#pmp-page img{display:block;max-width:100%}.c{width:min(1180px,calc(100% - 48px));margin:auto}.sec{padding:92px 0}.ey{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;color:#4c97cd;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.ey:before{content:"";width:30px;height:2px;background:currentColor}.h1,.h2{margin:0;color:var(--heading);font-family:var(--serif);font-weight:500;letter-spacing:-.035em}.h1{font-size:clamp(42px,5vw,68px);line-height:1.05}.h2{font-size:clamp(34px,4vw,52px);line-height:1.1}.lead{max-width:790px;margin:22px 0 0;color:var(--muted2);font-size:clamp(18px,2vw,21px);line-height:1.72}.btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 24px;border:1px solid var(--cta);border-radius:9px;background:var(--cta);color:#06101d!important;font-weight:800}.btn:hover{background:var(--ctaHover);border-color:var(--ctaHover)}
+#pmp-page .header{position:sticky;top:0;z-index:1000;background:var(--pmp-guide-ivory);border-bottom:1px solid var(--pmp-guide-ivory-border)}
+#pmp-page .headerin{display:grid;min-height:var(--pmp-guide-header-height);grid-template-columns:180px 1fr auto;align-items:center;gap:32px}
+#pmp-page .logo{display:block;width:106px}
+#pmp-page .logo img{width:100%;height:auto}
+#pmp-page .nav{display:flex;align-items:center;justify-content:center;gap:32px}
+#pmp-page .nav a{position:relative;padding:10px 0;color:var(--navy);font-size:16px;font-weight:550}
+#pmp-page .nav a::after{content:"";position:absolute;right:0;bottom:2px;left:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+#pmp-page .nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+#pmp-page .controls{display:flex;align-items:center;gap:10px}
+#pmp-page .controls .btn{min-height:54px;padding:14px 25px;border-radius:8px;font-size:16px;font-weight:750;white-space:nowrap}
+#pmp-page .theme{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:3px;padding:5px 9px;border:1px solid var(--pmp-guide-ivory-border);border-radius:999px;background:transparent;color:var(--navy);font-size:10.5px;font-weight:700;cursor:pointer}
+#pmp-page .theme:hover{background:rgba(23,56,98,.06)}
+#pmp-page .mobilebtn{display:none;min-height:48px;align-items:center;gap:18px;padding:10px 4px;border:0;background:transparent;color:var(--navy);font:700 16px var(--sans);cursor:pointer}
+#pmp-page .hamburger{display:grid;width:24px;gap:5px}
+#pmp-page .hamburger span{display:block;height:2px;border-radius:10px;background:currentColor}
+#pmp-page .mobile{position:fixed;z-index:1600;inset:0;display:grid;grid-template-rows:auto 1fr;visibility:hidden;overflow-y:auto;padding:28px;background:var(--navy);opacity:0;transform:translateY(-10px);transition:.18s ease}
+#pmp-page .mobile.open{visibility:visible;opacity:1;transform:none}
+#pmp-page .mobiletop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#pmp-page .mobilelogo{width:125px;height:auto;padding:6px;border-radius:6px;background:var(--pmp-guide-ivory)}
+#pmp-page .mobilecontrols{display:flex;align-items:center;gap:10px}
+#pmp-page .mobiletop .theme{background:var(--pmp-guide-ivory)}
+#pmp-page .close{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+#pmp-page .mobilelinks{display:grid;align-content:center;gap:6px}
+#pmp-page .mobilelinks a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-family:var(--serif);font-size:27px;line-height:1.2}
+#pmp-page main [id]{scroll-margin-top:calc(var(--pmp-guide-header-height) + 1px)}
+.hero{padding:94px 0 82px;background:var(--b)}.herogrid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:72px}.step{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--heading);font-size:12px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:var(--cta)}.hero strong{color:#4c97cd}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.visual{padding:34px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.visual h2{margin:18px 0 0;color:var(--heading);font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.12}.mini{display:grid;gap:10px;margin-top:26px}.minir{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--b)}.mi{display:grid;width:34px;height:34px;place-items:center;border-radius:8px;background:rgba(76,168,235,.12);color:#4ca8eb;font-weight:900}.minir strong{display:block;color:var(--heading);font-size:14px}.minir span{display:block;margin-top:2px;color:var(--muted2);font-size:12px}.strip{background:var(--a);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.stripgrid{display:grid;grid-template-columns:repeat(4,1fr)}.si{padding:23px;text-align:center;border-right:1px solid var(--border)}.si:last-child{border-right:0}.si strong{display:block;color:var(--heading);font-size:13px;text-transform:uppercase}.si span{display:block;margin-top:5px;color:var(--muted2);font-size:13px}.bgA{background:var(--a)}.bgB{background:var(--b)}.twocol{display:grid;grid-template-columns:.83fr 1.17fr;gap:82px;align-items:start}.definition{position:sticky;top:132px;padding:30px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.definition small{color:#4c97cd;font-size:11px;font-weight:800;text-transform:uppercase}.definition p{margin:16px 0 0;color:var(--heading);font-family:var(--serif);font-size:25px;line-height:1.38}.copy p{margin:24px 0 0;color:var(--copy);font-size:17px;line-height:1.8}.copy strong{color:var(--heading)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}.card{padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.icon{display:grid;width:46px;height:46px;place-items:center;border-radius:10px;background:rgba(76,168,235,.12);color:#4ca8eb;font-weight:900}.card h3{margin:20px 0 8px;color:var(--heading);font-family:var(--serif);font-size:24px;font-weight:500}.card p{margin:0;color:var(--muted2);font-size:15px;line-height:1.7}.result{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);color:var(--heading);font-size:13px;font-weight:700}.note{margin-top:20px;padding:18px 20px;border-left:4px solid #4ca8eb;border-radius:8px;background:rgba(76,168,235,.08);color:var(--copy);font-size:14px;line-height:1.7}.roadmap{display:grid;gap:10px;margin-top:38px}.road{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}.age{display:grid;min-height:52px;place-items:center;border-radius:10px;background:rgba(76,168,235,.12);color:#4ca8eb;font-size:13px;font-weight:800;text-align:center}.road h3{margin:0;color:var(--heading);font-size:16px}.road p{margin:4px 0 0;color:var(--muted2);font-size:13px}.info{display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.infoside{display:grid;place-items:center;min-height:300px;background:var(--b)}.infosymbol{color:#4ca8eb;font-family:var(--serif);font-size:76px;text-align:center}.infosymbol span{display:block;margin-top:10px;color:var(--muted2);font-family:var(--sans);font-size:11px;font-weight:800;text-transform:uppercase}.infocopy{display:grid;align-content:center;padding:42px}.infocopy h2{margin:0;color:var(--heading);font-family:var(--serif);font-size:clamp(32px,4vw,46px);font-weight:500}.infocopy p{margin:16px 0 0;color:var(--muted2);font-size:15px;line-height:1.72}.ctagrid{display:grid;grid-template-columns:1fr auto;gap:54px;align-items:center}.ctaactions{display:grid;min-width:250px;gap:10px}
+#pmp-page .footer{background:var(--pmp-guide-ivory);padding:10px 0 8px;color:var(--navy);border-top:1px solid var(--pmp-guide-ivory-border)}
+#pmp-page .footmain{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+#pmp-page .footlogo{width:60px;height:auto}
+#pmp-page .domain{color:var(--navy);font-size:11px;font-weight:700}
+#pmp-page .footbottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;margin-top:5px;padding-top:6px;border-top:1px solid var(--pmp-guide-ivory-border);color:var(--text);font-size:9px;line-height:1.35}
+#pmp-page .footlegal{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right}
+#pmp-page .footlegal a{color:var(--navy);font-weight:600}
+#pmp-page .footer a:hover{text-decoration:underline}
+@media(max-width:980px){.c{width:min(100% - 36px,760px)}.herogrid,.twocol,.info,.ctagrid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.definition{position:static}}@media(max-width:640px){.c{width:min(100% - 28px,560px)}.sec{padding:60px 0}.hero{padding:58px 0 52px}.h1{font-size:clamp(40px,12vw,54px)}.h2{font-size:clamp(34px,10vw,44px)}.actions{display:grid}.btn{width:100%}.stripgrid{grid-template-columns:1fr}.si{border-right:0;border-bottom:1px solid var(--border)}.si:last-child{border-bottom:0}.road{grid-template-columns:64px 1fr}.infocopy{padding:30px 22px}.ctaactions{width:100%;min-width:0}}
+
+@media(min-width:981px) and (max-width:1120px){
+  #pmp-page .headerin{grid-template-columns:106px 1fr auto;column-gap:24px}
+  #pmp-page .nav{gap:20px}
+}
+@media(max-width:980px){
+  #pmp-page{--pmp-guide-header-height:88px}
+  #pmp-page .nav,#pmp-page .controls{display:none}
+  #pmp-page .mobilebtn{display:inline-flex}
+  #pmp-page .headerin{grid-template-columns:1fr auto}
+  #pmp-page .logo{width:96px}
+}
+@media(max-width:640px){
+  #pmp-page{--pmp-guide-header-height:80px}
+  #pmp-page .logo{width:84px}
+  #pmp-page .footbottom{grid-template-columns:1fr;gap:4px}
+  #pmp-page .footlegal{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;text-align:left}
+}
+</style>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="pmp-page" data-theme="dark">
+<div class="mobile" id="mobile" aria-hidden="true">
+  <div class="mobiletop">
+    <img class="mobilelogo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+    <div class="mobilecontrols">
+      <button class="theme" type="button" data-pmp-guide-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button>
+      <button class="close" id="close" type="button" aria-label="Cerrar menú">×</button>
+    </div>
+  </div>
+  <nav class="mobilelinks" aria-label="Navegación móvil"><a href="../inicio/">Inicio</a><a href="#que-es">Qué es</a><a href="#objetivos">Qué calcula</a><a href="#estrategia">Estrategia</a><a href="#resultados">Resultados</a><a href="../plan-maestro-patrimonial/">Iniciar herramienta</a></nav>
+</div>
+
+<header class="header"><div class="c headerin">
+  <a class="logo" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+  <nav class="nav" aria-label="Navegación principal"><a href="../inicio/">Inicio</a><a href="#que-es">Qué es</a><a href="#objetivos">Qué calcula</a><a href="#estrategia">Estrategia</a><a href="#resultados">Resultados</a></nav>
+  <div class="controls"><a class="btn" href="../plan-maestro-patrimonial/">Crear mi plan</a><button class="theme" type="button" data-pmp-guide-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button></div>
+  <button class="mobilebtn" id="open" type="button" aria-controls="mobile" aria-expanded="false">
+    <span>Menú</span><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+</div></header>
+<main>
+<section class="hero"><div class="c herogrid"><div><div class="step"><span class="dot"></span>Paso 1 de 2: comprenda la herramienta</div><div class="ey">Plan Maestro Patrimonial</div><h1 class="h1">Convierta un objetivo futuro en una <strong>hoja de ruta patrimonial.</strong></h1><p class="lead">Planifique cómo sus aportes, el tiempo y el crecimiento esperado podrían construir patrimonio hacia una edad u objetivo definido.</p><div class="actions"><a class="btn" href="../plan-maestro-patrimonial/">Crear mi Plan Maestro Patrimonial</a><a class="btn" href="#que-es">Entender cómo funciona</a></div></div><aside class="visual"><div class="ey">De objetivo a estrategia</div><h2>La herramienta conecta cuánto quiere construir con cuánto puede aportar y durante cuánto tiempo.</h2><div class="mini"><div class="minir"><div class="mi">1</div><div><strong>Defina el objetivo</strong><span>Patrimonio, capital objetivo o retiro mensual.</span></div></div><div class="minir"><div class="mi">2</div><div><strong>Configure el horizonte</strong><span>Edad actual, edad objetivo, rendimiento e inflación.</span></div></div><div class="minir"><div class="mi">3</div><div><strong>Construya la estrategia</strong><span>Aportes regulares, etapas y Capital adicional.</span></div></div></div></aside></div></section>
+<section class="strip"><div class="c stripgrid"><div class="si"><strong>Objetivo</strong><span>Qué quiere construir</span></div><div class="si"><strong>Tiempo</strong><span>Cuándo quiere alcanzarlo</span></div><div class="si"><strong>Aportes</strong><span>Cómo financiará la estrategia</span></div><div class="si"><strong>Escenarios</strong><span>Cómo cambia el resultado</span></div></div></section>
+<section class="sec bgA" id="que-es"><div class="c twocol"><aside class="definition"><small>Definición sencilla</small><p>El Plan Maestro Patrimonial transforma un objetivo financiero de largo plazo en una proyección organizada por etapas.</p></aside><div class="copy"><div class="ey">Qué es esta herramienta</div><h2 class="h2">No se limita a proyectar una cifra final. Organiza cómo podría llegar hasta ella.</h2><p>Combina edad actual, edad objetivo, rendimiento esperado, inflación y estrategia de aportes para proyectar cómo podría evolucionar su patrimonio con el tiempo.</p><p>Puede trabajar con aportes regulares, incorporar <strong>Capital adicional</strong> y dividir la estrategia en diferentes etapas cuando su capacidad de inversión cambia a lo largo de los años.</p><p>El resultado funciona como una hoja de ruta para comprender la relación entre <strong>lo que aporta, el tiempo disponible y el crecimiento esperado.</strong></p></div></div></section>
+<section class="sec bgB" id="objetivos"><div class="c"><div class="ey">Qué puede planificar</div><h2 class="h2">Tres formas de comenzar según la pregunta que quiere responder.</h2><p class="lead">Cada opción utiliza la misma lógica patrimonial, pero cambia cuál es la variable principal que calcula la herramienta.</p><div class="grid3"><article class="card"><div class="icon">↗</div><h3>Crear patrimonio</h3><p>Indique cuánto puede invertir periódicamente y durante cuánto tiempo.</p><div class="result">Calcula cuánto patrimonio podría acumular.</div></article><article class="card"><div class="icon">◎</div><h3>Objetivo de capital</h3><p>Indique el patrimonio que desea alcanzar a una edad objetivo.</p><div class="result">Calcula la inversión periódica estimada requerida.</div></article><article class="card"><div class="icon">$</div><h3>Retiro mensual</h3><p>Indique el ingreso mensual que desea recibir durante su retiro.</p><div class="result">Calcula el capital objetivo y la inversión periódica estimada.</div></article></div></div></section>
+<section class="sec bgA" id="estrategia"><div class="c"><div class="ey">Cómo se construye</div><h2 class="h2">La estrategia puede adaptarse a diferentes momentos de su vida.</h2><p class="lead">No necesariamente invertirá la misma cantidad durante todo el horizonte. Por eso el plan puede dividirse en etapas.</p><div class="grid3"><article class="card"><div class="icon">01</div><h3>Aportes regulares</h3><p>Defina el monto, frecuencia y periodo durante el cual realizará aportes de forma periódica.</p></article><article class="card"><div class="icon">02</div><h3>Capital adicional</h3><p>Incorpore montos ocasionales dentro de la estrategia para reflejar recursos que espera invertir en determinados momentos.</p></article><article class="card"><div class="icon">03</div><h3>Nuevas etapas</h3><p>Divida el horizonte cuando espera que cambie su capacidad de aporte o desea estructurar el plan en periodos distintos.</p></article></div><div class="note">El objetivo de trabajar por etapas es representar una estrategia realista. El plan puede actualizarse si cambian sus ingresos, prioridades, edad objetivo o capacidad de inversión.</div></div></section>
+<section class="sec bgB" id="resultados"><div class="c"><div class="ey">Qué obtiene</div><h2 class="h2">Un dashboard para interpretar la estrategia, no solamente una cifra final.</h2><p class="lead">Después de calcular el plan, la herramienta organiza los principales resultados para facilitar su lectura.</p><div class="grid3"><article class="card"><div class="ey">Resultado principal</div><h3>Aporte o patrimonio estimado</h3><p>Según el objetivo elegido, muestra la inversión periódica requerida o el patrimonio que podría construir.</p></article><article class="card"><div class="ey">Composición</div><h3>Dinero aportado y crecimiento</h3><p>Diferencia cuánto colocó usted de cuánto crecimiento se habría generado bajo los supuestos utilizados.</p></article><article class="card"><div class="ey">Poder adquisitivo</div><h3>Valor en dinero de hoy</h3><p>Compara el patrimonio futuro con una estimación de su capacidad de compra actual considerando inflación.</p></article><article class="card"><div class="ey">Comparación</div><h3>Tres escenarios</h3><p>Muestra cómo cambia el resultado bajo un escenario conservador, base y favorable.</p></article><article class="card"><div class="ey">Seguimiento</div><h3>Hoja de ruta patrimonial</h3><p>Ordena los principales momentos del plan por edad: inicio, etapas, Capital adicional y edad objetivo.</p></article><article class="card"><div class="ey">Detalle</div><h3>Proyección anual</h3><p>Muestra año por año la evolución de los aportes y del patrimonio estimado.</p></article></div></div></section>
+<section class="sec bgA"><div class="c"><div class="ey">Cómo leer la hoja de ruta</div><h2 class="h2">El tiempo convierte la estrategia en una secuencia de decisiones.</h2><div class="roadmap"><div class="road"><div class="age">Hoy</div><div><h3>Inicio del Plan Maestro Patrimonial</h3><p>Se define el objetivo y comienza la estrategia.</p></div></div><div class="road"><div class="age">Etapa 1</div><div><h3>Comienzan los aportes regulares</h3><p>Se ejecuta la primera fase de inversión según el monto y frecuencia definidos.</p></div></div><div class="road"><div class="age">Durante</div><div><h3>Capital adicional</h3><p>Se incorporan los montos adicionales programados en los años correspondientes.</p></div></div><div class="road"><div class="age">Objetivo</div><div><h3>Edad o capital objetivo</h3><p>La proyección muestra el patrimonio estimado bajo los supuestos configurados.</p></div></div></div></div></section>
+<section class="sec bgB"><div class="c"><div class="info"><div class="infoside"><div class="infosymbol">PDF<span>hoja de ruta</span></div></div><div class="infocopy"><h2>Guarde su simulación y genere un documento para revisarla después.</h2><p>La herramienta permite descargar un PDF con resumen ejecutivo, estrategia por etapas, crecimiento del patrimonio, escenarios, hoja de ruta, proyección anual y consideraciones importantes.</p><p>También puede guardar el proyecto en formato <strong>.MAP</strong> para recuperar la simulación posteriormente. Los datos utilizados por la herramienta permanecen en su navegador durante el uso.</p></div></div></div></section>
+<section class="sec bgA"><div class="c twocol"><aside class="definition"><small>Interpretación responsable</small><p>Una proyección sirve para tomar mejores decisiones hoy, no para prometer exactamente qué ocurrirá en el futuro.</p></aside><div class="copy"><div class="ey">Qué debe tener en cuenta</div><h2 class="h2">Los resultados dependen de los supuestos que usted configure.</h2><p>El rendimiento puede variar, el capital puede fluctuar y la inflación modifica la capacidad de compra futura.</p><p>Los costos utilizados dependen de la configuración y del plazo aplicable. La estrategia definitiva también debe considerar liquidez, perfil de riesgo, objetivos y circunstancias personales.</p><p>El Plan Maestro Patrimonial es una <strong>herramienta educativa y de planificación</strong> que no sustituye una asesoría patrimonial personalizada 1 a 1.</p></div></div></section>
+<section class="sec bgB"><div class="c ctagrid"><div><div class="ey">Paso 2 de 2</div><h2 class="h2">Construya su propia hoja de ruta patrimonial.</h2><p class="lead">Defina el objetivo, configure sus supuestos y estructure una estrategia por etapas para visualizar cómo podría evolucionar su patrimonio.</p></div><div class="ctaactions"><a class="btn" href="../plan-maestro-patrimonial/">Crear mi Plan Maestro</a><a class="btn" href="../agenda/">Agendar asesoría</a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="c">
+    <div class="footmain">
+      <a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img class="footlogo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+      <a class="domain" href="../inicio/">mapfinancialadvisors.com</a>
+    </div>
+    <div class="footbottom">
+      <span>© <span id="year"></span> MAP Financial Advisors.</span>
+      <span class="footlegal">
+        <span>Herramienta educativa y de planificación. Las proyecciones no garantizan rendimientos y no sustituyen una asesoría patrimonial personalizada 1 a 1.</span>
+        <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  const root=document.getElementById("pmp-page");
+  const themeButtons=root.querySelectorAll("[data-pmp-guide-theme]");
+  const themeKey="map-theme";
+
+  function setTheme(theme){
+    root.dataset.theme=theme;
+    const nextIsLight=theme==="dark";
+    themeButtons.forEach(button=>{
+      button.firstElementChild.textContent=nextIsLight?"☀":"☾";
+      button.lastElementChild.textContent=nextIsLight?"Light":"Dark";
+      button.setAttribute("aria-label","Cambiar a modo "+(nextIsLight?"claro":"oscuro"));
+    });
+  }
+
+  let initialTheme="dark";
+  try {
+    if(localStorage.getItem(themeKey)==="light") initialTheme="light";
+  } catch {
+    // El selector también funciona si el navegador restringe el almacenamiento.
+  }
+  setTheme(initialTheme);
+  themeButtons.forEach(button=>button.addEventListener("click",()=>{
+    const theme=root.dataset.theme==="dark"?"light":"dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem(themeKey,theme);
+    } catch {
+      // El tema sigue activo durante la visita.
+    }
+  }));
+
+  const mobile=root.querySelector("#mobile");
+  const openButton=root.querySelector("#open");
+  const closeButton=root.querySelector("#close");
+  let previousOverflow="";
+
+  function openMenu(){
+    if(mobile.classList.contains("open")) return;
+    previousOverflow=document.documentElement.style.overflow;
+    mobile.classList.add("open");
+    mobile.setAttribute("aria-hidden","false");
+    openButton.setAttribute("aria-expanded","true");
+    document.documentElement.style.overflow="hidden";
+    closeButton.focus({preventScroll:true});
+  }
+
+  function closeMenu(){
+    if(!mobile.classList.contains("open")) return;
+    openButton.focus({preventScroll:true});
+    mobile.classList.remove("open");
+    mobile.setAttribute("aria-hidden","true");
+    openButton.setAttribute("aria-expanded","false");
+    document.documentElement.style.overflow=previousOverflow;
+  }
+
+  openButton.addEventListener("click",openMenu);
+  closeButton.addEventListener("click",closeMenu);
+  mobile.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") closeMenu();
+  });
+  root.querySelector("#year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfil de Riesgo | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="risk-profile-app" data-theme="dark">
+  <style>
+    #risk-profile-app {
+      --rp-bg: #0f172a;
+      --rp-bg-deep: #080c14;
+      --rp-card: #111827;
+      --rp-option: #0b0f17;
+      --rp-border: #374151;
+      --rp-border-soft: #263244;
+      --rp-text: #f9fafb;
+      --rp-muted: #cbd5e1;
+      --rp-muted-2: #94a3b8;
+
+      --rp-blue: #081f5c;
+      --rp-blue-2: #173862;
+      --rp-blue-3: #24598f;
+      --rp-blue-4: #3b6fa3;
+
+      font-family: "Poppins", "Montserrat", Arial, sans-serif;
+      color: var(--rp-text);
+      width: 100vw;
+      max-width: 100vw;
+      min-height: 100vh;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      box-sizing: border-box;
+      background: radial-gradient(circle at top, #182032 0%, #0f172a 42%, #080c14 100%);
+      padding: 42px 18px 70px;
+      overflow-x: hidden;
+    }
+
+    #risk-profile-app * {
+      box-sizing: border-box;
+    }
+
+    .rp-shell {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .rp-topbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+
+    .rp-logo {
+      max-width: 230px;
+      height: auto;
+      display: block;
+    }
+
+    .rp-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--rp-card);
+      border-radius: 14px;
+      border: 1px solid var(--rp-border-soft);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .rp-body {
+      padding: 54px 52px 48px;
+    }
+
+    .rp-progress-wrap {
+      margin-bottom: 32px;
+    }
+
+    .rp-progress-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--rp-text);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    #rp-progress-percent {
+      color: #9cc4ff;
+    }
+
+    .rp-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #2a2d31;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rp-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #173862;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .rp-card {
+      background: transparent;
+    }
+
+    .rp-center {
+      text-align: center;
+    }
+
+    .rp-title {
+      font-size: 34px;
+      line-height: 1.12;
+      font-weight: 900;
+      margin: 0 0 28px;
+      color: var(--rp-text);
+      text-align: center;
+    }
+
+    .rp-subtitle {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      color: var(--rp-text);
+      font-size: 17px;
+      line-height: 1.55;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .rp-info-box {
+      background: var(--rp-option);
+      border: 1px solid var(--rp-border-soft);
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin: 28px auto 18px;
+      text-align: left;
+    }
+
+    .rp-info-title {
+      color: var(--rp-text);
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 18px;
+    }
+
+    .rp-info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .rp-info-list li {
+      color: var(--rp-text);
+      font-size: 15px;
+      line-height: 1.35;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .rp-info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #9cc4ff;
+      font-weight: 900;
+    }
+
+    .rp-time-note {
+      text-align: center;
+      color: var(--rp-muted);
+      font-size: 15px;
+      margin: 18px 0 20px;
+    }
+
+    .rp-data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 26px 0 10px;
+    }
+
+    .rp-field {
+      text-align: left;
+    }
+
+    .rp-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--rp-text);
+      margin-bottom: 8px;
+    }
+
+    .rp-input,
+    .rp-select {
+      width: 100%;
+      min-height: 46px;
+      background: var(--rp-option);
+      border: 1px solid var(--rp-border);
+      border-radius: 8px;
+      color: var(--rp-text);
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .rp-input:focus,
+    .rp-select:focus {
+      border-color: #2f5fa7;
+      box-shadow: 0 0 0 2px rgba(47, 95, 167, 0.25);
+    }
+
+    .rp-field-error {
+      color: #ff9a9a;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .rp-field.has-error .rp-field-error {
+      display: block;
+    }
+
+    .rp-question-title {
+      font-size: 34px;
+      line-height: 1.12;
+      color: var(--rp-text);
+      margin: 0 0 34px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .rp-options {
+      display: grid;
+      gap: 18px;
+    }
+
+    .rp-option {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      width: 100%;
+      padding: 20px 18px;
+      border: 1.5px solid var(--rp-border);
+      border-radius: 9px;
+      background: var(--rp-option);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      color: var(--rp-text);
+      min-height: 60px;
+    }
+
+    .rp-option:hover {
+      border-color: #2f5fa7;
+      background: #111827;
+    }
+
+    .rp-option.selected {
+      border-color: #2f5fa7;
+      background: linear-gradient(135deg, rgba(8, 31, 92, 0.76), rgba(23, 56, 98, 0.45));
+      box-shadow: 0 0 0 1px rgba(47, 95, 167, 0.22);
+    }
+
+    .rp-number {
+      flex: 0 0 25px;
+      height: 25px;
+      width: 25px;
+      border-radius: 5px;
+      border: 1px solid #4b5563;
+      color: var(--rp-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rp-option.selected .rp-number {
+      border-color: #9cc4ff;
+      background: var(--rp-blue);
+      color: #ffffff;
+    }
+
+    .rp-option-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rp-option-title {
+      color: var(--rp-text);
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .rp-option-desc {
+      color: var(--rp-muted);
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .rp-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 42px;
+      flex-wrap: wrap;
+    }
+
+    .rp-actions-center {
+      justify-content: center;
+    }
+
+    .rp-result-actions-top {
+      justify-content: center;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .rp-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+      min-width: 140px;
+    }
+
+    .rp-btn-primary,
+    .rp-btn-download {
+      background: var(--rp-blue-2);
+      color: #ffffff;
+      border: 1px solid #31517c;
+    }
+
+    .rp-btn-primary:hover,
+    .rp-btn-download:hover {
+      background: var(--rp-blue);
+      transform: translateY(-1px);
+    }
+
+    .rp-btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .rp-btn-secondary {
+      background: #2a2d31;
+      color: var(--rp-text);
+      border: 1px solid #374151;
+    }
+
+    .rp-btn-secondary:hover {
+      background: #343840;
+    }
+
+    .rp-result-hero {
+      text-align: center;
+      padding-top: 4px;
+      margin-bottom: 34px;
+    }
+
+    .rp-result-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .rp-result-icon {
+      width: 98px;
+      height: 98px;
+      border-radius: 999px;
+      border: 2px solid #3d414b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #9cc4ff;
+      font-size: 48px;
+      font-weight: 900;
+      background: #20232b;
+    }
+
+    .rp-result-title-wrap {
+      text-align: left;
+    }
+
+    .rp-result-label {
+      color: var(--rp-text);
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .rp-result-profile {
+      color: #9cc4ff;
+      font-size: 32px;
+      line-height: 1.12;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .rp-result-description {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--rp-text);
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .rp-section-box {
+      background: var(--rp-option);
+      border: 1px solid var(--rp-border-soft);
+      border-radius: 13px;
+      padding: 28px 26px;
+      margin-top: 26px;
+    }
+
+    .rp-section-title {
+      text-align: center;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 900;
+      margin: 0 0 28px;
+      color: var(--rp-text);
+    }
+
+    .rp-allocation-list {
+      display: grid;
+      gap: 26px;
+    }
+
+    .rp-allocation-item {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rp-allocation-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .rp-asset-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rp-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      flex: 0 0 16px;
+    }
+
+    .rp-asset-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--rp-text);
+    }
+
+    .rp-asset-percent {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .rp-bar-track {
+      position: relative;
+      width: 100%;
+      height: 34px;
+      background: #1b1d22;
+      border: 1px solid #2a2e35;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rp-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .rp-protection-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      background: rgba(156, 196, 255, 0.08);
+      border: 1px solid rgba(156, 196, 255, 0.38);
+      color: #dbeafe;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .rp-note {
+      background: transparent;
+      border: 1px solid var(--rp-border);
+      color: var(--rp-muted);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 760px) {
+      #risk-profile-app {
+        padding: 26px 10px 50px;
+      }
+
+      .rp-topbar {
+        margin-bottom: 28px;
+      }
+
+      .rp-logo {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+
+      .rp-body {
+        padding: 34px 20px 32px;
+      }
+
+      .rp-title,
+      .rp-question-title {
+        font-size: 26px;
+      }
+
+      .rp-subtitle {
+        font-size: 15px;
+      }
+
+      .rp-data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rp-option {
+        gap: 14px;
+        padding: 16px 14px;
+      }
+
+      .rp-option-title,
+      .rp-option-desc {
+        font-size: 14px;
+      }
+
+      .rp-actions {
+        flex-direction: column;
+      }
+
+      .rp-btn {
+        width: 100%;
+      }
+
+      .rp-result-main {
+        flex-direction: column;
+      }
+
+      .rp-result-title-wrap {
+        text-align: center;
+      }
+
+      .rp-result-label,
+      .rp-result-profile {
+        font-size: 27px;
+      }
+    }
+  </style>
+
+  <style id="rp-map-standard-v1">
+    /* ======================================================
+       MAP TEST STANDARD v1 — PERFIL DE RIESGO
+       FASE 1: interfaz web únicamente.
+       No modifica preguntas, puntajes, perfiles ni PDF.
+    ====================================================== */
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Contenedores del bloque Perfil de Riesgo en GHL. */
+    #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #risk-profile-app) {
+      padding: 0;
+    }
+
+    #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #risk-profile-app) > .inner {
+      width: 100%;
+      max-width: none;
+    }
+
+    #risk-profile-app {
+      --rp-map-navy: #173862;
+      --rp-map-ivory: var(--map-identidad-fondo);
+      --rp-map-ivory-border: var(--map-identidad-borde);
+      --rp-map-navy-dark: #0e2746;
+      --rp-map-cta: #4ca8eb;
+      --rp-map-cta-hover: #3d95d2;
+      --rp-map-cream: #f4f0ed;
+      --rp-map-white: #ffffff;
+      --rp-map-ink: #102039;
+      --rp-map-text: #334155;
+      --rp-map-muted: #687386;
+      --rp-map-dark-a: #06101d;
+      --rp-map-dark-b: #0d2032;
+      --rp-map-light-border: rgba(23,56,98,.14);
+      --rp-map-dark-border: rgba(112,178,228,.18);
+
+      width: 100vw;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0 0 0 calc(50% - 50vw);
+      padding: 0;
+      overflow-x: clip;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    body > #risk-profile-app,
+    #preview-container .custom-code-container > #risk-profile-app {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    #risk-profile-app[data-theme="light"] {
+      --rp-page-a: #ffffff;
+      --rp-page-b: #f4f0ed;
+      --rp-surface: #ffffff;
+      --rp-option-bg: #ffffff;
+      --rp-heading: #102039;
+      --rp-copy: #334155;
+      --rp-soft: #687386;
+      --rp-line: var(--rp-map-light-border);
+      --rp-option-hover: #f7fafc;
+      --rp-option-selected: #eef6fb;
+      --rp-field-bg: #ffffff;
+      --rp-track: #e7edf3;
+      --rp-secondary-bg: #ffffff;
+      --rp-secondary-text: #173862;
+      --rp-result-icon-bg: #eef6fb;
+      background: var(--rp-page-a);
+      color: var(--rp-copy);
+    }
+
+    #risk-profile-app[data-theme="dark"] {
+      --rp-page-a: #06101d;
+      --rp-page-b: #0d2032;
+      --rp-surface: #0d2032;
+      --rp-option-bg: #091625;
+      --rp-heading: #f7fbff;
+      --rp-copy: #d7e2ed;
+      --rp-soft: #a9bbcb;
+      --rp-line: var(--rp-map-dark-border);
+      --rp-option-hover: #10243a;
+      --rp-option-selected: rgba(76,168,235,.11);
+      --rp-field-bg: #081524;
+      --rp-track: #183047;
+      --rp-secondary-bg: #10243a;
+      --rp-secondary-text: #f7fbff;
+      --rp-result-icon-bg: #10243a;
+      background: var(--rp-page-a);
+      color: var(--rp-copy);
+    }
+
+    #risk-profile-app * { box-sizing: border-box; }
+
+    #risk-profile-app .rp-map-container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    #risk-profile-app .rp-map-header {
+      position: sticky;
+      z-index: 1000;
+      top: 0;
+      width: 100%;
+      background: var(--rp-map-ivory);
+      border-bottom: 1px solid var(--rp-map-ivory-border);
+    }
+
+    #risk-profile-app .rp-map-header-inner {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      min-height: 96px;
+      gap: 32px;
+    }
+
+    #risk-profile-app .rp-map-logo {
+      display: block;
+      width: 106px;
+    }
+
+    #risk-profile-app .rp-map-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #risk-profile-app .rp-map-header-title {
+      display: grid;
+      justify-items: center;
+      line-height: 1.15;
+    }
+
+    #risk-profile-app .rp-map-header-title strong {
+      color: var(--rp-map-navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    #risk-profile-app .rp-map-header-title span {
+      margin-top: 5px;
+      color: var(--rp-map-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #risk-profile-app .rp-map-header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    #risk-profile-app .rp-map-btn,
+    #risk-profile-app .rp-map-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    #risk-profile-app .rp-map-header-cta {
+      min-height: 54px;
+      padding: 14px 25px;
+      border: 1px solid var(--rp-map-cta);
+      border-radius: 8px;
+      background: var(--rp-map-cta);
+      color: #06101d;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    #risk-profile-app .rp-map-header-cta:hover {
+      background: var(--rp-map-cta-hover);
+      border-color: var(--rp-map-cta-hover);
+    }
+
+    #risk-profile-app .rp-map-theme {
+      min-height: 32px;
+      gap: 3px;
+      padding: 5px 9px;
+      border: 1px solid var(--rp-map-ivory-border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--rp-map-navy);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #risk-profile-app .rp-map-theme:hover {
+      background: rgba(23,56,98,.06);
+    }
+
+    /* APP */
+    #risk-profile-app .rp-shell {
+      max-width: none;
+      margin: 0;
+      padding: 72px 0 84px;
+      background: var(--rp-page-a);
+    }
+
+    #risk-profile-app .rp-topbar {
+      display: none !important;
+    }
+
+    #risk-profile-app .rp-wrapper {
+      width: min(900px, calc(100% - 48px));
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--rp-line);
+      border-radius: 20px;
+      background: var(--rp-surface);
+      box-shadow: 0 20px 55px rgba(16,32,57,.10);
+    }
+
+    #risk-profile-app[data-theme="dark"] .rp-wrapper {
+      box-shadow: 0 22px 58px rgba(0,0,0,.25);
+    }
+
+    #risk-profile-app .rp-body {
+      padding: 48px 50px 44px;
+    }
+
+    /* PROGRESO */
+    #risk-profile-app .rp-progress-wrap {
+      margin-bottom: 34px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rp-line);
+    }
+
+    #risk-profile-app .rp-progress-text {
+      margin-bottom: 11px;
+      color: var(--rp-heading);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    #risk-profile-app #rp-progress-percent { color: var(--rp-map-cta); }
+
+    #risk-profile-app .rp-progress-track {
+      height: 7px;
+      background: var(--rp-track);
+    }
+
+    #risk-profile-app .rp-progress-bar { background: var(--rp-map-cta); }
+
+    /* TIPOGRAFÍA */
+    #risk-profile-app .rp-title,
+    #risk-profile-app .rp-question-title {
+      color: var(--rp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+
+    #risk-profile-app .rp-title {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4.5vw, 48px);
+      line-height: 1.08;
+    }
+
+    #risk-profile-app .rp-question-title {
+      max-width: 760px;
+      margin: 0 auto 32px;
+      font-size: clamp(29px, 3.8vw, 40px);
+      line-height: 1.12;
+    }
+
+    #risk-profile-app .rp-subtitle,
+    #risk-profile-app .rp-time-note,
+    #risk-profile-app .rp-result-description,
+    #risk-profile-app .rp-note {
+      color: var(--rp-soft);
+    }
+
+    #risk-profile-app .rp-subtitle {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* BIENVENIDA */
+    #risk-profile-app .rp-info-box,
+    #risk-profile-app .rp-section-box {
+      border: 1px solid var(--rp-line);
+      background: var(--rp-option-bg);
+    }
+
+    #risk-profile-app .rp-info-box {
+      margin-top: 30px;
+      padding: 25px 27px;
+      border-radius: 14px;
+    }
+
+    #risk-profile-app .rp-info-title,
+    #risk-profile-app .rp-info-list li,
+    #risk-profile-app .rp-field label {
+      color: var(--rp-heading);
+    }
+
+    #risk-profile-app .rp-info-list li::before { color: var(--rp-map-cta); }
+
+    #risk-profile-app .rp-input,
+    #risk-profile-app .rp-select {
+      min-height: 50px;
+      border: 1px solid var(--rp-line);
+      border-radius: 10px;
+      background: var(--rp-field-bg);
+      color: var(--rp-heading);
+    }
+
+    #risk-profile-app .rp-input:focus,
+    #risk-profile-app .rp-select:focus {
+      border-color: var(--rp-map-cta);
+      box-shadow: 0 0 0 3px rgba(76,168,235,.13);
+    }
+
+    /* OPCIONES */
+    #risk-profile-app .rp-options { gap: 13px; }
+
+    #risk-profile-app .rp-option {
+      min-height: 68px;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--rp-line);
+      border-radius: 12px;
+      background: var(--rp-option-bg);
+      color: var(--rp-heading);
+      box-shadow: none;
+    }
+
+    #risk-profile-app .rp-option:hover {
+      border-color: rgba(76,168,235,.65);
+      background: var(--rp-option-hover);
+      transform: translateY(-1px);
+    }
+
+    #risk-profile-app .rp-option.selected {
+      border-color: var(--rp-map-cta);
+      background: var(--rp-option-selected);
+      box-shadow: 0 0 0 1px rgba(76,168,235,.15);
+    }
+
+    #risk-profile-app .rp-number {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--rp-line);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--rp-soft);
+      font-size: 12px;
+    }
+
+    #risk-profile-app .rp-option.selected .rp-number {
+      border-color: var(--rp-map-cta);
+      background: var(--rp-map-cta);
+      color: #06101d;
+    }
+
+    #risk-profile-app .rp-option-title {
+      color: var(--rp-heading);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    #risk-profile-app .rp-option-desc {
+      color: var(--rp-soft);
+      font-size: 14px;
+    }
+
+    /* BOTONES */
+    #risk-profile-app .rp-btn {
+      min-height: 48px;
+      padding: 12px 21px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    #risk-profile-app .rp-btn-primary,
+    #risk-profile-app .rp-btn-download {
+      border: 1px solid var(--rp-map-cta);
+      background: var(--rp-map-cta);
+      color: #06101d;
+    }
+
+    #risk-profile-app .rp-btn-primary:hover,
+    #risk-profile-app .rp-btn-download:hover {
+      border-color: var(--rp-map-cta-hover);
+      background: var(--rp-map-cta-hover);
+      color: #06101d;
+    }
+
+    #risk-profile-app .rp-btn-secondary {
+      border: 1px solid var(--rp-line);
+      background: var(--rp-secondary-bg);
+      color: var(--rp-secondary-text);
+    }
+
+    #risk-profile-app .rp-btn-secondary:hover {
+      border-color: rgba(76,168,235,.45);
+      background: var(--rp-option-hover);
+    }
+
+    /* RESULTADO */
+    #risk-profile-app .rp-result-hero { margin-bottom: 28px; }
+
+    #risk-profile-app .rp-result-icon {
+      width: 82px;
+      height: 82px;
+      border: 1px solid var(--rp-line);
+      background: var(--rp-result-icon-bg);
+      color: var(--rp-map-cta);
+      font-size: 38px;
+    }
+
+    #risk-profile-app .rp-result-label {
+      color: var(--rp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    #risk-profile-app .rp-result-profile {
+      color: var(--rp-map-cta);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      font-weight: 500;
+    }
+
+    #risk-profile-app .rp-section-box {
+      margin-top: 18px;
+      padding: 26px;
+      border-radius: 15px;
+    }
+
+    #risk-profile-app .rp-section-title {
+      color: var(--rp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    #risk-profile-app .rp-asset-name { color: var(--rp-heading); }
+
+    #risk-profile-app .rp-bar-track {
+      height: 26px;
+      border: 1px solid var(--rp-line);
+      background: var(--rp-track);
+    }
+
+    #risk-profile-app .rp-protection-badge {
+      border-color: rgba(76,168,235,.32);
+      background: rgba(76,168,235,.08);
+      color: var(--rp-heading);
+    }
+
+    #risk-profile-app .rp-note {
+      border: 1px solid var(--rp-line);
+      background: transparent;
+    }
+
+    /* FOOTER */
+    #risk-profile-app .rp-map-footer {
+      padding: 10px 0 8px;
+      background: var(--rp-map-ivory);
+      color: var(--rp-map-navy);
+      border-top: 1px solid var(--rp-map-ivory-border);
+    }
+
+    #risk-profile-app .rp-map-footer-main {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    #risk-profile-app .rp-map-footer-logo {
+      width: 60px;
+      height: auto;
+      display: block;
+    }
+
+    #risk-profile-app .rp-map-domain {
+      color: var(--rp-map-navy);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #risk-profile-app .rp-map-footer-bottom {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 24px;
+      margin-top: 5px;
+      padding-top: 6px;
+      border-top: 1px solid var(--rp-map-ivory-border);
+      color: var(--rp-map-text);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    #risk-profile-app .rp-map-footer-legal {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      text-align: right;
+    }
+
+    #risk-profile-app .rp-map-footer-legal a {
+      color: var(--rp-map-navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #risk-profile-app .rp-map-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      #risk-profile-app .rp-map-container {
+        width: min(100% - 36px, 760px);
+      }
+
+      #risk-profile-app .rp-map-header-inner {
+        min-height: 88px;
+        grid-template-columns: 1fr auto;
+      }
+
+      #risk-profile-app .rp-map-logo { width: 96px; }
+
+      #risk-profile-app .rp-map-header-title,
+      #risk-profile-app .rp-map-header-cta { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      #risk-profile-app .rp-shell { padding: 52px 0 66px; }
+
+      #risk-profile-app .rp-wrapper {
+        width: min(100% - 36px, 760px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #risk-profile-app .rp-map-container,
+      #risk-profile-app .rp-wrapper {
+        width: min(100% - 28px, 560px);
+      }
+
+      #risk-profile-app .rp-map-header-inner {
+        min-height: 80px;
+        gap: 12px;
+      }
+
+      #risk-profile-app .rp-map-logo { width: 84px; }
+
+      #risk-profile-app .rp-shell { padding: 38px 0 52px; }
+
+      #risk-profile-app .rp-body { padding: 30px 20px 28px; }
+
+      #risk-profile-app .rp-data-grid { grid-template-columns: 1fr; }
+
+      #risk-profile-app .rp-option {
+        gap: 13px;
+        padding: 14px;
+      }
+
+      #risk-profile-app .rp-actions { flex-direction: column-reverse; }
+
+      #risk-profile-app .rp-actions.rp-actions-center,
+      #risk-profile-app .rp-result-actions-top {
+        flex-direction: column;
+      }
+
+      #risk-profile-app .rp-btn { width: 100%; }
+
+      #risk-profile-app .rp-result-main { flex-direction: column; }
+
+      #risk-profile-app .rp-result-title-wrap { text-align: center; }
+
+      #risk-profile-app .rp-map-footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      #risk-profile-app .rp-map-footer-legal {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        text-align: left;
+      }
+    }
+  </style>
+
+  <header class="rp-map-header">
+    <div class="rp-map-container rp-map-header-inner">
+      <a class="rp-map-logo" href="../inicio/" aria-label="MAP Financial Advisors">
+        <img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      </a>
+
+      <div class="rp-map-header-title">
+        <strong>Perfil de Riesgo</strong>
+        <span>Evaluación de inversionista</span>
+      </div>
+
+      <div class="rp-map-header-controls">
+        <a
+          class="rp-map-btn rp-map-header-cta"
+          href="../agenda/"
+        >
+          Agendar asesoría
+        </a>
+
+        <button
+          type="button"
+          class="rp-map-theme"
+          id="rp-map-theme"
+          aria-label="Cambiar a modo claro"
+        >
+          <span id="rp-map-theme-icon" aria-hidden="true">☀</span>
+          <span id="rp-map-theme-text">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="rp-shell">
+    <div class="rp-topbar">
+      <img
+        class="rp-logo"
+        src="https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png"
+        alt="MAP Financial Advisors"
+      >
+    </div>
+
+    <div class="rp-wrapper">
+      <div class="rp-body">
+        <div class="rp-progress-wrap" id="rp-progress-wrap">
+          <div class="rp-progress-text">
+            <span id="rp-step-text">Pregunta 1 de 6</span>
+            <span id="rp-progress-percent">17%</span>
+          </div>
+          <div class="rp-progress-track">
+            <div class="rp-progress-bar" id="rp-progress-bar"></div>
+          </div>
+        </div>
+
+        <div id="rp-screen"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rp-map-footer">
+    <div class="rp-map-container">
+      <div class="rp-map-footer-main">
+        <a href="../inicio/" aria-label="MAP Financial Advisors">
+          <img
+            class="rp-map-footer-logo"
+            src="../assets/map-logo-web.webp"
+            alt="MAP Financial Advisors"
+            width="600"
+            height="453"
+          >
+        </a>
+        <a class="rp-map-domain" href="../inicio/">
+          mapfinancialadvisors.com
+        </a>
+      </div>
+
+      <div class="rp-map-footer-bottom">
+        <span>© <span id="rp-map-year"></span> MAP Financial Advisors.</span>
+        <span class="rp-map-footer-legal">
+          <span>Herramienta educativa y orientativa. No sustituye una asesoría patrimonial personalizada.</span>
+          <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+(function () {
+  const LOGO_URL = "https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png";
+  const CALENDAR_URL = "../agenda/";
+  const GHL_WEBHOOK_URL = "";
+
+  const clientData = {
+    clientName: "",
+    advisorName: ""
+  };
+
+  const questions = [
+    {
+      id: "q1",
+      title: "¿Cuál es tu horizonte temporal de inversión?",
+      options: [
+        { label: "1–3 años", description: "Plazo medio-corto", value: 10 },
+        { label: "3–5 años", description: "Plazo medio", value: 15 },
+        { label: "5–10 años", description: "Plazo medio-largo", value: 20 },
+        { label: "Más de 10 años", description: "Plazo largo, sin prisa", value: 25 }
+      ]
+    },
+    {
+      id: "q2",
+      title: "¿Cuál es tu experiencia en inversiones?",
+      options: [
+        { label: "Ninguna", description: "Soy nuevo en esto", value: 0 },
+        { label: "Básica", description: "Algunas inversiones simples", value: 5 },
+        { label: "Intermedia", description: "Varios años invirtiendo", value: 10 },
+        { label: "Avanzada", description: "Amplia experiencia en mercados", value: 15 },
+        { label: "Experta", description: "Profesional o muy experimentado", value: 20 }
+      ]
+    },
+    {
+      id: "q3",
+      title: "Si tu inversión bajara un 20% en un mes, ¿qué harías?",
+      options: [
+        { label: "Vendería todo inmediatamente", description: "No puedo soportar las pérdidas", value: 0 },
+        { label: "Vendería la mayor parte", description: "Me pondría muy nervioso", value: 5 },
+        { label: "Esperaría a ver qué pasa", description: "Analizaría la situación", value: 10 },
+        { label: "Mantendría mi posición", description: "Confío en mi estrategia", value: 15 },
+        { label: "Compraría más", description: "Es una oportunidad", value: 20 }
+      ]
+    },
+    {
+      id: "q4",
+      title: "¿Qué porcentaje de tus ahorros destinarás a inversión?",
+      options: [
+        { label: "Menos del 10%", description: "Solo una pequeña parte", value: 0 },
+        { label: "10–25%", description: "Una porción moderada", value: 5 },
+        { label: "25–50%", description: "Una parte significativa", value: 10 },
+        { label: "50–75%", description: "La mayor parte", value: 15 },
+        { label: "Más del 75%", description: "Casi todos mis ahorros", value: 20 }
+      ]
+    },
+    {
+      id: "q5",
+      title: "¿Cuál es tu objetivo principal de inversión?",
+      options: [
+        { label: "Preservar capital", description: "No quiero perder dinero", value: 0 },
+        { label: "Generar ingresos estables", description: "Crecimiento sostenido por encima de la inflación", value: 5 },
+        { label: "Crecimiento moderado", description: "Balance entre seguridad y rentabilidad", value: 10 },
+        { label: "Crecimiento significativo", description: "Maximizar ganancias con riesgo controlado", value: 15 },
+        { label: "Máxima rentabilidad", description: "Busco los mayores retornos posibles", value: 20 }
+      ]
+    },
+    {
+      id: "q6",
+      title: "¿Cómo reaccionas ante la volatilidad del mercado?",
+      options: [
+        { label: "Me estresa mucho", description: "Pierdo el sueño por ello", value: 0 },
+        { label: "Me preocupa bastante", description: "Reviso constantemente mis inversiones", value: 5 },
+        { label: "Me inquieta un poco", description: "La monitoreo pero sin obsesionarme", value: 10 },
+        { label: "La acepto como normal", description: "Forma parte del proceso", value: 15 },
+        { label: "La veo como oportunidad", description: "Me permite encontrar mejores precios", value: 20 }
+      ]
+    }
+  ];
+
+  const profiles = [
+    {
+      key: "conservador",
+      name: "Conservador",
+      min: 0,
+      max: 20,
+      description: "Prioriza la protección del capital y la estabilidad. Busca exposición al crecimiento del mercado, pero con una estructura que reduzca parcialmente el impacto de caídas fuertes.",
+      protection: true,
+      portfolio: [
+        { name: "S&P 500", percent: 100, color: "#173862" },
+        { name: "Nasdaq", percent: 0, color: "#24598F" },
+        { name: "Bitcoin", percent: 0, color: "#3B6FA3" }
+      ]
+    },
+    {
+      key: "moderado-conservador",
+      name: "Moderado Conservador",
+      min: 21,
+      max: 40,
+      description: "Busca crecimiento con cautela. Mantiene una base fuerte en S&P 500 e incorpora exposiciones mínimas a Nasdaq y Bitcoin.",
+      protection: false,
+      portfolio: [
+        { name: "S&P 500", percent: 80, color: "#173862" },
+        { name: "Nasdaq", percent: 10, color: "#24598F" },
+        { name: "Bitcoin", percent: 10, color: "#3B6FA3" }
+      ]
+    },
+    {
+      key: "moderado",
+      name: "Moderado",
+      min: 41,
+      max: 60,
+      description: "Busca un equilibrio entre crecimiento y volatilidad. Acepta exposición a tecnología y Bitcoin, manteniendo el S&P 500 como base principal.",
+      protection: false,
+      portfolio: [
+        { name: "S&P 500", percent: 65, color: "#173862" },
+        { name: "Nasdaq", percent: 20, color: "#24598F" },
+        { name: "Bitcoin", percent: 15, color: "#3B6FA3" }
+      ]
+    },
+    {
+      key: "moderado-agresivo",
+      name: "Moderado Agresivo",
+      min: 61,
+      max: 80,
+      description: "Busca mayor crecimiento y acepta volatilidad relevante. Aumenta la exposición a Nasdaq y Bitcoin, sin eliminar el núcleo de S&P 500.",
+      protection: false,
+      portfolio: [
+        { name: "S&P 500", percent: 55, color: "#173862" },
+        { name: "Nasdaq", percent: 25, color: "#24598F" },
+        { name: "Bitcoin", percent: 20, color: "#3B6FA3" }
+      ]
+    },
+    {
+      key: "agresivo",
+      name: "Agresivo",
+      min: 81,
+      max: 125,
+      description: "Busca maximizar crecimiento potencial y acepta altos niveles de volatilidad. Tiene mayor exposición a activos de crecimiento como Nasdaq y Bitcoin.",
+      protection: false,
+      portfolio: [
+        { name: "S&P 500", percent: 40, color: "#173862" },
+        { name: "Nasdaq", percent: 30, color: "#24598F" },
+        { name: "Bitcoin", percent: 30, color: "#3B6FA3" }
+      ]
+    }
+  ];
+
+  let currentStep = 0;
+  let answers = {};
+  let latestResult = null;
+
+  const screen = document.getElementById("rp-screen");
+  const progressWrap = document.getElementById("rp-progress-wrap");
+  const progressBar = document.getElementById("rp-progress-bar");
+  const stepText = document.getElementById("rp-step-text");
+  const progressPercent = document.getElementById("rp-progress-percent");
+
+  function scrollToAppTop() {
+    const app = document.getElementById("risk-profile-app");
+    if (!app) return;
+
+    setTimeout(function () {
+      app.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 80);
+  }
+
+  function updateProgress() {
+    if (currentStep >= 1 && currentStep <= questions.length) {
+      progressWrap.style.display = "block";
+
+      /* El progreso representa preguntas ya completadas,
+         sin incluir la pregunta que se está mostrando. */
+      const completedQuestions = Math.max(0, currentStep - 1);
+      const percent = Math.round((completedQuestions / questions.length) * 100);
+
+      stepText.textContent = "Pregunta " + currentStep + " de " + questions.length;
+      progressPercent.textContent = percent + "%";
+      progressBar.style.width = percent + "%";
+    } else if (currentStep > questions.length) {
+      progressWrap.style.display = "block";
+      stepText.textContent = "Evaluación completada";
+      progressPercent.textContent = "100%";
+      progressBar.style.width = "100%";
+    } else {
+      progressWrap.style.display = "none";
+    }
+  }
+
+  function getProfileByScore(score) {
+    return profiles.find(function (profile) {
+      return score >= profile.min && score <= profile.max;
+    }) || profiles[profiles.length - 1];
+  }
+
+  function getTotalScore() {
+    return Object.values(answers).reduce(function (sum, answer) {
+      return sum + answer.value;
+    }, 0);
+  }
+
+  function getVisibleAssets(profile) {
+    return profile.portfolio.filter(function (asset) {
+      return Number(asset.percent) > 0;
+    });
+  }
+
+  function getSuggestedAssets(profile) {
+    return getVisibleAssets(profile).map(function (asset) {
+      if (asset.name === "S&P 500" && profile.protection) {
+        return "S&P 500 con protección 80% vía SPIP sobre S&P 500";
+      }
+      return asset.name;
+    });
+  }
+
+  function selectAnswerByIndex(index) {
+    if (currentStep < 1 || currentStep > questions.length) return;
+
+    const question = questions[currentStep - 1];
+    const option = question.options[index];
+
+    if (!option) return;
+
+    answers[question.id] = {
+      question: question.title,
+      label: option.label,
+      description: option.description,
+      value: option.value,
+      index: index
+    };
+
+    renderQuestion();
+  }
+
+  function startTestFromWelcome() {
+    const clientInput = document.getElementById("rp-client-name");
+    const advisorSelect = document.getElementById("rp-advisor-name");
+    const clientField = document.getElementById("rp-client-field");
+    const advisorField = document.getElementById("rp-advisor-field");
+
+    if (!clientInput || !advisorSelect || !clientField || !advisorField) return;
+
+    clientData.clientName = clientInput.value.trim();
+    clientData.advisorName = advisorSelect.value;
+
+    let hasError = false;
+
+    if (!clientData.clientName) {
+      clientField.classList.add("has-error");
+      hasError = true;
+    } else {
+      clientField.classList.remove("has-error");
+    }
+
+    if (!clientData.advisorName) {
+      advisorField.classList.add("has-error");
+      hasError = true;
+    } else {
+      advisorField.classList.remove("has-error");
+    }
+
+    if (hasError) {
+      if (!clientData.clientName) {
+        clientInput.focus();
+      } else {
+        advisorSelect.focus();
+      }
+      return;
+    }
+
+    currentStep = 1;
+    renderQuestion();
+  }
+
+  function renderWelcome() {
+    currentStep = 0;
+    updateProgress();
+    scrollToAppTop();
+
+    screen.innerHTML = `
+      <div class="rp-card rp-center">
+        <h2 class="rp-title">Bienvenido al Perfil de Riesgo</h2>
+
+        <p class="rp-subtitle">
+          Este cuestionario te ayudará a determinar tu perfil de riesgo como inversor y te proporcionará
+          una recomendación personalizada sobre cómo distribuir tus inversiones.
+        </p>
+
+        <div class="rp-info-box">
+          <p class="rp-info-title">¿Qué evaluaremos?</p>
+          <ul class="rp-info-list">
+            <li>Tu horizonte temporal de inversión</li>
+            <li>Tu experiencia en los mercados financieros</li>
+            <li>Tu tolerancia a la volatilidad</li>
+            <li>Tus objetivos de inversión</li>
+          </ul>
+        </div>
+
+        <p class="rp-time-note">El cuestionario toma aproximadamente 3-5 minutos en completarse.</p>
+
+        <div class="rp-data-grid">
+          <div class="rp-field" id="rp-client-field">
+            <label>Nombre Completo del Cliente</label>
+            <input
+              class="rp-input"
+              type="text"
+              id="rp-client-name"
+              placeholder="Nombre Apellidos"
+              value="${escapeHtml(clientData.clientName)}"
+              autocomplete="name"
+            >
+            <div class="rp-field-error">Ingresa el nombre del cliente.</div>
+          </div>
+
+          <div class="rp-field" id="rp-advisor-field">
+            <label>Asesor</label>
+            <select class="rp-select" id="rp-advisor-name">
+              <option value="" ${clientData.advisorName === "" ? "selected" : ""}>Seleccione</option>
+              <option value="Mario" ${clientData.advisorName === "Mario" ? "selected" : ""}>Mario</option>
+              <option value="Felipe" ${clientData.advisorName === "Felipe" ? "selected" : ""}>Felipe</option>
+            </select>
+            <div class="rp-field-error">Selecciona un asesor.</div>
+          </div>
+        </div>
+
+        <div class="rp-actions rp-actions-center">
+          <button class="rp-btn rp-btn-primary" type="button" id="rp-start-btn">
+            Comenzar <span>›</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    const startBtn = document.getElementById("rp-start-btn");
+    const clientInput = document.getElementById("rp-client-name");
+    const advisorSelect = document.getElementById("rp-advisor-name");
+
+    startBtn.addEventListener("click", startTestFromWelcome);
+
+    clientInput.addEventListener("input", function () {
+      if (clientInput.value.trim()) {
+        document.getElementById("rp-client-field").classList.remove("has-error");
+      }
+    });
+
+    advisorSelect.addEventListener("change", function () {
+      if (advisorSelect.value) {
+        document.getElementById("rp-advisor-field").classList.remove("has-error");
+      }
+    });
+
+    clientInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        startTestFromWelcome();
+      }
+    });
+
+    advisorSelect.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        startTestFromWelcome();
+      }
+    });
+  }
+
+  function renderQuestion() {
+    updateProgress();
+    scrollToAppTop();
+
+    const question = questions[currentStep - 1];
+    const selected = answers[question.id];
+
+    screen.innerHTML = `
+      <div class="rp-card">
+        <h3 class="rp-question-title">${question.title}</h3>
+
+        <div class="rp-options">
+          ${question.options.map(function (option, index) {
+            const isSelected = selected && selected.index === index;
+            return `
+              <button class="rp-option ${isSelected ? "selected" : ""}" type="button" data-option-index="${index}">
+                <span class="rp-number">${index + 1}</span>
+                <span class="rp-option-text">
+                  <span class="rp-option-title">${option.label}</span>
+                  <span class="rp-option-desc">(${option.description})</span>
+                </span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="rp-actions">
+          <button class="rp-btn rp-btn-secondary" type="button" id="rp-prev-btn">
+            ‹ Anterior
+          </button>
+
+          <button class="rp-btn rp-btn-primary" type="button" id="rp-next-btn" ${selected ? "" : "disabled"}>
+            ${currentStep === questions.length ? "Ver resultado" : "Siguiente"} <span>›</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    Array.from(screen.querySelectorAll(".rp-option")).forEach(function (button) {
+      button.addEventListener("click", function () {
+        const index = Number(button.getAttribute("data-option-index"));
+        selectAnswerByIndex(index);
+      });
+    });
+
+    document.getElementById("rp-prev-btn").addEventListener("click", function () {
+      if (currentStep === 1) {
+        renderWelcome();
+      } else {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("rp-next-btn").addEventListener("click", goNextFromQuestion);
+  }
+
+  function goNextFromQuestion() {
+    const question = questions[currentStep - 1];
+    if (!answers[question.id]) return;
+
+    if (currentStep === questions.length) {
+      calculateAndRenderResult();
+    } else {
+      currentStep += 1;
+      renderQuestion();
+    }
+  }
+
+  document.addEventListener("keydown", function (event) {
+    const active = document.activeElement;
+    const isTyping = active && ["INPUT", "SELECT", "TEXTAREA"].includes(active.tagName);
+
+    if (isTyping) return;
+
+    if (currentStep >= 1 && currentStep <= questions.length) {
+      const question = questions[currentStep - 1];
+
+      if (/^[1-9]$/.test(event.key)) {
+        const index = Number(event.key) - 1;
+
+        if (question.options[index]) {
+          event.preventDefault();
+          selectAnswerByIndex(index);
+          return;
+        }
+      }
+
+      if (event.key === "Enter") {
+        if (answers[question.id]) {
+          event.preventDefault();
+          goNextFromQuestion();
+        }
+      }
+    }
+  });
+
+  function calculateAndRenderResult() {
+    const score = getTotalScore();
+    const profile = getProfileByScore(score);
+
+    latestResult = {
+      score: score,
+      profile: profile,
+      answers: answers,
+      completedAt: new Date().toISOString(),
+      clientName: clientData.clientName,
+      advisorName: clientData.advisorName
+    };
+
+    sendResultToGHL(latestResult);
+    renderResult();
+  }
+
+  function renderResult() {
+    currentStep = 7;
+    updateProgress();
+    scrollToAppTop();
+
+    const profile = latestResult.profile;
+    const visibleAssets = getVisibleAssets(profile);
+    const suggestedAssets = getSuggestedAssets(profile);
+
+    screen.innerHTML = `
+      <div class="rp-card" id="rp-result-card">
+        <div class="rp-result-hero">
+          <div class="rp-result-main">
+            <div class="rp-result-icon">◎</div>
+            <div class="rp-result-title-wrap">
+              <div class="rp-result-label">Tu perfil de riesgo:</div>
+              <div class="rp-result-profile">${profile.name}</div>
+            </div>
+          </div>
+
+          <p class="rp-result-description">${profile.description}</p>
+
+          <div class="rp-actions rp-result-actions-top">
+            <button class="rp-btn rp-btn-download" type="button" id="rp-download-btn">
+              Descargar PDF
+            </button>
+
+            <a class="rp-btn rp-btn-primary" href="${CALENDAR_URL}">
+              Agendar asesoría
+            </a>
+
+            <button class="rp-btn rp-btn-primary" type="button" id="rp-restart-btn-top">
+              Realizar Test Nuevamente
+            </button>
+          </div>
+        </div>
+
+        <div class="rp-section-box">
+          <h4 class="rp-section-title">Distribución Recomendada de Activos</h4>
+
+          <div class="rp-allocation-list">
+            ${visibleAssets.map(function (asset) {
+              return `
+                <div class="rp-allocation-item">
+                  <div class="rp-allocation-head">
+                    <div class="rp-asset-left">
+                      <span class="rp-dot" style="background:${asset.color};"></span>
+                      <span class="rp-asset-name">${asset.name}</span>
+                    </div>
+                    <div class="rp-asset-percent" style="color:${asset.color};">${asset.percent}<span style="font-size:18px;">%</span></div>
+                  </div>
+
+                  <div class="rp-bar-track">
+                    <div class="rp-bar-fill" style="width:${asset.percent}%; background:${asset.color};"></div>
+                  </div>
+
+                  ${asset.name === "S&P 500" && profile.protection ? `
+                    <div class="rp-protection-badge">Protección 80% vía SPIP sobre S&P 500</div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="rp-section-box">
+          <h4 class="rp-section-title">Fondos Sugeridos</h4>
+          <p class="rp-result-description" style="margin-bottom:0;">
+            ${suggestedAssets.join(" • ")}
+          </p>
+        </div>
+
+        <div class="rp-note">
+          <strong>Nota:</strong> Este perfil es orientativo. Te recomendamos consultar con un asesor financiero antes de tomar decisiones de inversión.
+        </div>
+
+        <div class="rp-actions rp-result-actions-top">
+          <button class="rp-btn rp-btn-download" type="button" id="rp-download-btn-bottom">
+            Descargar PDF
+          </button>
+
+          <a class="rp-btn rp-btn-primary" href="${CALENDAR_URL}">
+            Agendar asesoría
+          </a>
+
+          <button class="rp-btn rp-btn-primary" type="button" id="rp-restart-btn-bottom">
+            Realizar Test Nuevamente
+          </button>
+        </div>
+
+        <div class="rp-actions">
+          <button class="rp-btn rp-btn-secondary" type="button" id="rp-back-result-btn">
+            ‹ Anterior
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("rp-download-btn").addEventListener("click", downloadPDF);
+    document.getElementById("rp-download-btn-bottom").addEventListener("click", downloadPDF);
+
+    function restartRiskTest() {
+      answers = {};
+      latestResult = null;
+      currentStep = 1;
+      renderQuestion();
+    }
+
+    document.getElementById("rp-restart-btn-top").addEventListener("click", restartRiskTest);
+    document.getElementById("rp-restart-btn-bottom").addEventListener("click", restartRiskTest);
+
+    document.getElementById("rp-back-result-btn").addEventListener("click", function () {
+      currentStep = questions.length;
+      renderQuestion();
+    });
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString("es-CR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function sendResultToGHL(result) {
+    if (!GHL_WEBHOOK_URL) return;
+
+    const payload = {
+      client_name: result.clientName,
+      advisor_name: result.advisorName,
+      score: result.score,
+      profile: result.profile.name,
+      completed_at: result.completedAt,
+      portfolio: result.profile.portfolio.map(function (asset) {
+        return {
+          asset: asset.name,
+          percent: asset.percent
+        };
+      }),
+      protection_spip: result.profile.protection ? "Sí" : "No",
+      answers: Object.keys(result.answers).map(function (key) {
+        const answer = result.answers[key];
+        return {
+          question: answer.question,
+          answer: answer.label,
+          score: answer.value
+        };
+      })
+    };
+
+    fetch(GHL_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(function (error) {
+      console.warn("No se pudo enviar el resultado a GoHighLevel:", error);
+    });
+  }
+
+  function loadRiskLogoAsDataUrl(url) {
+    return new Promise(function (resolve) {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+
+      image.onload = function () {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = image.naturalWidth || image.width;
+          canvas.height = image.naturalHeight || image.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+
+          resolve({
+            dataUrl: canvas.toDataURL("image/png"),
+            width: canvas.width,
+            height: canvas.height
+          });
+        } catch (error) {
+          console.warn("No se pudo convertir el logo para el PDF:", error);
+          resolve(null);
+        }
+      };
+
+      image.onerror = function () {
+        console.warn("No se pudo cargar el logo para el PDF.");
+        resolve(null);
+      };
+
+      image.src = url;
+    });
+  }
+
+  async function downloadPDF() {
+    if (!latestResult || !window.jspdf || !window.jspdf.jsPDF) {
+      alert("No se pudo generar el PDF. Intente nuevamente.");
+      return;
+    }
+
+    const buttons = [
+      document.getElementById("rp-download-btn"),
+      document.getElementById("rp-download-btn-bottom")
+    ].filter(Boolean);
+
+    const originalTexts = buttons.map(function (button) {
+      return button.textContent;
+    });
+
+    buttons.forEach(function (button) {
+      button.textContent = "Generando PDF...";
+      button.disabled = true;
+    });
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "pt", "letter");
+      const logoData = await loadRiskLogoAsDataUrl(LOGO_URL);
+
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 46;
+      const usableW = pageW - margin * 2;
+
+      const profile = latestResult.profile;
+      const visibleAssets = getVisibleAssets(profile);
+      const suggestedAssets = getSuggestedAssets(profile);
+
+      function setFill(hex) {
+        const c = hexToRgb(hex);
+        pdf.setFillColor(c.r, c.g, c.b);
+      }
+
+      function setText(hex) {
+        const c = hexToRgb(hex);
+        pdf.setTextColor(c.r, c.g, c.b);
+      }
+
+      function setDraw(hex) {
+        const c = hexToRgb(hex);
+        pdf.setDrawColor(c.r, c.g, c.b);
+      }
+
+      function text(value, x, y, options) {
+        pdf.text(String(value || ""), x, y, options || {});
+      }
+
+      function fitText(value, x, y, maxWidth, options) {
+        options = options || {};
+        let size = options.size || 11;
+        const min = options.min || 7;
+
+        pdf.setFontSize(size);
+
+        while (pdf.getTextWidth(String(value)) > maxWidth && size > min) {
+          size -= 0.3;
+          pdf.setFontSize(size);
+        }
+
+        text(value, x, y, { align: options.align || "left" });
+      }
+
+      function drawLogo(x, y, maxW, maxH) {
+        if (logoData && logoData.dataUrl) {
+          const ratio = logoData.width / logoData.height;
+          let w = maxW;
+          let h = w / ratio;
+
+          if (h > maxH) {
+            h = maxH;
+            w = h * ratio;
+          }
+
+          pdf.addImage(
+            logoData.dataUrl,
+            "PNG",
+            x,
+            y + (maxH - h) / 2,
+            w,
+            h
+          );
+        } else {
+          setText("#ffffff");
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(15);
+          text("MAP", x, y + maxH * 0.68);
+        }
+      }
+
+      function drawInstitutionalHeader() {
+        setFill("#173862");
+        pdf.rect(0, 0, pageW, 52, "F");
+
+        drawLogo(46, 10, 84, 31);
+
+        setText("#ffffff");
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(9);
+        text("MAP Financial Advisors", pageW - 46, 30, { align: "right" });
+      }
+
+      function drawInstitutionalFooter(pageNumber, totalPages) {
+        setFill("#173862");
+        pdf.rect(0, pageH - 30, pageW, 30, "F");
+
+        setText("#ffffff");
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(7.6);
+        text("mapfinancialadvisors.com", 46, pageH - 11);
+
+        pdf.setFont("helvetica", "bold");
+        text(
+          "Página " + pageNumber + " de " + totalPages,
+          pageW - 46,
+          pageH - 11,
+          { align: "right" }
+        );
+      }
+
+      /* =====================================================
+         PÁGINA 1 — PORTADA
+         Solo reorganiza información ya existente.
+      ===================================================== */
+      drawInstitutionalHeader();
+
+      setText("#173862");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(10);
+      text("PERFIL DE RIESGO", margin, 128);
+
+      setText("#102039");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(30);
+      text("Informe de Perfil", margin, 168);
+      text("de Riesgo", margin, 204);
+
+      setDraw("#D6E1EA");
+      pdf.setLineWidth(0.8);
+      pdf.line(margin, 232, pageW - margin, 232);
+
+      setText("#687386");
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      text("Preparado para:", margin, 292);
+
+      setText("#102039");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(20);
+      text(latestResult.clientName || "Sin nombre", margin, 322);
+
+      setText("#687386");
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      text(
+        "Asesor: " + latestResult.advisorName + " | Fecha: " + formatDate(new Date()),
+        margin,
+        356
+      );
+
+      drawInstitutionalFooter(1, 2);
+
+      /* =====================================================
+         PÁGINA 2 — INFORMACIÓN ACTUAL
+         Se conserva el contenido del PDF anterior.
+      ===================================================== */
+      pdf.addPage();
+      drawInstitutionalHeader();
+
+      let y = 94;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      setText("#111827");
+      text("Tu Perfil de Riesgo:", pageW / 2, y, { align: "center" });
+
+      y += 30;
+
+      pdf.setFontSize(24);
+      setText("#173862");
+      text(profile.name, pageW / 2, y, { align: "center" });
+
+      y += 30;
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10.5);
+      setText("#374151");
+      const descLines = pdf.splitTextToSize(profile.description, usableW - 28);
+      pdf.text(descLines, pageW / 2, y, { align: "center" });
+
+      y += descLines.length * 14 + 30;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(16);
+      setText("#111827");
+      text("Distribución Recomendada", pageW / 2, y, { align: "center" });
+
+      y += 36;
+
+      visibleAssets.forEach(function (asset) {
+        const xLabel = margin + 8;
+        const xBar = margin + 112;
+        const barW = pageW - margin * 2 - 190;
+        const barH = 20;
+        const xPercent = xBar + barW + 18;
+        const fillW = barW * (asset.percent / 100);
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(11);
+        setText("#111827");
+        fitText(asset.name, xLabel, y + 14, 96, { size: 11 });
+
+        setFill("#eef2f7");
+        setDraw("#d1d5db");
+        pdf.roundedRect(xBar, y, barW, barH, barH / 2, barH / 2, "FD");
+
+        if (fillW > 0) {
+          setFill(asset.color);
+          pdf.roundedRect(xBar, y, fillW, barH, barH / 2, barH / 2, "F");
+        }
+
+        setText(asset.color);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(17);
+        text(asset.percent + "%", xPercent, y + 15);
+
+        y += 32;
+
+        if (asset.name === "S&P 500" && profile.protection) {
+          setFill("#f8fafc");
+          setDraw("#cbd5e1");
+          pdf.roundedRect(xBar, y - 2, barW, 26, 8, 8, "FD");
+
+          setText("#173862");
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(9.5);
+          text("Protección 80% vía SPIP sobre S&P 500", xBar + 12, y + 15);
+
+          y += 30;
+        }
+
+        y += 14;
+      });
+
+      y += 4;
+
+      setFill("#f8fafc");
+      setDraw("#d1d5db");
+      pdf.roundedRect(margin, y, usableW, 78, 10, 10, "FD");
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      setText("#111827");
+      text("Fondos Sugeridos", margin + 18, y + 24);
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10.5);
+      setText("#374151");
+      pdf.text(
+        pdf.splitTextToSize(suggestedAssets.join(" • "), usableW - 36),
+        margin + 18,
+        y + 48
+      );
+
+      y += 102;
+
+      setFill("#fff7ed");
+      setDraw("#fed7aa");
+      pdf.roundedRect(margin, y, usableW, 66, 10, 10, "FD");
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(10.5);
+      setText("#7c2d12");
+      text("Nota:", margin + 16, y + 22);
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(9.5);
+      pdf.text(
+        pdf.splitTextToSize(
+          "Este perfil es orientativo. No constituye una recomendación personalizada de inversión ni garantía de rendimiento. Consulta con un asesor antes de tomar decisiones.",
+          usableW - 32
+        ),
+        margin + 16,
+        y + 40
+      );
+
+      drawInstitutionalFooter(2, 2);
+
+      const fileClient = latestResult.clientName
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+
+      pdf.save("perfil-riesgo-" + (fileClient || "cliente") + ".pdf");
+    } catch (error) {
+      console.error(error);
+      alert("Hubo un problema generando el PDF.");
+    } finally {
+      buttons.forEach(function (button, index) {
+        button.textContent = originalTexts[index];
+        button.disabled = false;
+      });
+    }
+  }
+
+  function hexToRgb(hex) {
+    const clean = String(hex || "#000000").replace("#", "");
+    return {
+      r: parseInt(clean.substring(0, 2), 16),
+      g: parseInt(clean.substring(2, 4), 16),
+      b: parseInt(clean.substring(4, 6), 16)
+    };
+  }
+
+  /* MAP TEST STANDARD — Dark / Light */
+  const mapThemeToggle = document.getElementById("rp-map-theme");
+  const mapThemeIcon = document.getElementById("rp-map-theme-icon");
+  const mapThemeText = document.getElementById("rp-map-theme-text");
+  const mapThemeRoot = document.getElementById("risk-profile-app");
+
+  function setMapRiskTheme(theme) {
+    if (!mapThemeRoot) return;
+
+    mapThemeRoot.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("map-theme", theme);
+    } catch {
+      // El selector también funciona sin almacenamiento local.
+    }
+
+    const nextIsLight = theme === "dark";
+
+    if (mapThemeIcon) mapThemeIcon.textContent = nextIsLight ? "☀" : "☾";
+    if (mapThemeText) mapThemeText.textContent = nextIsLight ? "Light" : "Dark";
+
+    if (mapThemeToggle) {
+      mapThemeToggle.setAttribute(
+        "aria-label",
+        "Cambiar a modo " + (nextIsLight ? "claro" : "oscuro")
+      );
+    }
+  }
+
+  let savedMapRiskTheme = "dark";
+  try {
+    savedMapRiskTheme = localStorage.getItem("map-theme");
+  } catch {
+    // Se conserva el modo oscuro inicial.
+  }
+  setMapRiskTheme(savedMapRiskTheme === "light" ? "light" : "dark");
+
+  if (mapThemeToggle) {
+    mapThemeToggle.addEventListener("click", function () {
+      const current = mapThemeRoot.getAttribute("data-theme") || "dark";
+      setMapRiskTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  const mapYear = document.getElementById("rp-map-year");
+  if (mapYear) mapYear.textContent = new Date().getFullYear();
+
+  renderWelcome();
+})();
+</script>
+</body>
+</html>

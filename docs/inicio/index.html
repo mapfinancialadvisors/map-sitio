@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body class="map-standalone-page">
+<style>
+  /* =========================================================
+     MAP FINANCIAL ADVISORS — LANDING PAGE
+     Código completo responsivo para GHL
+  ========================================================== */
+
+  body.map-standalone-page {
+    margin: 0;
+    padding: 0;
+  }
+
+  body.map-standalone-page > #map-site-v2 {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* Relleno superior de la sección, fila y columna de Inicio en GHL. */
+  #section-bdzrLigrn0,
+  #row-JIVRoHLdTF,
+  #col-tOuO24mUl2 {
+    padding-top: 0;
+  }
+
+  #map-site-v2,
+  #map-site-v2 * {
+    box-sizing: border-box;
+  }
+
+  #map-site-v2 {
+    --map-navy: #173862;
+    --map-navy-dark: #0e2746;
+    --map-gold: #d9a441;
+    --map-gold-light: #e8c97f;
+    --map-cream: #f4f0ed;
+    --map-cream-dark: #e9e2db;
+    --map-ivory: var(--map-identidad-fondo);
+    --map-ivory-border: var(--map-identidad-borde);
+    --map-white: #ffffff;
+    --map-ink: #102039;
+    --map-text: #334155;
+    --map-muted: #687386;
+    --map-border: rgba(23, 56, 98, 0.14);
+    --map-shadow: 0 22px 55px rgba(16, 32, 57, 0.12);
+
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    overflow-x: clip;
+    background: var(--map-white);
+    color: var(--map-text);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #map-site-v2 img {
+    display: block;
+    max-width: 100%;
+  }
+
+  #map-site-v2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #map-site-v2 button,
+  #map-site-v2 a {
+    font-family: inherit;
+  }
+
+  #map-site-v2 .map-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  #map-site-v2 .map-section {
+    padding: 96px 0;
+  }
+
+  #map-site-v2 .map-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 18px;
+    color: var(--map-gold);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  #map-site-v2 .map-heading {
+    max-width: 810px;
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  #map-site-v2 .map-heading-medium {
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  #map-site-v2 .map-lead {
+    max-width: 720px;
+    margin: 22px 0 0;
+    color: var(--map-text);
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.7;
+  }
+
+  #map-site-v2 .map-button {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 25px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--map-gold);
+    color: var(--map-ink);
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      background 180ms ease;
+  }
+
+  #map-site-v2 .map-button:hover {
+    transform: translateY(-2px);
+    background: var(--map-gold-light);
+    box-shadow: 0 12px 28px rgba(217, 164, 65, 0.25);
+  }
+
+  #map-site-v2 .map-button-secondary {
+    border-color: rgba(255, 255, 255, 0.38);
+    background: transparent;
+    color: var(--map-white);
+  }
+
+  #map-site-v2 .map-button-secondary:hover {
+    border-color: var(--map-white);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+
+  /* =========================
+     HEADER
+  ========================== */
+
+  #map-site-v2 .map-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--map-ivory-border);
+    background: var(--map-ivory);
+  }
+
+  #map-site-v2 .map-header-inner {
+    display: grid;
+    min-height: 96px;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 32px;
+  }
+
+  #map-site-v2 .map-logo-link {
+    display: inline-flex;
+    width: 106px;
+    align-items: center;
+  }
+
+  #map-site-v2 .map-logo-link img {
+    width: 100%;
+    height: auto;
+  }
+
+  #map-site-v2 .map-logo-fallback {
+    display: none;
+    color: var(--map-navy);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  #map-site-v2 .map-desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  #map-site-v2 .map-desktop-nav a {
+    position: relative;
+    padding: 10px 0;
+    color: var(--map-navy);
+    font-size: 16px;
+    font-weight: 550;
+  }
+
+  #map-site-v2 .map-desktop-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    background: var(--map-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  #map-site-v2 .map-desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  #map-site-v2 .map-header-cta {
+    white-space: nowrap;
+  }
+
+  #map-site-v2 .map-mobile-toggle {
+    display: none;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--map-navy);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #map-site-v2 .map-hamburger {
+    display: grid;
+    width: 24px;
+    gap: 5px;
+  }
+
+  #map-site-v2 .map-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 10px;
+    background: currentColor;
+  }
+
+  #map-site-v2 .map-mobile-panel {
+    position: fixed;
+    z-index: 1500;
+    inset: 0;
+    display: grid;
+    visibility: hidden;
+    padding: 28px;
+    background: var(--map-navy);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
+  }
+
+  #map-site-v2 .map-mobile-panel.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #map-site-v2 .map-mobile-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #map-site-v2 .map-mobile-panel-logo {
+    width: 125px;
+    height: auto;
+    padding: 6px;
+    border-radius: 6px;
+    background: var(--map-ivory);
+  }
+
+  #map-site-v2 .map-mobile-close {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--map-white);
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  #map-site-v2 .map-mobile-links {
+    display: grid;
+    align-content: center;
+    gap: 7px;
+  }
+
+  #map-site-v2 .map-mobile-links a {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    color: var(--map-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 31px;
+    line-height: 1.2;
+  }
+
+  #map-site-v2 .map-mobile-links a:hover {
+    color: var(--map-gold-light);
+  }
+
+  #map-site-v2 .map-mobile-panel-footer {
+    align-self: end;
+  }
+
+  /* =========================
+     HERO
+  ========================== */
+
+  #map-site-v2 .map-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 88px;
+    background:
+      radial-gradient(
+        circle at 88% 15%,
+        rgba(217, 164, 65, 0.19),
+        transparent 28%
+      ),
+      linear-gradient(135deg, #f8f5f2 0%, #f1ece7 100%);
+  }
+
+  #map-site-v2 .map-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+    align-items: center;
+    gap: 76px;
+  }
+
+  #map-site-v2 .map-hero-copy strong {
+    color: var(--map-navy);
+  }
+
+  #map-site-v2 .map-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  #map-site-v2 .map-hero-text-link {
+    display: inline-flex;
+    min-height: 54px;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 8px;
+    color: var(--map-navy);
+    font-weight: 750;
+  }
+
+  #map-site-v2 .map-hero-text-link span {
+    transition: transform 180ms ease;
+  }
+
+  #map-site-v2 .map-hero-text-link:hover span {
+    transform: translateX(4px);
+  }
+
+  #map-site-v2 .map-hero-visual {
+    position: relative;
+    padding: 22px;
+  }
+
+  #map-site-v2 .map-visual-main {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    min-height: 500px;
+    padding: 42px;
+    border-radius: 22px;
+    background: var(--map-navy);
+    box-shadow: var(--map-shadow);
+  }
+
+  #map-site-v2 .map-visual-label {
+    position: relative;
+    z-index: 2;
+    color: var(--map-gold-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-visual-title {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+    margin: 24px 0 0;
+    color: var(--map-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(37px, 4vw, 55px);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  #map-site-v2 .map-visual-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    margin-top: 54px;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  #map-site-v2 .map-visual-card {
+    min-height: 126px;
+    padding: 21px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  #map-site-v2 .map-visual-card-number {
+    color: var(--map-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  #map-site-v2 .map-visual-card-text {
+    margin-top: 11px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  #map-site-v2 .map-floating-note {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 16px 20px;
+    border-radius: 13px;
+    background: #dceefd;
+    color: #173862;
+    text-align: center;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  /* =========================
+     VALUE STRIP
+  ========================== */
+
+  #map-site-v2 .map-value-strip {
+    background: var(--map-navy-dark);
+  }
+
+  #map-site-v2 .map-value-grid {
+    display: grid;
+    min-height: 100px;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  #map-site-v2 .map-value-item {
+    padding: 24px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--map-white);
+    text-align: center;
+  }
+
+  #map-site-v2 .map-value-item:last-child {
+    border-right: 0;
+  }
+
+  #map-site-v2 .map-value-item strong {
+    display: block;
+    color: var(--map-gold-light);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-value-item span {
+    display: block;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.73);
+    font-size: 14px;
+  }
+
+  /* =========================
+     EXPLICACIÓN
+  ========================== */
+
+  #map-site-v2 .map-definition {
+    background: var(--map-white);
+  }
+
+  #map-site-v2 .map-definition-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+    gap: 90px;
+  }
+
+  #map-site-v2 .map-definition-box {
+    position: sticky;
+    top: 135px;
+    padding: 34px;
+    border: 1px solid var(--map-border);
+    border-radius: 18px;
+    background: var(--map-cream);
+  }
+
+  #map-site-v2 .map-definition-box-label {
+    color: var(--map-gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-definition-box p {
+    margin: 17px 0 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  #map-site-v2 .map-definition-copy p {
+    margin: 0 0 23px;
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  #map-site-v2 .map-definition-copy strong {
+    color: var(--map-navy);
+  }
+
+  #map-site-v2 .map-definition-list {
+    display: grid;
+    margin-top: 34px;
+    gap: 15px;
+  }
+
+  #map-site-v2 .map-definition-list-item {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    align-items: start;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--map-border);
+  }
+
+  #map-site-v2 .map-definition-number {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--map-navy);
+    color: var(--map-white);
+    font-weight: 800;
+  }
+
+  #map-site-v2 .map-definition-list-item h3 {
+    margin: 2px 0 5px;
+    color: var(--map-ink);
+    font-size: 18px;
+  }
+
+  #map-site-v2 .map-definition-list-item p {
+    margin: 0;
+    color: var(--map-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* =========================
+     SOLUTIONS
+  ========================== */
+
+  #map-site-v2 .map-solutions {
+    background: var(--map-cream);
+  }
+
+  #map-site-v2 .map-solutions-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  #map-site-v2 .map-solutions-head .map-lead {
+    max-width: 470px;
+    margin-bottom: 7px;
+    font-size: 17px;
+  }
+
+  #map-site-v2 .map-card-grid {
+    display: grid;
+    margin-top: 52px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  #map-site-v2 .map-solution-card {
+    min-height: 270px;
+    padding: 35px;
+    border: 1px solid var(--map-border);
+    border-radius: 17px;
+    background: var(--map-white);
+  }
+
+  #map-site-v2 .map-card-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(217, 164, 65, 0.15);
+    color: var(--map-navy);
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  #map-site-v2 .map-solution-card h3 {
+    margin: 24px 0 11px;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1.22;
+  }
+
+  #map-site-v2 .map-solution-card p {
+    margin: 0;
+    color: var(--map-muted);
+    font-size: 16px;
+    line-height: 1.72;
+  }
+
+  /* =========================
+     PROCESO
+  ========================== */
+
+  #map-site-v2 .map-process {
+    background: var(--map-white);
+  }
+
+  #map-site-v2 .map-process-grid {
+    display: grid;
+    margin-top: 55px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  #map-site-v2 .map-process-step {
+    padding: 34px 30px;
+    border-top: 3px solid var(--map-gold);
+    background: var(--map-cream);
+  }
+
+  #map-site-v2 .map-process-step-number {
+    color: rgba(23, 56, 98, 0.18);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 62px;
+    line-height: 1;
+  }
+
+  #map-site-v2 .map-process-step h3 {
+    margin: 23px 0 10px;
+    color: var(--map-ink);
+    font-size: 20px;
+  }
+
+  #map-site-v2 .map-process-step p {
+    margin: 0;
+    color: var(--map-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* =========================
+     HERRAMIENTAS
+  ========================== */
+
+  #map-site-v2 .map-tools {
+    background: var(--map-navy);
+  }
+
+  #map-site-v2 .map-tools .map-heading-medium,
+  #map-site-v2 .map-tools .map-lead {
+    color: var(--map-white);
+  }
+
+  #map-site-v2 .map-tools .map-lead {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  #map-site-v2 .map-tools-grid {
+    display: grid;
+    margin-top: 52px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  #map-site-v2 .map-tool-card {
+    display: grid;
+    min-height: 210px;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding: 31px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.055);
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
+  }
+
+  #map-site-v2 .map-tool-card-wide {
+    min-height: 190px;
+    grid-column: 1 / -1;
+  }
+
+  #map-site-v2 .map-tool-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.085);
+  }
+
+  #map-site-v2 .map-tool-card small {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--map-gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-tool-card h3 {
+    margin: 0;
+    color: var(--map-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.22;
+  }
+
+  #map-site-v2 .map-tool-card p {
+    max-width: 650px;
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  #map-site-v2 .map-tool-arrow {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--map-gold);
+    color: var(--map-ink);
+    font-size: 21px;
+    transition: transform 180ms ease;
+  }
+
+  #map-site-v2 .map-tool-card:hover .map-tool-arrow {
+    transform: translateX(3px);
+  }
+
+  /* =========================
+     CURSO
+  ========================== */
+
+  #map-site-v2 .map-courses {
+    background: var(--map-cream);
+  }
+
+  #map-site-v2 .map-course-feature {
+    display: grid;
+    overflow: hidden;
+    margin-top: 50px;
+    grid-template-columns: 0.82fr 1.18fr;
+    border-radius: 20px;
+    background: var(--map-white);
+    box-shadow: var(--map-shadow);
+  }
+
+  #map-site-v2 .map-course-art {
+    position: relative;
+    display: grid;
+    min-height: 460px;
+    place-items: center;
+    padding: 42px;
+    overflow: hidden;
+    background: var(--map-navy);
+  }
+
+  #map-site-v2 .map-course-number {
+    position: relative;
+    z-index: 2;
+    color: var(--map-gold-light);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(86px, 12vw, 150px);
+    line-height: 0.85;
+    text-align: center;
+  }
+
+  #map-site-v2 .map-course-number span {
+    display: block;
+    margin-top: 18px;
+    color: var(--map-white);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  #map-site-v2 .map-course-copy {
+    display: grid;
+    align-content: center;
+    padding: 58px;
+  }
+
+  #map-site-v2 .map-course-copy h3 {
+    margin: 0;
+    color: var(--map-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(37px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  #map-site-v2 .map-course-copy p {
+    margin: 22px 0 0;
+    color: var(--map-muted);
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  #map-site-v2 .map-course-copy .map-button {
+    justify-self: start;
+    margin-top: 30px;
+  }
+
+  /* =========================
+     ASESORÍA
+  ========================== */
+
+  #map-site-v2 .map-advisory {
+    padding: 96px 0;
+    background: var(--map-navy);
+  }
+
+  #map-site-v2 .map-advisory-grid {
+    display: grid;
+    grid-template-columns:minmax(0,1fr) minmax(230px,290px);
+    align-items:center;
+    gap:70px;
+  }
+
+  #map-site-v2 .map-advisory .map-heading-medium {
+    max-width: 780px;
+    color: var(--map-white);
+  }
+
+  #map-site-v2 .map-advisory .map-lead {
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  #map-site-v2 .map-advisory-actions {
+    display: grid;
+    width:100%;
+    min-width:0;
+    gap:11px;
+  }
+
+  #map-site-v2 .map-advisory-actions .map-button {
+    width:100%;
+  }
+
+  /* Ambos botones de la sección final en celeste */
+  #map-site-v2 .map-advisory-actions .map-button-secondary,
+  #map-site-v2[data-theme="light"] .map-advisory-actions .map-button-secondary,
+  #map-site-v2[data-theme="dark"] .map-advisory-actions .map-button-secondary {
+    background:var(--map-cta)!important;
+    color:var(--map-cta-text)!important;
+    border-color:var(--map-cta)!important;
+    box-shadow:none!important;
+  }
+
+  #map-site-v2 .map-advisory-actions .map-button-secondary:hover,
+  #map-site-v2[data-theme="light"] .map-advisory-actions .map-button-secondary:hover,
+  #map-site-v2[data-theme="dark"] .map-advisory-actions .map-button-secondary:hover {
+    background:var(--map-cta-hover)!important;
+    color:var(--map-cta-text)!important;
+    border-color:var(--map-cta-hover)!important;
+    box-shadow:0 10px 24px rgba(76,168,235,.18)!important;
+  }
+
+  /* =========================
+     FOOTER MINIMAL
+  ========================== */
+
+  #map-site-v2 .map-footer.map-footer-minimal{
+    padding:10px 0 8px;
+    background:var(--map-ivory);
+    color:var(--map-navy);
+    border-top:1px solid var(--map-ivory-border);
+  }
+
+  #map-site-v2 .map-footer-minimal-main{
+    min-height:40px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:28px;
+    align-items:center;
+  }
+
+  #map-site-v2 .map-footer-minimal-logo{
+    width:60px;
+    height:auto;
+  }
+
+  #map-site-v2 .map-footer-minimal-domain{
+    grid-column:3;
+    justify-self:end;
+    color:var(--map-navy);
+    font-size:11px;
+    font-weight:700;
+  }
+
+  #map-site-v2 .map-footer-minimal-main::after{
+    content:"";
+    grid-column:2;
+  }
+
+  #map-site-v2 .map-footer-minimal-bottom{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:24px;
+    align-items:center;
+    margin-top:5px;
+    padding-top:6px;
+    border-top:1px solid var(--map-ivory-border);
+    color:#334155;
+    font-size:9px;
+    line-height:1.35;
+  }
+
+  #map-site-v2 .map-footer-minimal-legal-right{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:14px;
+    justify-self:end;
+    text-align:right;
+  }
+
+  #map-site-v2 .map-footer-minimal-legal-right a{
+    color:var(--map-navy);
+    font-size:9px;
+    font-weight:600;
+  }
+
+  /* =========================
+     MAP STANDARD ACTUAL
+  ========================== */
+
+  #map-site-v2{
+    --map-gold:#173862;
+    --map-gold-light:#4ca8eb;
+    --map-cta:#4ca8eb;
+    --map-cta-hover:#3d95d2;
+    --map-cta-text:#06101d;
+  }
+
+  #map-site-v2 .map-button,
+  #map-site-v2[data-theme="light"] .map-button,
+  #map-site-v2[data-theme="dark"] .map-button{
+    background:var(--map-cta)!important;
+    color:var(--map-cta-text)!important;
+    border-color:var(--map-cta)!important;
+    box-shadow:none!important;
+  }
+
+  #map-site-v2 .map-button:hover,
+  #map-site-v2[data-theme="light"] .map-button:hover,
+  #map-site-v2[data-theme="dark"] .map-button:hover{
+    background:var(--map-cta-hover)!important;
+    color:var(--map-cta-text)!important;
+    border-color:var(--map-cta-hover)!important;
+    box-shadow:0 10px 24px rgba(76,168,235,.18)!important;
+  }
+
+  #map-site-v2 .map-button-secondary,
+  #map-site-v2[data-theme="light"] .map-button-secondary,
+  #map-site-v2[data-theme="dark"] .map-button-secondary{
+    background:transparent!important;
+    color:inherit!important;
+    border-color:currentColor!important;
+    box-shadow:none!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-button-secondary{
+    color:#173862!important;
+    border-color:rgba(23,56,98,.28)!important;
+    background:#fff!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-button-secondary{
+    color:#fff!important;
+    border-color:rgba(255,255,255,.32)!important;
+    background:transparent!important;
+  }
+
+  #map-site-v2 .map-header-inner{
+    grid-template-columns:180px 1fr auto;
+    align-items:center;
+    column-gap:32px;
+  }
+
+  #map-site-v2 .map-header-controls{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+    white-space:nowrap;
+  }
+
+  #map-site-v2 .map-theme-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    position:static;
+    min-height:32px;
+    margin:0;
+    padding:5px 9px;
+    border:1px solid var(--map-ivory-border);
+    border-radius:999px;
+    background:transparent;
+    color:var(--map-navy);
+    font-size:10.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+
+  /* LIGHT: dos fondos */
+  #map-site-v2[data-theme="light"]{
+    --map-white:#fff;
+    --map-ink:#102039;
+    --map-text:#334155;
+    --map-muted:#687386;
+    --map-border:rgba(23,56,98,.14);
+    background:#fff;
+    color:#334155;
+  }
+
+  #map-site-v2[data-theme="light"] .map-hero,
+  #map-site-v2[data-theme="light"] .map-definition,
+  #map-site-v2[data-theme="light"] .map-process,
+  #map-site-v2[data-theme="light"] .map-tools,
+  #map-site-v2[data-theme="light"] .map-advisory{
+    background:#fff!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-solutions,
+  #map-site-v2[data-theme="light"] .map-courses,
+  #map-site-v2[data-theme="light"] .map-value-strip{
+    background:#f4f0ed!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-definition-box,
+  #map-site-v2[data-theme="light"] .map-solution-card,
+  #map-site-v2[data-theme="light"] .map-process-step,
+  #map-site-v2[data-theme="light"] .map-tool-card,
+  #map-site-v2[data-theme="light"] .map-course-feature{
+    background:#fff!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-tools,
+  #map-site-v2[data-theme="light"] .map-tools .map-heading-medium,
+  #map-site-v2[data-theme="light"] .map-tools h3,
+  #map-site-v2[data-theme="light"] .map-advisory,
+  #map-site-v2[data-theme="light"] .map-advisory .map-heading-medium{
+    color:#102039!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-tools .map-lead,
+  #map-site-v2[data-theme="light"] .map-tools p,
+  #map-site-v2[data-theme="light"] .map-advisory p{
+    color:#687386!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-tool-card{
+    border-color:rgba(23,56,98,.12)!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-tool-card small{
+    color:#3b82b8!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-tool-arrow{
+    background:#173862;
+    color:#fff;
+  }
+
+  #map-site-v2[data-theme="light"] .map-value-item{
+    border-color:rgba(23,56,98,.10);
+  }
+
+  #map-site-v2[data-theme="light"] .map-value-item strong{
+    color:#173862;
+  }
+
+  #map-site-v2[data-theme="light"] .map-value-item span{
+    color:#687386;
+  }
+
+  #map-site-v2[data-theme="light"] .map-visual-main,
+  #map-site-v2[data-theme="light"] .map-course-art{
+    background:#173862!important;
+    color:#fff!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-visual-title{
+    color:#fff!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-visual-label,
+  #map-site-v2[data-theme="light"] .map-visual-card-number,
+  #map-site-v2[data-theme="light"] .map-course-number{
+    color:#8fd0ff!important;
+  }
+
+  #map-site-v2[data-theme="light"] .map-visual-card-text{
+    color:rgba(255,255,255,.84)!important;
+  }
+
+  /* DARK: dos fondos */
+  #map-site-v2[data-theme="dark"]{
+    --map-white:#f7fbff;
+    --map-ink:#f7fbff;
+    --map-text:#d7e2ed;
+    --map-muted:#92a7bb;
+    --map-border:rgba(112,178,228,.18);
+    --map-shadow:0 26px 60px rgba(0,0,0,.28);
+    background:#06101d;
+    color:#d7e2ed;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-hero,
+  #map-site-v2[data-theme="dark"] .map-definition,
+  #map-site-v2[data-theme="dark"] .map-process,
+  #map-site-v2[data-theme="dark"] .map-tools,
+  #map-site-v2[data-theme="dark"] .map-advisory{
+    background:#06101d!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-solutions,
+  #map-site-v2[data-theme="dark"] .map-courses,
+  #map-site-v2[data-theme="dark"] .map-value-strip{
+    background:#0d2032!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-definition-box,
+  #map-site-v2[data-theme="dark"] .map-solution-card,
+  #map-site-v2[data-theme="dark"] .map-process-step,
+  #map-site-v2[data-theme="dark"] .map-tool-card,
+  #map-site-v2[data-theme="dark"] .map-course-feature,
+  #map-site-v2[data-theme="dark"] .map-course-copy{
+    background:#0d2032!important;
+    border-color:rgba(112,178,228,.18)!important;
+    box-shadow:none;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-heading,
+  #map-site-v2[data-theme="dark"] .map-heading-medium,
+  #map-site-v2[data-theme="dark"] .map-definition-box p,
+  #map-site-v2[data-theme="dark"] .map-definition-list-item h3,
+  #map-site-v2[data-theme="dark"] .map-solution-card h3,
+  #map-site-v2[data-theme="dark"] .map-process-step h3,
+  #map-site-v2[data-theme="dark"] .map-tool-card h3,
+  #map-site-v2[data-theme="dark"] .map-course-copy h3{
+    color:#f7fbff!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-lead,
+  #map-site-v2[data-theme="dark"] .map-definition-copy p,
+  #map-site-v2[data-theme="dark"] .map-definition-list-item p,
+  #map-site-v2[data-theme="dark"] .map-solution-card p,
+  #map-site-v2[data-theme="dark"] .map-process-step p,
+  #map-site-v2[data-theme="dark"] .map-tool-card p,
+  #map-site-v2[data-theme="dark"] .map-course-copy p{
+    color:#a9bbcb!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-hero-copy strong,
+  #map-site-v2[data-theme="dark"] .map-definition-copy strong{
+    color:#8fd0ff!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-eyebrow,
+  #map-site-v2[data-theme="dark"] .map-definition-box-label,
+  #map-site-v2[data-theme="dark"] .map-tool-card small{
+    color:#68baf3!important;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-card-icon{
+    background:rgba(76,168,235,.12);
+    color:#8fd0ff;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-process-step{
+    border-top-color:#4ca8eb;
+  }
+
+  #map-site-v2[data-theme="dark"] .map-process-step-number{
+    color:rgba(143,208,255,.16);
+  }
+
+  #map-site-v2[data-theme="dark"] .map-visual-main,
+  #map-site-v2[data-theme="dark"] .map-course-art{
+    background:#0d2032!important;
+  }
+
+  /* Sin adornos geométricos */
+  #map-site-v2 .map-hero::before,
+  #map-site-v2 .map-hero::after,
+  #map-site-v2 .map-visual-main::before,
+  #map-site-v2 .map-visual-main::after,
+  #map-site-v2 .map-solution-card::before,
+  #map-site-v2 .map-solution-card::after,
+  #map-site-v2 .map-course-art::before,
+  #map-site-v2 .map-course-art::after,
+  #map-site-v2 .map-advisory::before,
+  #map-site-v2 .map-advisory::after,
+  #map-site-v2 .map-footer::before,
+  #map-site-v2 .map-footer::after{
+    content:none!important;
+    display:none!important;
+  }
+
+  /* RESPONSIVE */
+  @media (min-width: 981px) and (max-width: 1120px) {
+    #map-site-v2 .map-header-inner {
+      grid-template-columns: 106px 1fr auto;
+      column-gap: 24px;
+    }
+
+    #map-site-v2 .map-desktop-nav {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 980px) {
+    #map-site-v2 .map-container {
+      width: min(100% - 36px, 760px);
+    }
+
+    #map-site-v2 .map-section {
+      padding: 76px 0;
+    }
+
+    #map-site-v2 .map-header-inner {
+      min-height: 88px;
+      grid-template-columns: 1fr auto;
+    }
+
+    #map-site-v2 .map-logo-link {
+      width: 96px;
+    }
+
+    #map-site-v2 .map-desktop-nav,
+    #map-site-v2 .map-header-controls {
+      display: none;
+    }
+
+    #map-site-v2 .map-mobile-toggle {
+      display: inline-flex;
+    }
+
+    #map-site-v2 .map-hero-grid,
+    #map-site-v2 .map-definition-grid,
+    #map-site-v2 .map-advisory-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #map-site-v2 .map-card-grid,
+    #map-site-v2 .map-tools-grid,
+    #map-site-v2 .map-process-grid,
+    #map-site-v2 .map-course-feature {
+      grid-template-columns: 1fr;
+    }
+
+    #map-site-v2 .map-tool-card-wide {
+      grid-column: auto;
+    }
+
+    #map-site-v2 .map-value-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    #map-site-v2 .map-definition-box {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #map-site-v2 .map-container {
+      width: min(100% - 28px, 560px);
+    }
+
+    #map-site-v2 .map-section {
+      padding: 62px 0;
+    }
+
+    #map-site-v2 .map-header-inner {
+      min-height: 80px;
+    }
+
+    #map-site-v2 .map-logo-link {
+      width: 84px;
+    }
+
+    #map-site-v2 .map-heading {
+      font-size: clamp(42px, 13vw, 56px);
+    }
+
+    #map-site-v2 .map-heading-medium {
+      font-size: clamp(35px, 10vw, 46px);
+    }
+
+    #map-site-v2 .map-lead {
+      font-size: 17px;
+    }
+
+    #map-site-v2 .map-hero {
+      padding: 60px 0 54px;
+    }
+
+    #map-site-v2 .map-hero-actions {
+      display: grid;
+    }
+
+    #map-site-v2 .map-button {
+      width: 100%;
+    }
+
+    #map-site-v2 .map-visual-main {
+      min-height: auto;
+      padding: 31px 25px;
+    }
+
+    #map-site-v2 .map-visual-grid {
+      margin-top: 38px;
+      grid-template-columns: 1fr;
+    }
+
+    #map-site-v2 .map-floating-note {
+      width:100%;
+      margin:12px 0 0;
+    }
+
+    #map-site-v2 .map-value-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #map-site-v2 .map-value-item {
+      border-right: 0;
+      border-bottom: 1px solid var(--map-border);
+    }
+
+    #map-site-v2 .map-value-item:last-child {
+      border-bottom: 0;
+    }
+
+    #map-site-v2 .map-tool-card {
+      min-height: 0;
+      grid-template-columns: 1fr;
+      padding: 26px 23px;
+    }
+
+    #map-site-v2 .map-tool-arrow {
+      justify-self: end;
+    }
+
+    #map-site-v2 .map-course-copy {
+      padding: 34px 25px;
+    }
+
+    #map-site-v2 .map-advisory {
+      padding: 70px 0;
+    }
+
+    #map-site-v2 .map-footer-minimal-bottom{
+      grid-template-columns:1fr;
+      gap:4px;
+    }
+
+    #map-site-v2 .map-footer-minimal-legal-right{
+      justify-self:start;
+      justify-content:flex-start;
+      flex-wrap:wrap;
+      text-align:left;
+    }
+  }
+</style>
+
+<div id="map-site-v2" data-theme="dark">
+
+  <div class="map-mobile-panel" id="map-mobile-panel" aria-hidden="true">
+    <div class="map-mobile-panel-top">
+      <img class="map-mobile-panel-logo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      <button type="button" class="map-mobile-close" id="map-mobile-close" aria-label="Cerrar menú">×</button>
+    </div>
+
+    <nav class="map-mobile-links" aria-label="Navegación móvil">
+      <a href="#map-inicio">Inicio</a>
+      <a href="../nosotros/">Nosotros</a>
+      <a href="#map-ingenieria">Qué hacemos</a>
+      <a href="#map-herramientas">Herramientas</a>
+      <a href="#map-cursos">Cursos</a>
+      <a href="#map-asesoria">Asesoría</a>
+    </nav>
+
+    <div class="map-mobile-panel-footer">
+      <a href="#" class="map-button" data-map-link="agenda">Agendar asesoría</a>
+    </div>
+  </div>
+
+  <header class="map-header">
+    <div class="map-container map-header-inner">
+      <a class="map-logo-link" href="#map-inicio" aria-label="Ir al inicio">
+        <img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      </a>
+
+      <nav class="map-desktop-nav" aria-label="Navegación principal">
+        <a href="#map-inicio">Inicio</a>
+        <a href="../nosotros/">Nosotros</a>
+        <a href="#map-ingenieria">Qué hacemos</a>
+        <a href="#map-herramientas">Herramientas</a>
+        <a href="#map-cursos">Cursos</a>
+        <a href="#map-asesoria">Asesoría</a>
+      </nav>
+
+      <div class="map-header-controls">
+        <a href="#" class="map-button map-header-cta" data-map-link="agenda">Agendar asesoría</a>
+        <button type="button" class="map-theme-toggle" id="map-theme-toggle" aria-label="Cambiar a modo claro">
+          <span class="map-theme-icon" aria-hidden="true">☀</span>
+          <span class="map-theme-text">Light</span>
+        </button>
+      </div>
+
+      <button type="button" class="map-mobile-toggle" id="map-mobile-toggle" aria-controls="map-mobile-panel" aria-expanded="false">
+        <span>Menú</span>
+        <span class="map-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-hero" id="map-inicio">
+      <div class="map-container map-hero-grid">
+        <div class="map-hero-copy">
+          <div class="map-eyebrow">Ingeniería patrimonial</div>
+          <h1 class="map-heading">Su patrimonio no necesita decisiones aisladas. <strong>Necesita una estructura.</strong></h1>
+          <p class="map-lead">Organizamos protección, inversión y retiro dentro de una estrategia patrimonial clara, para que cada decisión financiera responda al futuro que usted quiere construir.</p>
+
+          <div class="map-hero-actions">
+            <a href="#" class="map-button" data-map-link="agenda">Agendar asesoría patrimonial</a>
+            <a href="#map-ingenieria" class="map-hero-text-link">Entender cómo funciona <span>→</span></a>
+          </div>
+        </div>
+
+        <div class="map-hero-visual" aria-label="Representación de una estrategia patrimonial">
+          <div class="map-visual-main">
+            <div class="map-visual-label">Una sola estrategia</div>
+            <div class="map-visual-title">Convertimos sus recursos en una estructura con dirección.</div>
+
+            <div class="map-visual-grid">
+              <div class="map-visual-card"><div class="map-visual-card-number">01</div><div class="map-visual-card-text">Protección ante eventos que pueden afectar su patrimonio.</div></div>
+              <div class="map-visual-card"><div class="map-visual-card-number">02</div><div class="map-visual-card-text">Inversión alineada con objetivos y horizonte de tiempo.</div></div>
+              <div class="map-visual-card"><div class="map-visual-card-number">03</div><div class="map-visual-card-text">Estrategia de retiro construida con anticipación.</div></div>
+              <div class="map-visual-card"><div class="map-visual-card-number">04</div><div class="map-visual-card-text">Acompañamiento para revisar y ajustar decisiones.</div></div>
+            </div>
+          </div>
+
+          <div class="map-floating-note">Tener productos financieros no es lo mismo que tener una estrategia patrimonial.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-value-strip" aria-label="Áreas de trabajo">
+      <div class="map-container map-value-grid">
+        <div class="map-value-item"><strong>Protección</strong><span>Vida, salud e incapacidad</span></div>
+        <div class="map-value-item"><strong>Inversión</strong><span>Crecimiento y diversificación</span></div>
+        <div class="map-value-item"><strong>Retiro</strong><span>Patrimonio que sostiene su futuro</span></div>
+        <div class="map-value-item"><strong>Acompañamiento</strong><span>Decisiones con seguimiento</span></div>
+      </div>
+    </section>
+
+    <section class="map-section map-definition" id="map-ingenieria">
+      <div class="map-container map-definition-grid">
+        <aside class="map-definition-box">
+          <div class="map-definition-box-label">Definición sencilla</div>
+          <p>La ingeniería patrimonial es ordenar cada pieza de sus finanzas para que todas trabajen juntas hacia un mismo objetivo.</p>
+        </aside>
+
+        <div class="map-definition-copy">
+          <div class="map-eyebrow">Qué hacemos</div>
+          <h2 class="map-heading-medium">Diseñamos la estructura que conecta su situación actual con sus objetivos futuros.</h2>
+          <p style="margin-top:30px;">Una asesoría patrimonial no consiste únicamente en recomendar una inversión o contratar un seguro. Consiste en comprender <strong>qué tiene, qué protege, qué está construyendo y qué podría ponerlo en riesgo.</strong></p>
+          <p>A partir de esa visión integral, definimos prioridades y organizamos las decisiones financieras para que su patrimonio avance con mayor claridad, coherencia y control.</p>
+
+          <div class="map-definition-list">
+            <div class="map-definition-list-item"><div class="map-definition-number">1</div><div><h3>Diagnosticar</h3><p>Revisamos ingresos, obligaciones, protección, ahorro, inversiones, objetivos y horizonte de tiempo.</p></div></div>
+            <div class="map-definition-list-item"><div class="map-definition-number">2</div><div><h3>Diseñar</h3><p>Construimos una ruta de acción con prioridades, montos y soluciones acordes con su realidad.</p></div></div>
+            <div class="map-definition-list-item"><div class="map-definition-number">3</div><div><h3>Acompañar</h3><p>Damos seguimiento a la estrategia para adaptarla cuando cambian su vida, sus ingresos o sus objetivos.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section map-solutions">
+      <div class="map-container">
+        <div class="map-solutions-head">
+          <div><div class="map-eyebrow">Lo que resolvemos</div><h2 class="map-heading-medium">Pasar de decisiones sueltas a un patrimonio con lógica.</h2></div>
+          <p class="map-lead">La estrategia debe responder a su vida completa, no a productos financieros evaluados por separado.</p>
+        </div>
+
+        <div class="map-card-grid">
+          <article class="map-solution-card"><div class="map-card-icon">✓</div><h3>Proteger lo que ya construyó</h3><p>Identificamos riesgos que podrían afectar sus ingresos, su familia o el capital que ha acumulado.</p></article>
+          <article class="map-solution-card"><div class="map-card-icon">↗</div><h3>Invertir con una dirección definida</h3><p>La inversión se estructura según objetivos, plazo, capacidad de aporte y tolerancia al riesgo.</p></article>
+          <article class="map-solution-card"><div class="map-card-icon">◎</div><h3>Construir un retiro por diseño</h3><p>Calculamos la ruta necesaria para que su retiro dependa cada vez más de su patrimonio y no únicamente de su edad.</p></article>
+          <article class="map-solution-card"><div class="map-card-icon">≡</div><h3>Tomar decisiones con contexto</h3><p>Evaluamos cada nueva oportunidad dentro de la estrategia completa, no como una decisión aislada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section map-process">
+      <div class="map-container">
+        <div class="map-eyebrow">Cómo trabajamos</div>
+        <h2 class="map-heading-medium">Un proceso entendible, medible y acompañado.</h2>
+        <p class="map-lead">Usted debe comprender por qué toma cada decisión y cómo encaja dentro de su estructura patrimonial.</p>
+
+        <div class="map-process-grid">
+          <article class="map-process-step"><div class="map-process-step-number">01</div><h3>Evaluación patrimonial</h3><p>Recopilamos la información necesaria para comprender su punto de partida, prioridades y oportunidades.</p></article>
+          <article class="map-process-step"><div class="map-process-step-number">02</div><h3>Diseño de estrategia</h3><p>Ordenamos las decisiones por prioridad y definimos una ruta coherente con sus objetivos.</p></article>
+          <article class="map-process-step"><div class="map-process-step-number">03</div><h3>Implementación y seguimiento</h3><p>Ejecutamos la estrategia y revisamos periódicamente que continúe alineada con su realidad.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section map-tools" id="map-herramientas">
+      <div class="map-container">
+        <div class="map-eyebrow">Herramientas gratuitas</div>
+        <h2 class="map-heading-medium">Recursos para conocer mejor su situación antes de decidir.</h2>
+        <p class="map-lead">Conozca para qué sirve cada recurso y luego ingrese a la herramienta correspondiente con mayor claridad.</p>
+
+        <div class="map-tools-grid">
+
+          <!-- PLAN MAESTRO PATRIMONIAL -->
+          <a href="#" class="map-tool-card map-tool-card-wide" data-map-link="planMaestro">
+            <div>
+              <small>Planificación patrimonial</small>
+              <h3>Plan Maestro Patrimonial</h3>
+              <p>Convierta un objetivo futuro en una hoja de ruta patrimonial y proyecte cómo sus aportes, el tiempo y el crecimiento esperado podrían construir patrimonio por etapas.</p>
+            </div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <!-- CUANTÍA DE NECESIDADES -->
+          <a href="#" class="map-tool-card" data-map-link="cuantia">
+            <div>
+              <small>Protección</small>
+              <h3>Cuantía de necesidades</h3>
+              <p>Determine el monto de protección que requeriría su familia para cubrir necesidades económicas específicas ante su ausencia.</p>
+            </div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <a href="#" class="map-tool-card" data-map-link="presupuesto">
+            <div><small>Organización</small><h3>Presupuesto anual</h3><p>Ordene ingresos, gastos, ahorro y objetivos dentro de una visión completa del año.</p></div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <a href="#" class="map-tool-card" data-map-link="perfil">
+            <div><small>Inversión</small><h3>Perfil de inversionista</h3><p>Comprenda qué nivel de riesgo podría ser coherente con su experiencia, plazo, objetivos y reacción ante cambios del mercado.</p></div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <a href="#" class="map-tool-card" data-map-link="personalidad">
+            <div><small>Comportamiento</small><h3>Personalidad del dinero</h3><p>Comprenda los patrones que influyen en su forma de gastar, ahorrar y tomar decisiones financieras.</p></div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <a href="#" class="map-tool-card" data-map-link="deudas">
+            <div><small>Planificación</small><h3>Salida de deudas</h3><p>Organice sus obligaciones y construya una ruta para definir prioridades, pagos y seguimiento.</p></div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+          <!-- MODIFICADO: ASISTENCIA VIAJERA AHORA ES TARJETA NORMAL -->
+          <a href="#" class="map-tool-card" data-map-link="asistencia">
+            <div><small>Viajes · Servicio provisto por Redbridge Assist</small><h3>Asistencia viajera</h3><p>Conozca el proceso para cotizar directamente los planes de asistencia ofrecidos por Redbridge Assist y revise el código de descuento antes de realizar el pago.</p></div>
+            <div class="map-tool-arrow">→</div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section map-courses" id="map-cursos">
+      <div class="map-container">
+        <div class="map-eyebrow">Educación financiera</div>
+        <h2 class="map-heading-medium">Aprender también forma parte de construir patrimonio.</h2>
+
+        <div class="map-course-feature">
+          <div class="map-course-art"><div class="map-course-number">30<span>días</span></div></div>
+          <div class="map-course-copy">
+            <h3>Reto de 30 días para transformar su relación con el dinero</h3>
+            <p>Un recorrido práctico para identificar creencias, ordenar hábitos y tomar decisiones financieras con mayor conciencia.</p>
+            <a href="#" class="map-button" data-map-link="reto">Conocer el reto</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-advisory" id="map-asesoria">
+      <div class="map-container map-advisory-grid">
+        <div>
+          <div class="map-eyebrow">Su siguiente paso</div>
+          <h2 class="map-heading-medium">Una conversación puede revelar lo que sus decisiones aisladas todavía no muestran.</h2>
+          <p class="map-lead">En la asesoría revisamos su situación actual, sus prioridades y los ajustes que podrían darle una estructura patrimonial más clara.</p>
+        </div>
+
+        <div class="map-advisory-actions">
+          <a href="#" class="map-button" data-map-link="agenda">Agendar asesoría</a>
+          <a href="#map-ingenieria" class="map-button map-button-secondary">Ver cómo trabajamos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="map-footer map-footer-minimal">
+    <div class="map-container">
+      <div class="map-footer-minimal-main">
+        <a class="map-footer-minimal-brand" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors">
+          <img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" class="map-footer-minimal-logo" width="600" height="453">
+        </a>
+
+        <a class="map-footer-minimal-domain" href="../inicio/" target="_blank" rel="noopener">mapfinancialadvisors.com</a>
+      </div>
+
+      <div class="map-footer-minimal-bottom">
+        <span>© <span data-map-current-year></span> MAP Financial Advisors.</span>
+        <span class="map-footer-minimal-legal-right">
+          <span>Contenido educativo e informativo. No sustituye una asesoría financiera personalizada.</span>
+          <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    const MAP_LINKS = {
+      agenda:
+        "../agenda/",
+
+      planMaestro:
+        "../conozca-plan-maestro-patrimonial/",
+
+      cuantia:
+        "../conozca-la-cuantia-de-necesidades/",
+
+      presupuesto:
+        "../presupuesto-anual/",
+
+      perfil:
+        "../perfil-inversionista/",
+
+      personalidad:
+        "../conozca-su-personalidad-del-dinero/",
+
+      deudas:
+        "../salida-de-deudas/",
+
+      asistencia:
+        "../asistencia-viajera/",
+
+      reto:
+        "https://link.ghlespanol.com/widget/form/S9pY6fZLtRA9xprtrQh2",
+
+      privacidad:
+        "https://www.mapfinancialadvisors.com/politica-de-privacidad"
+    };
+
+    const root = document.getElementById("map-site-v2");
+
+    if (!root || root.dataset.initialized === "true") {
+      return;
+    }
+
+    root.dataset.initialized = "true";
+
+    const themeToggle = document.getElementById("map-theme-toggle");
+    const savedTheme = localStorage.getItem("map-theme");
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
+
+    function setMapTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("map-theme", theme);
+
+      if (!themeToggle) return;
+
+      const nextIsLight = theme === "dark";
+      const iconEl = themeToggle.querySelector(".map-theme-icon");
+      const textEl = themeToggle.querySelector(".map-theme-text");
+
+      if (iconEl) iconEl.textContent = nextIsLight ? "☀" : "☾";
+      if (textEl) textEl.textContent = nextIsLight ? "Light" : "Dark";
+
+      themeToggle.setAttribute(
+        "aria-label",
+        "Cambiar a modo " + (nextIsLight ? "claro" : "oscuro")
+      );
+    }
+
+    setMapTheme(initialTheme);
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") || "dark";
+        setMapTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
+    root.querySelectorAll("[data-map-link]").forEach(function (element) {
+      const linkName = element.getAttribute("data-map-link");
+      const destination = MAP_LINKS[linkName];
+
+      if (destination && destination !== "#") {
+        element.setAttribute("href", destination);
+      }
+    });
+
+    const mobilePanel = document.getElementById("map-mobile-panel");
+    const mobileToggle = document.getElementById("map-mobile-toggle");
+    const mobileClose = document.getElementById("map-mobile-close");
+
+    function openMenu() {
+      if (!mobilePanel || !mobileToggle) return;
+
+      mobilePanel.classList.add("is-open");
+      mobilePanel.setAttribute("aria-hidden", "false");
+      mobileToggle.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+    }
+
+    function closeMenu() {
+      if (!mobilePanel || !mobileToggle) return;
+
+      mobilePanel.classList.remove("is-open");
+      mobilePanel.setAttribute("aria-hidden", "true");
+      mobileToggle.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+    }
+
+    if (mobileToggle) mobileToggle.addEventListener("click", openMenu);
+    if (mobileClose) mobileClose.addEventListener("click", closeMenu);
+
+    if (mobilePanel) {
+      mobilePanel.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    root.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        const targetId = link.getAttribute("href");
+
+        if (!targetId || targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-map-current-year]").forEach(function (el) {
+      el.textContent = new Date().getFullYear();
+    });
+  })();
+</script>
+
+</body>
+</html>

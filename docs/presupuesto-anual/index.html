@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presupuesto Anual | MAP Financial Advisors</title>
+<style>
+:root{
+  --navy:#173862;--dark:#06101d;--dark2:#0d2032;--white:#fff;--cream:#f4f0ed;
+  --ink:#102039;--text:#334155;--muted:#687386;--cta:#4ca8eb;--ctaHover:#3d95d2;
+  --serif:Georgia,"Times New Roman",serif;--sans:Inter,Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}
+#map-budget-page{
+  --budget-ivory:var(--map-identidad-fondo);
+  --budget-ivory-border:var(--map-identidad-borde);
+  --budget-header-height:96px;
+  width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip;font-family:var(--sans);line-height:1.6;
+}
+
+/* Contenedores del bloque Presupuesto Anual en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-budget-page){padding:0}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-budget-page) > .inner{width:100%;max-width:none}
+body > #map-budget-page,
+#preview-container .custom-code-container > #map-budget-page{width:100%;margin-left:0}
+
+#map-budget-page[data-theme=light]{--a:#fff;--b:#f4f0ed;--surface:#fff;--heading:#102039;--copy:#334155;--muted2:#687386;--border:rgba(23,56,98,.14);background:var(--a);color:var(--copy)}
+#map-budget-page[data-theme=dark]{--a:#06101d;--b:#0d2032;--surface:#0d2032;--heading:#f7fbff;--copy:#d7e2ed;--muted2:#a9bbcb;--border:rgba(112,178,228,.18);background:var(--a);color:var(--copy)}
+#map-budget-page a{color:inherit;text-decoration:none}#map-budget-page img{display:block;max-width:100%}
+.c{width:min(1180px,calc(100% - 48px));margin:auto}.sec{padding:92px 0}
+.ey{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;color:#4c97cd;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ey:before{content:"";width:30px;height:2px;background:currentColor}
+.h1,.h2{margin:0;color:var(--heading);font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.h1{font-size:clamp(42px,5vw,68px);line-height:1.05}.h2{font-size:clamp(34px,4vw,52px);line-height:1.1}
+.lead{max-width:760px;margin:22px 0 0;color:var(--muted2);font-size:clamp(18px,2vw,21px);line-height:1.72}
+.btn{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 24px;border:1px solid var(--cta);border-radius:9px;background:var(--cta);color:#06101d!important;font-weight:800;line-height:1.2}
+.btn:hover{background:var(--ctaHover);border-color:var(--ctaHover)}
+#map-budget-page .header{position:sticky;top:0;z-index:1000;background:var(--budget-ivory);border-bottom:1px solid var(--budget-ivory-border)}
+#map-budget-page .headerin{display:grid;min-height:var(--budget-header-height);grid-template-columns:180px 1fr auto;align-items:center;gap:32px}
+#map-budget-page .logo{display:block;width:106px}
+#map-budget-page .logo img{width:100%;height:auto}
+#map-budget-page .nav{display:flex;align-items:center;justify-content:center;gap:32px}
+#map-budget-page .nav a{position:relative;padding:10px 0;color:var(--navy);font-size:16px;font-weight:550}
+#map-budget-page .nav a::after{content:"";position:absolute;right:0;bottom:2px;left:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+#map-budget-page .nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+#map-budget-page .controls{display:flex;align-items:center;gap:10px}
+#map-budget-page .controls .btn{min-height:54px;padding:14px 25px;border-radius:8px;font-size:16px;font-weight:750;white-space:nowrap}
+#map-budget-page .theme{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:3px;padding:5px 9px;border:1px solid var(--budget-ivory-border);border-radius:999px;background:transparent;color:var(--navy);font-size:10.5px;font-weight:700;cursor:pointer}
+#map-budget-page .theme:hover{background:rgba(23,56,98,.06)}
+#map-budget-page .mobilebtn{display:none;min-height:48px;align-items:center;gap:18px;padding:10px 4px;border:0;background:transparent;color:var(--navy);font:700 16px var(--sans);cursor:pointer}
+#map-budget-page .hamburger{display:grid;width:24px;gap:5px}
+#map-budget-page .hamburger span{display:block;height:2px;border-radius:10px;background:currentColor}
+#map-budget-page .mobile{position:fixed;z-index:1600;inset:0;display:grid;grid-template-rows:auto 1fr;visibility:hidden;overflow-y:auto;padding:28px;background:var(--navy);opacity:0;transform:translateY(-10px);transition:.18s ease}
+#map-budget-page .mobile.open{visibility:visible;opacity:1;transform:none}
+#map-budget-page .mobiletop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#map-budget-page .mobilelogo{width:125px;height:auto;padding:6px;border-radius:6px;background:var(--budget-ivory)}
+#map-budget-page .mobilecontrols{display:flex;align-items:center;gap:10px}
+#map-budget-page .mobiletop .theme{background:var(--budget-ivory)}
+#map-budget-page .close{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+#map-budget-page .mobilelinks{display:grid;align-content:center;gap:6px}
+#map-budget-page .mobilelinks a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-family:var(--serif);font-size:27px;line-height:1.2}
+#map-budget-page main [id]{scroll-margin-top:calc(var(--budget-header-height) + 1px)}
+.hero{padding:94px 0 82px;background:var(--b)}.herogrid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:72px}
+.step{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--heading);font-size:12px;font-weight:800}.dot{width:7px;height:7px;border-radius:50%;background:var(--cta)}
+.hero strong{color:#4c97cd}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.prep{padding:34px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.prep h2{margin:18px 0 0;color:var(--heading);font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.12}
+.checks{display:grid;margin-top:28px;gap:12px}.check{display:grid;grid-template-columns:31px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--border)}
+.icon{display:grid;width:28px;height:28px;place-items:center;border-radius:8px;background:rgba(76,168,235,.12);color:#4ca8eb;font-weight:900}.check span{color:var(--muted2);font-size:15px}
+.strip{background:var(--a);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.stripgrid{display:grid;grid-template-columns:repeat(4,1fr)}.v{padding:23px;text-align:center;border-right:1px solid var(--border)}.v:last-child{border-right:0}.v strong{display:block;color:var(--heading);font-size:13px;text-transform:uppercase}.v span{display:block;margin-top:5px;color:var(--muted2);font-size:13px}
+.bgA{background:var(--a)}.bgB{background:var(--b)}
+.twocol{display:grid;grid-template-columns:.83fr 1.17fr;gap:82px;align-items:start}.definition{position:sticky;top:132px;padding:30px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}.definition small{color:#4c97cd;font-size:11px;font-weight:800;text-transform:uppercase}.definition p{margin:16px 0 0;color:var(--heading);font-family:var(--serif);font-size:25px;line-height:1.38}.copy p{margin:24px 0 0;color:var(--copy);font-size:17px;line-height:1.8}.copy strong{color:var(--heading)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:46px}.card{padding:30px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.num{display:grid;width:44px;height:44px;place-items:center;border-radius:10px;background:rgba(76,168,235,.12);color:var(--heading);font-weight:900}.card h3{margin:20px 0 8px;color:var(--heading);font-family:var(--serif);font-size:25px;font-weight:500}.card p{margin:0;color:var(--muted2);font-size:15px;line-height:1.7}
+.readygrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px}.readylist{display:grid;gap:14px}.readyitem{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:15px;padding:18px 20px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}.readyitem strong{color:var(--heading)}.readyitem span{display:block;margin-top:3px;color:var(--muted2);font-size:14px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.result{display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.resultart{display:grid;min-height:360px;place-items:center;background:var(--b)}.symbol{color:#4c97cd;font-family:var(--serif);font-size:95px;text-align:center}.symbol span{display:block;margin-top:16px;color:var(--muted2);font-family:var(--sans);font-size:12px;font-weight:800;text-transform:uppercase}.resultcopy{display:grid;align-content:center;padding:46px}.resultcopy h2{margin:0;color:var(--heading);font-family:var(--serif);font-size:clamp(34px,4vw,49px);font-weight:500}.resultcopy p{margin:18px 0 0;color:var(--muted2);font-size:16px}.ctagrid{display:grid;grid-template-columns:1fr auto;gap:54px;align-items:center}.ctaactions{display:grid;min-width:250px;gap:10px}
+#map-budget-page .footer{background:var(--budget-ivory);padding:10px 0 8px;color:var(--navy);border-top:1px solid var(--budget-ivory-border)}
+#map-budget-page .footmain{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+#map-budget-page .footlogo{width:60px;height:auto}
+#map-budget-page .domain{color:var(--navy);font-size:11px;font-weight:700}
+#map-budget-page .footbottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;margin-top:5px;padding-top:6px;border-top:1px solid var(--budget-ivory-border);color:var(--text);font-size:9px;line-height:1.35}
+#map-budget-page .footlegal{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right}
+#map-budget-page .footlegal a{color:var(--navy);font-weight:600}
+#map-budget-page .footer a:hover{text-decoration:underline}
+
+/* =========================
+   7 FRASCOS + CÓMO LLENAR LA HERRAMIENTA
+========================== */
+.jarsgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:46px;
+}
+.jar{
+  padding:26px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--surface);
+}
+.jar:last-child{
+  grid-column:1 / -1;
+}
+.jarhead{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.jarbadge{
+  display:grid;
+  width:42px;
+  height:42px;
+  place-items:center;
+  border-radius:10px;
+  background:rgba(76,168,235,.12);
+  color:#4ca8eb;
+  font-weight:900;
+  flex:0 0 auto;
+}
+.jar h3{
+  margin:0;
+  color:var(--heading);
+  font-family:var(--serif);
+  font-size:23px;
+  font-weight:500;
+}
+.jar p{
+  margin:0;
+  color:var(--muted2);
+  font-size:14px;
+  line-height:1.7;
+}
+.fillsteps{
+  display:grid;
+  gap:14px;
+  margin-top:42px;
+}
+.fillstep{
+  display:grid;
+  grid-template-columns:58px 1fr;
+  gap:18px;
+  align-items:start;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+.fillnum{
+  display:grid;
+  width:50px;
+  height:50px;
+  place-items:center;
+  border-radius:10px;
+  background:rgba(76,168,235,.12);
+  color:var(--heading);
+  font-family:var(--serif);
+  font-size:22px;
+}
+.fillstep h3{
+  margin:2px 0 6px;
+  color:var(--heading);
+  font-size:18px;
+}
+.fillstep p{
+  margin:0;
+  color:var(--muted2);
+  font-size:14px;
+  line-height:1.7;
+}
+.fillnote{
+  margin-top:20px;
+  padding:18px 20px;
+  border-left:4px solid #4ca8eb;
+  border-radius:8px;
+  background:rgba(76,168,235,.08);
+  color:var(--copy);
+  font-size:14px;
+  line-height:1.7;
+}
+
+@media(max-width:980px){
+  .jarsgrid{grid-template-columns:1fr}
+  .jar:last-child{grid-column:auto}
+}
+@media(max-width:640px){
+  .fillstep{grid-template-columns:1fr}
+}
+
+@media(min-width:981px) and (max-width:1120px){
+  #map-budget-page .headerin{grid-template-columns:106px 1fr auto;column-gap:24px}
+  #map-budget-page .nav{gap:20px}
+}
+@media(max-width:980px){.c{width:min(100% - 36px,760px)}.herogrid,.twocol,.readygrid,.ctagrid,.result{grid-template-columns:1fr}.cards,.process{grid-template-columns:1fr}.definition{position:static}}
+@media(max-width:980px){
+  #map-budget-page{--budget-header-height:88px}
+  #map-budget-page .nav,#map-budget-page .controls{display:none}
+  #map-budget-page .mobilebtn{display:inline-flex}
+  #map-budget-page .headerin{grid-template-columns:1fr auto}
+  #map-budget-page .logo{width:96px}
+}
+@media(max-width:640px){.c{width:min(100% - 28px,560px)}.sec{padding:60px 0}.hero{padding:58px 0 52px}.h1{font-size:clamp(40px,12vw,54px)}.h2{font-size:clamp(34px,10vw,44px)}.actions{display:grid}.btn{width:100%}.stripgrid{grid-template-columns:1fr}.v{border-right:0;border-bottom:1px solid var(--border)}.v:last-child{border-bottom:0}.resultcopy{padding:30px 22px}.ctaactions{width:100%;min-width:0}}
+@media(max-width:640px){
+  #map-budget-page{--budget-header-height:80px}
+  #map-budget-page .logo{width:84px}
+  #map-budget-page .footbottom{grid-template-columns:1fr;gap:4px}
+  #map-budget-page .footlegal{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;text-align:left}
+}
+
+/* =========================================================
+   PRESUPUESTO ANUAL v3 — COLORES DE LOS 7 FRASCOS
+   Se aplican únicamente dentro de la sección explicativa
+   para conservar el estándar visual general de MAP.
+========================================================== */
+
+#map-budget-page{
+  --jar-invertir:#75FB50;
+  --jar-ahorrar:#2F6EBA;
+  --jar-dar:#71F3FD;
+  --jar-aprender:#6C1280;
+  --jar-disfrutar:#E234F7;
+  --jar-vivir:#B95F29;
+  --jar-planificar:#F5C242;
+}
+
+/* Tarjetas de frascos: acento por categoría, no cambio de fondo completo */
+#map-budget-page .jar{
+  position:relative;
+  overflow:hidden;
+}
+
+#map-budget-page .jar::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  bottom:0;
+  width:5px;
+  background:var(--jar-color);
+}
+
+#map-budget-page .jarbadge{
+  background:color-mix(in srgb, var(--jar-color) 18%, transparent) !important;
+  color:var(--jar-color) !important;
+  border:1px solid color-mix(in srgb, var(--jar-color) 35%, transparent);
+}
+
+/* Fallbacks por compatibilidad: color sólido si color-mix no aplica */
+#map-budget-page .jar-invertir{--jar-color:var(--jar-invertir)}
+#map-budget-page .jar-ahorrar{--jar-color:var(--jar-ahorrar)}
+#map-budget-page .jar-dar{--jar-color:var(--jar-dar)}
+#map-budget-page .jar-aprender{--jar-color:var(--jar-aprender)}
+#map-budget-page .jar-disfrutar{--jar-color:var(--jar-disfrutar)}
+#map-budget-page .jar-vivir{--jar-color:var(--jar-vivir)}
+#map-budget-page .jar-planificar{--jar-color:var(--jar-planificar)}
+
+#map-budget-page .jar-invertir .jarbadge{
+  background:rgba(117,251,80,.14) !important;
+  color:#4fbf2f !important;
+  border-color:rgba(117,251,80,.35);
+}
+#map-budget-page .jar-ahorrar .jarbadge{
+  background:rgba(47,110,186,.14) !important;
+  color:#2F6EBA !important;
+  border-color:rgba(47,110,186,.35);
+}
+#map-budget-page .jar-dar .jarbadge{
+  background:rgba(113,243,253,.14) !important;
+  color:#2aa9b3 !important;
+  border-color:rgba(113,243,253,.35);
+}
+#map-budget-page .jar-aprender .jarbadge{
+  background:rgba(108,18,128,.14) !important;
+  color:#6C1280 !important;
+  border-color:rgba(108,18,128,.35);
+}
+#map-budget-page .jar-disfrutar .jarbadge{
+  background:rgba(226,52,247,.14) !important;
+  color:#b527c7 !important;
+  border-color:rgba(226,52,247,.35);
+}
+#map-budget-page .jar-vivir .jarbadge{
+  background:rgba(185,95,41,.14) !important;
+  color:#B95F29 !important;
+  border-color:rgba(185,95,41,.35);
+}
+#map-budget-page .jar-planificar .jarbadge{
+  background:rgba(245,194,66,.16) !important;
+  color:#9b7612 !important;
+  border-color:rgba(245,194,66,.4);
+}
+
+/* En Dark, mantener legibilidad y usar los mismos acentos */
+#map-budget-page[data-theme="dark"] .jar{
+  border-color:rgba(255,255,255,.10);
+}
+
+#map-budget-page[data-theme="dark"] .jar-invertir .jarbadge{color:#75FB50 !important}
+#map-budget-page[data-theme="dark"] .jar-ahorrar .jarbadge{color:#6fa9ef !important}
+#map-budget-page[data-theme="dark"] .jar-dar .jarbadge{color:#71F3FD !important}
+#map-budget-page[data-theme="dark"] .jar-aprender .jarbadge{color:#c884da !important}
+#map-budget-page[data-theme="dark"] .jar-disfrutar .jarbadge{color:#ec83f7 !important}
+#map-budget-page[data-theme="dark"] .jar-vivir .jarbadge{color:#d98a5b !important}
+#map-budget-page[data-theme="dark"] .jar-planificar .jarbadge{color:#F5C242 !important}
+
+
+/* =========================================================
+   PRESUPUESTO ANUAL v4 — DISTRIBUCIÓN DE LOS 7 FRASCOS
+   Estructura aprobada:
+   - INVERTIR ocupa fila completa
+   - AHORRAR + DAR
+   - APRENDER + DISFRUTAR
+   - VIVIR + PLANIFICAR
+========================================================== */
+
+#map-budget-page .jarsgrid{
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+}
+
+#map-budget-page .jar{
+  grid-column:auto !important;
+}
+
+/* Solo INVERTIR ocupa todo el ancho */
+#map-budget-page .jar-invertir{
+  grid-column:1 / -1 !important;
+}
+
+/* PLANIFICAR vuelve al tamaño normal */
+#map-budget-page .jar-planificar{
+  grid-column:auto !important;
+}
+
+/* Mantener altura visual equilibrada en las tarjetas normales */
+#map-budget-page .jar:not(.jar-invertir){
+  min-height:120px;
+}
+
+/* INVERTIR puede respirar un poco más al ocupar la fila completa */
+#map-budget-page .jar-invertir{
+  min-height:136px;
+}
+
+@media(max-width:980px){
+  #map-budget-page .jarsgrid{
+    grid-template-columns:1fr !important;
+  }
+
+  #map-budget-page .jar-invertir{
+    grid-column:auto !important;
+  }
+}
+
+
+/* =========================================================
+   PRESUPUESTO ANUAL v5 — IDENTIDAD VISUAL DE LOS 7 FRASCOS
+   Propuesta:
+   - Nombre del frasco usa su color.
+   - Fondo de cada tarjeta recibe un tinte suave del mismo color.
+   - Texto descriptivo conserva contraste estándar.
+   - Se mantiene la distribución aprobada del v4.
+========================================================== */
+
+/* INVERTIR */
+#map-budget-page[data-theme="light"] .jar-invertir{
+  background:linear-gradient(0deg,rgba(117,251,80,.09),rgba(117,251,80,.09)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-invertir{
+  background:linear-gradient(0deg,rgba(117,251,80,.07),rgba(117,251,80,.07)),#0d2032 !important;
+}
+#map-budget-page .jar-invertir h3{
+  color:#4fbf2f !important;
+}
+#map-budget-page[data-theme="dark"] .jar-invertir h3{
+  color:#75FB50 !important;
+}
+
+/* AHORRAR */
+#map-budget-page[data-theme="light"] .jar-ahorrar{
+  background:linear-gradient(0deg,rgba(47,110,186,.09),rgba(47,110,186,.09)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-ahorrar{
+  background:linear-gradient(0deg,rgba(47,110,186,.10),rgba(47,110,186,.10)),#0d2032 !important;
+}
+#map-budget-page .jar-ahorrar h3{
+  color:#2F6EBA !important;
+}
+#map-budget-page[data-theme="dark"] .jar-ahorrar h3{
+  color:#6fa9ef !important;
+}
+
+/* DAR */
+#map-budget-page[data-theme="light"] .jar-dar{
+  background:linear-gradient(0deg,rgba(113,243,253,.11),rgba(113,243,253,.11)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-dar{
+  background:linear-gradient(0deg,rgba(113,243,253,.08),rgba(113,243,253,.08)),#0d2032 !important;
+}
+#map-budget-page .jar-dar h3{
+  color:#2aa9b3 !important;
+}
+#map-budget-page[data-theme="dark"] .jar-dar h3{
+  color:#71F3FD !important;
+}
+
+/* APRENDER */
+#map-budget-page[data-theme="light"] .jar-aprender{
+  background:linear-gradient(0deg,rgba(108,18,128,.08),rgba(108,18,128,.08)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-aprender{
+  background:linear-gradient(0deg,rgba(108,18,128,.12),rgba(108,18,128,.12)),#0d2032 !important;
+}
+#map-budget-page .jar-aprender h3{
+  color:#6C1280 !important;
+}
+#map-budget-page[data-theme="dark"] .jar-aprender h3{
+  color:#c884da !important;
+}
+
+/* DISFRUTAR */
+#map-budget-page[data-theme="light"] .jar-disfrutar{
+  background:linear-gradient(0deg,rgba(226,52,247,.08),rgba(226,52,247,.08)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-disfrutar{
+  background:linear-gradient(0deg,rgba(226,52,247,.10),rgba(226,52,247,.10)),#0d2032 !important;
+}
+#map-budget-page .jar-disfrutar h3{
+  color:#b527c7 !important;
+}
+#map-budget-page[data-theme="dark"] .jar-disfrutar h3{
+  color:#ec83f7 !important;
+}
+
+/* VIVIR */
+#map-budget-page[data-theme="light"] .jar-vivir{
+  background:linear-gradient(0deg,rgba(185,95,41,.09),rgba(185,95,41,.09)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-vivir{
+  background:linear-gradient(0deg,rgba(185,95,41,.10),rgba(185,95,41,.10)),#0d2032 !important;
+}
+#map-budget-page .jar-vivir h3{
+  color:#B95F29 !important;
+}
+#map-budget-page[data-theme="dark"] .jar-vivir h3{
+  color:#d98a5b !important;
+}
+
+/* PLANIFICAR */
+#map-budget-page[data-theme="light"] .jar-planificar{
+  background:linear-gradient(0deg,rgba(245,194,66,.12),rgba(245,194,66,.12)),#ffffff !important;
+}
+#map-budget-page[data-theme="dark"] .jar-planificar{
+  background:linear-gradient(0deg,rgba(245,194,66,.08),rgba(245,194,66,.08)),#0d2032 !important;
+}
+#map-budget-page .jar-planificar h3{
+  color:#9b7612 !important;
+}
+#map-budget-page[data-theme="dark"] .jar-planificar h3{
+  color:#F5C242 !important;
+}
+
+/* Mantener descripciones consistentes y legibles */
+#map-budget-page[data-theme="light"] .jar p{
+  color:#687386 !important;
+}
+#map-budget-page[data-theme="dark"] .jar p{
+  color:#a9bbcb !important;
+}
+
+/* Un poco más de presencia en borde, sin saturar */
+#map-budget-page .jar{
+  border-width:1px !important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+
+</style>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="map-budget-page" data-theme="dark">
+<div class="mobile" id="mobile" aria-hidden="true">
+  <div class="mobiletop">
+    <img class="mobilelogo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+    <div class="mobilecontrols">
+      <button class="theme" type="button" data-budget-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button>
+      <button class="close" id="close" type="button" aria-label="Cerrar menú">×</button>
+    </div>
+  </div>
+  <nav class="mobilelinks" aria-label="Navegación móvil"><a href="../inicio/">Inicio</a><a href="#que-es">Qué es</a><a href="#beneficios">Beneficios</a><a href="#frascos">7 frascos</a><a href="#llenar">Cómo llenarlo</a><a href="#como-funciona">Cómo funciona</a><a href="../mapa-financiero-anual/">Iniciar herramienta</a></nav>
+</div>
+
+<header class="header"><div class="c headerin">
+  <a class="logo" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+  <nav class="nav" aria-label="Navegación principal"><a href="../inicio/">Inicio</a><a href="#que-es">Qué es</a><a href="#beneficios">Beneficios</a><a href="#como-funciona">Cómo funciona</a></nav>
+  <div class="controls"><a class="btn" href="../mapa-financiero-anual/">Iniciar presupuesto</a><button class="theme" type="button" data-budget-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button></div>
+  <button class="mobilebtn" id="open" type="button" aria-controls="mobile" aria-expanded="false">
+    <span>Menú</span><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+</div></header>
+
+<main>
+<section class="hero"><div class="c herogrid">
+  <div><div class="step"><span class="dot"></span>Paso 1 de 2: comprenda la herramienta</div><div class="ey">Presupuesto anual</div><h1 class="h1">Convierta sus ingresos y gastos en un <strong>mapa financiero para todo el año.</strong></h1><p class="lead">El Mapa financiero anual le permite observar de forma ordenada cuánto recibe, cuánto utiliza, qué compromisos debe atender y qué espacio tiene para ahorrar, invertir y avanzar hacia sus objetivos.</p><div class="actions"><a class="btn" href="../mapa-financiero-anual/">Iniciar mi presupuesto anual</a><a class="btn" href="#que-es">Entender cómo funciona</a></div></div>
+  <aside class="prep"><div class="ey">Antes de comenzar</div><h2>Tenga una visión aproximada de sus números principales.</h2><div class="checks"><div class="check"><div class="icon">✓</div><span>Ingresos mensuales habituales del hogar.</span></div><div class="check"><div class="icon">✓</div><span>Gastos fijos y compromisos recurrentes.</span></div><div class="check"><div class="icon">✓</div><span>Gastos variables y consumos ocasionales.</span></div><div class="check"><div class="icon">✓</div><span>Metas de ahorro, inversión o pago de deudas.</span></div></div></aside>
+</div></section>
+
+<section class="strip"><div class="c stripgrid"><div class="v"><strong>Ingresos</strong><span>Cuánto dinero entra</span></div><div class="v"><strong>Gastos</strong><span>En qué se utilizan sus recursos</span></div><div class="v"><strong>Objetivos</strong><span>Qué quiere construir</span></div><div class="v"><strong>Dirección</strong><span>Qué debe ajustar primero</span></div></div></section>
+
+<section class="sec bgA" id="que-es"><div class="c twocol"><aside class="definition"><small>Definición sencilla</small><p>Un presupuesto anual es un plan para decidir anticipadamente cómo utilizará sus recursos durante los próximos doce meses.</p></aside><div class="copy"><div class="ey">Qué es esta herramienta</div><h2 class="h2">No se trata de limitar cada gasto. Se trata de darle una función a su dinero.</h2><p>Cuando una persona observa únicamente lo que sucede durante el mes, puede perder de vista gastos anuales, compromisos futuros, periodos de mayores ingresos y objetivos que requieren preparación.</p><p>El Mapa financiero anual le permite reunir esa información en una sola estructura y analizar si sus recursos están respondiendo a sus prioridades.</p><p>El objetivo no es construir un presupuesto perfecto, sino obtener una imagen suficientemente clara para identificar <strong>qué mantener, qué ajustar y qué planificar con anticipación.</strong></p></div></div></section>
+
+<section class="sec bgB" id="beneficios"><div class="c"><div class="ey">Qué puede descubrir</div><h2 class="h2">Una visión completa cambia la calidad de sus decisiones.</h2><p class="lead">La herramienta organiza la información para que pueda interpretar su situación con mayor claridad.</p><div class="cards"><article class="card"><div class="num">01</div><h3>Su flujo real de dinero</h3><p>Observe la relación entre lo que recibe y lo que utiliza, sin depender únicamente de percepciones o cálculos mentales.</p></article><article class="card"><div class="num">02</div><h3>Los gastos que requieren previsión</h3><p>Incluya compromisos anuales o estacionales que suelen aparecer como imprevistos cuando no se distribuyen con anticipación.</p></article><article class="card"><div class="num">03</div><h3>El espacio disponible para sus metas</h3><p>Identifique cuánto puede destinar a ahorro, inversión, protección patrimonial o reducción de deudas.</p></article><article class="card"><div class="num">04</div><h3>Las decisiones que debe priorizar</h3><p>Reconozca qué ajustes pueden producir un mayor efecto antes de tomar nuevas obligaciones o contratar soluciones financieras.</p></article></div></div></section>
+
+
+<section class="sec bgA" id="frascos">
+  <div class="c">
+    <div class="ey">Los 7 frascos</div>
+    <h2 class="h2">Cada ingreso recibe una función antes de convertirse en gasto.</h2>
+    <p class="lead">La herramienta distribuye su ingreso anual entre siete frascos. El objetivo es que pueda ver qué parte de sus recursos sostiene su vida actual y qué parte está construyendo otras prioridades.</p>
+
+    <div class="jarsgrid">
+      <article class="jar jar-invertir">
+        <div class="jarhead"><div class="jarbadge">01</div><h3>INVERTIR</h3></div>
+        <p>Dinero que destina a construir patrimonio, libertad financiera e ingresos futuros.</p>
+      </article>
+
+      <article class="jar jar-ahorrar">
+        <div class="jarhead"><div class="jarbadge">02</div><h3>AHORRAR</h3></div>
+        <p>Dinero destinado a metas futuras, proyectos importantes o reservas de largo plazo.</p>
+      </article>
+
+      <article class="jar jar-dar">
+        <div class="jarhead"><div class="jarbadge">03</div><h3>DAR</h3></div>
+        <p>Dinero que decide compartir, donar o aportar a causas, personas o proyectos importantes para usted.</p>
+      </article>
+
+      <article class="jar jar-aprender">
+        <div class="jarhead"><div class="jarbadge">04</div><h3>APRENDER</h3></div>
+        <p>Dinero que invierte en educación, crecimiento personal, habilidades, cursos, libros o mentorías.</p>
+      </article>
+
+      <article class="jar jar-disfrutar">
+        <div class="jarhead"><div class="jarbadge">05</div><h3>DISFRUTAR</h3></div>
+        <p>Dinero separado intencionalmente para recreación, experiencias, gustos y disfrute sin culpa.</p>
+      </article>
+
+      <article class="jar jar-vivir">
+        <div class="jarhead"><div class="jarbadge">06</div><h3>VIVIR</h3></div>
+        <p>Gastos mensuales recurrentes necesarios para sostener su estilo de vida.</p>
+      </article>
+
+      <article class="jar jar-planificar">
+        <div class="jarhead"><div class="jarbadge">07</div><h3>PLANIFICAR</h3></div>
+        <p>Gastos que ocurren una o dos veces al año y que conviene anticipar para que no se conviertan en imprevistos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec bgB" id="llenar">
+  <div class="c">
+    <div class="ey">Cómo llenar la herramienta</div>
+    <h2 class="h2">Construya el mapa de arriba hacia abajo y cierre asignando el 100% de sus ingresos.</h2>
+    <p class="lead">La herramienta está diseñada para que primero configure el mapa, después registre los ingresos y finalmente distribuya esos recursos entre los siete frascos.</p>
+
+    <div class="fillsteps">
+      <article class="fillstep">
+        <div class="fillnum">01</div>
+        <div><h3>Configure su mapa</h3><p>Indique el nombre para el PDF, el nombre del mapa, el año, la moneda y las horas trabajadas al año. Utilice una sola moneda para todos los montos.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">02</div>
+        <div><h3>Registre todos sus ingresos</h3><p>Incluya ingresos mensuales y también ingresos anuales adicionales, como bonos, comisiones, aguinaldos u otros ingresos que no recibe todos los meses.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">03</div>
+        <div><h3>Revise su ingreso anual total</h3><p>La herramienta anualiza y mensualiza la información para mostrarle cuánto representan realmente sus ingresos durante el año.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">04</div>
+        <div><h3>Abra cada frasco y registre sus rubros</h3><p>Ingrese inversiones, ahorros, donaciones, aprendizaje, disfrute, gastos mensuales y gastos anuales dentro del frasco correspondiente. Puede agregar, editar o eliminar rubros según su realidad.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">05</div>
+        <div><h3>Asigne hasta llegar al 100%</h3><p>El mapa queda balanceado cuando el total asignado a los siete frascos coincide con el total de ingresos. Si sobra dinero, todavía hay recursos sin función; si se excede, está presupuestando más de lo que ingresa.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">06</div>
+        <div><h3>Revise distribución y oportunidades de mejora</h3><p>Cuando el mapa está balanceado, la herramienta muestra indicadores, distribución porcentual por frasco y alertas que ayudan a identificar áreas que conviene revisar.</p></div>
+      </article>
+
+      <article class="fillstep">
+        <div class="fillnum">07</div>
+        <div><h3>Escriba sus notas y descargue el PDF</h3><p>Registre los ajustes que quiere hacer, las metas que desea priorizar y las conversaciones pendientes. Después puede descargar el Mapa Financiero Anual en PDF.</p></div>
+      </article>
+    </div>
+
+    <div class="fillnote">
+      La herramienta no exige que todos los frascos tengan el mismo peso. Su distribución debe reflejar su realidad, prioridades y objetivos. El propósito es hacer visible cómo está utilizando sus recursos y qué decisiones requieren atención.
+    </div>
+  </div>
+</section>
+
+<section class="sec bgA"><div class="c readygrid"><div><div class="ey">Qué necesita</div><h2 class="h2">No necesita tener cada cifra exacta para comenzar.</h2><p class="lead">Puede iniciar con valores aproximados y mejorar la información posteriormente. Lo importante es construir una primera visión ordenada.</p></div><div class="readylist"><div class="readyitem"><div class="num">1</div><div><strong>Ingresos</strong><span>Salarios, honorarios, negocios, alquileres u otras fuentes.</span></div></div><div class="readyitem"><div class="num">2</div><div><strong>Gastos recurrentes</strong><span>Vivienda, alimentación, transporte, educación y servicios.</span></div></div><div class="readyitem"><div class="num">3</div><div><strong>Compromisos financieros</strong><span>Cuotas, deudas, seguros, suscripciones y obligaciones.</span></div></div><div class="readyitem"><div class="num">4</div><div><strong>Metas patrimoniales</strong><span>Ahorro, inversión, retiro, educación, vivienda o viajes.</span></div></div></div></div></section>
+
+<section class="sec bgB" id="como-funciona"><div class="c"><div class="ey">Cómo funciona</div><h2 class="h2">Tres pasos para convertir información dispersa en una visión útil.</h2><p class="lead">Complete la herramienta a su ritmo y utilice el resultado como punto de partida para revisar sus decisiones.</p><div class="process"><article class="card"><div class="num">01</div><h3>Ingrese la información</h3><p>Registre sus ingresos, gastos, compromisos y metas utilizando cifras reales o estimaciones razonables.</p></article><article class="card"><div class="num">02</div><h3>Observe la distribución</h3><p>Analice cómo se distribuyen sus recursos y cuáles categorías concentran una mayor parte de su dinero.</p></article><article class="card"><div class="num">03</div><h3>Defina ajustes</h3><p>Identifique oportunidades para reorganizar gastos, aumentar ahorro o dirigir recursos hacia objetivos prioritarios.</p></article></div></div></section>
+
+<section class="sec bgB"><div class="c"><div class="result"><div class="resultart"><div class="symbol">12<span>meses con dirección</span></div></div><div class="resultcopy"><h2>El resultado es un punto de partida, no una sentencia.</h2><p>Su presupuesto debe adaptarse cuando cambian sus ingresos, prioridades o circunstancias. Utilice el mapa para revisar decisiones y mantener una visión más consciente de su año.</p><div class="actions"><a class="btn" href="../mapa-financiero-anual/">Iniciar el Mapa financiero anual</a><a class="btn" href="../agenda/">Agendar asesoría</a></div></div></div></div></section>
+
+<section class="sec bgB"><div class="c ctagrid"><div><div class="ey">Paso 2 de 2</div><h2 class="h2">Construya ahora una visión más clara de sus próximos doce meses.</h2><p class="lead">Complete la herramienta y utilice el resultado para decidir qué ajustes pueden acercarlo a sus objetivos patrimoniales.</p></div><div class="ctaactions"><a class="btn" href="../mapa-financiero-anual/">Iniciar mi presupuesto</a><a class="btn" href="../agenda/">Agendar asesoría</a></div></div></section>
+</main>
+
+<footer class="footer">
+  <div class="c">
+    <div class="footmain">
+      <a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img class="footlogo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+      <a class="domain" href="../inicio/">mapfinancialadvisors.com</a>
+    </div>
+    <div class="footbottom">
+      <span>© <span id="year"></span> MAP Financial Advisors.</span>
+      <span class="footlegal">
+        <span>Esta herramienta tiene fines educativos y no sustituye una evaluación patrimonial individual ni una asesoría personalizada 1 a 1.</span>
+        <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  const root=document.getElementById("map-budget-page");
+  const themeButtons=root.querySelectorAll("[data-budget-theme]");
+  const themeKey="map-theme";
+
+  function setTheme(theme){
+    root.dataset.theme=theme;
+    const nextIsLight=theme==="dark";
+    themeButtons.forEach(button=>{
+      button.firstElementChild.textContent=nextIsLight?"☀":"☾";
+      button.lastElementChild.textContent=nextIsLight?"Light":"Dark";
+      button.setAttribute("aria-label","Cambiar a modo "+(nextIsLight?"claro":"oscuro"));
+    });
+  }
+
+  let initialTheme="dark";
+  try {
+    if(localStorage.getItem(themeKey)==="light") initialTheme="light";
+  } catch {
+    // El selector también funciona si el navegador restringe el almacenamiento.
+  }
+  setTheme(initialTheme);
+  themeButtons.forEach(button=>button.addEventListener("click",()=>{
+    const theme=root.dataset.theme==="dark"?"light":"dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem(themeKey,theme);
+    } catch {
+      // El tema sigue activo durante la visita.
+    }
+  }));
+
+  const mobile=root.querySelector("#mobile");
+  const openButton=root.querySelector("#open");
+  const closeButton=root.querySelector("#close");
+  let previousOverflow="";
+
+  function openMenu(){
+    if(mobile.classList.contains("open")) return;
+    previousOverflow=document.documentElement.style.overflow;
+    mobile.classList.add("open");
+    mobile.setAttribute("aria-hidden","false");
+    openButton.setAttribute("aria-expanded","true");
+    document.documentElement.style.overflow="hidden";
+    closeButton.focus({preventScroll:true});
+  }
+
+  function closeMenu(){
+    if(!mobile.classList.contains("open")) return;
+    openButton.focus({preventScroll:true});
+    mobile.classList.remove("open");
+    mobile.setAttribute("aria-hidden","true");
+    openButton.setAttribute("aria-expanded","false");
+    document.documentElement.style.overflow=previousOverflow;
+  }
+
+  openButton.addEventListener("click",openMenu);
+  closeButton.addEventListener("click",closeMenu);
+  mobile.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") closeMenu();
+  });
+  root.querySelector("#year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

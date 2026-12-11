@@ -1,0 +1,364 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuantía de necesidades — MAP Financial Advisors</title>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<style>
+/* Contenedores del bloque Cuantía de necesidades en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-quantia){padding:0}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-quantia) > .inner{width:100%;max-width:none}
+body:has(> #map-quantia){margin:0;padding:0}
+body > #map-quantia,
+#preview-container .custom-code-container > #map-quantia{width:100%;margin-left:0}
+
+#map-quantia,#map-quantia *{box-sizing:border-box}
+#map-quantia{
+ --map-navy:#173862;--map-navy-dark:#0e2746;--map-cream:#f4f0ed;--map-white:#fff;
+ --map-ivory:var(--map-identidad-fondo);--map-ivory-border:var(--map-identidad-borde);
+ --map-ink:#102039;--map-text:#334155;--map-muted:#687386;--map-border:rgba(23,56,98,.14);
+ --map-cta:#4ca8eb;--map-cta-hover:#3d95d2;--map-cta-text:#06101d;
+ position:relative;width:100vw;max-width:none;margin-left:calc(50% - 50vw);overflow-x:clip;
+ font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased
+}
+#map-quantia a{color:inherit;text-decoration:none}
+#map-quantia button,#map-quantia input,#map-quantia select{font-family:inherit}
+#map-quantia .map-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+#map-quantia .map-header{position:sticky;z-index:1000;top:0;width:100%;border-bottom:1px solid var(--map-ivory-border);background:var(--map-ivory)}
+#map-quantia .map-header-inner{display:grid;min-height:96px;grid-template-columns:180px 1fr auto;align-items:center;gap:32px}
+#map-quantia .map-logo-link{display:inline-flex;width:106px;align-items:center}
+#map-quantia .map-logo-link img{display:block;width:100%;height:auto}
+#map-quantia .map-desktop-nav{display:flex;align-items:center;justify-content:center;gap:32px}
+#map-quantia .map-desktop-nav a{position:relative;padding:10px 0;color:var(--map-navy);font-size:16px;font-weight:550}
+#map-quantia .map-desktop-nav a:after{content:"";position:absolute;right:0;bottom:2px;left:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+#map-quantia .map-desktop-nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#map-quantia .map-header-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}
+#map-quantia .map-button{display:inline-flex;min-height:54px;align-items:center;justify-content:center;padding:14px 25px;border:1px solid var(--map-cta);border-radius:8px;background:var(--map-cta);color:var(--map-cta-text);font-size:16px;font-weight:750;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+#map-quantia .map-button:hover{transform:translateY(-2px);background:var(--map-cta-hover);border-color:var(--map-cta-hover);box-shadow:0 10px 24px rgba(76,168,235,.18)}
+#map-quantia .map-theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;border:1px solid var(--map-ivory-border);border-radius:999px;background:transparent;color:var(--map-navy);font-size:10.5px;font-weight:700;cursor:pointer}
+#map-quantia .map-mobile-toggle{display:none;min-height:48px;align-items:center;justify-content:space-between;gap:18px;padding:10px 4px;border:0;background:transparent;color:var(--map-navy);font-size:16px;font-weight:700;cursor:pointer}
+#map-quantia .map-hamburger{display:grid;width:24px;gap:5px}#map-quantia .map-hamburger span{display:block;width:100%;height:2px;border-radius:10px;background:currentColor}
+#map-quantia .map-mobile-panel{position:fixed;z-index:1500;inset:0;display:grid;visibility:hidden;padding:28px;background:#173862;opacity:0;transform:translateY(-10px);transition:.18s ease}
+#map-quantia .map-mobile-panel.is-open{visibility:visible;opacity:1;transform:translateY(0)}
+#map-quantia .map-mobile-panel-top{display:flex;align-items:center;justify-content:space-between}
+#map-quantia .map-mobile-panel-logo{display:block;width:125px;max-width:100%;height:auto;padding:6px;border-radius:6px;background:var(--map-ivory)}
+#map-quantia .map-mobile-close{display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:27px;cursor:pointer}
+#map-quantia .map-mobile-links{display:grid;align-content:center;gap:7px}
+#map-quantia .map-mobile-links a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.13);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:31px;line-height:1.2}
+#map-quantia .map-mobile-panel-footer{align-self:end}
+
+#map-quantia .map-tool-main{padding:58px 0 90px}
+#map-quantia .map-tool-hero{padding:54px 0 48px;border-bottom:1px solid var(--map-border);margin-bottom:28px}
+#map-quantia .map-tool-hero:before{content:"Herramienta patrimonial";display:inline-flex;align-items:center;margin-bottom:16px;color:#68baf3;font-size:13px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+#map-quantia .map-tool-hero h1{max-width:820px;margin:0;color:var(--map-ink);font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,6vw,66px);font-weight:500;line-height:1.06;letter-spacing:-.035em}
+#map-quantia .map-tool-hero p{max-width:760px;margin:20px 0 28px;color:var(--map-text);font-size:18px;line-height:1.7}
+
+#map-quantia .map-tool-card{padding:30px;margin:18px 0;border:1px solid var(--map-border);border-radius:17px;background:var(--map-surface);box-shadow:none}
+#map-quantia .map-tool-card h2{margin:0 0 21px;color:var(--map-ink);font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,3vw,32px);font-weight:500;line-height:1.2}
+#map-quantia .q{max-width:760px;margin:0 0 15px;color:var(--map-text);font-weight:700;line-height:1.5}
+#map-quantia .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+#map-quantia .yn button{min-height:50px;border:1px solid var(--map-control-border);border-radius:9px;background:var(--map-control);color:var(--map-text);font-size:15px;font-weight:800;cursor:pointer}
+#map-quantia .yn button.on{background:#4ca8eb;color:#06101d;border-color:#4ca8eb}
+#map-quantia .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px);gap:26px;align-items:center;padding:12px 0;border-bottom:1px solid var(--map-row-border)}
+#map-quantia .row:last-child{border-bottom:0}
+#map-quantia .last-head,
+#map-quantia .last-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(160px,.8fr) minmax(180px,.8fr);gap:18px;align-items:center}
+#map-quantia .last-head{padding:8px 0 10px;border-bottom:1px solid var(--map-row-border);color:var(--map-muted);font-size:13px;font-weight:700}
+#map-quantia .last-head span:nth-child(n+2){text-align:left}
+#map-quantia .last-row{padding:11px 0;border-bottom:1px solid var(--map-row-border)}
+#map-quantia .last-row label{color:var(--map-text)}
+
+#map-quantia label{color:var(--map-text)}
+#map-quantia input,#map-quantia select{width:100%;min-height:45px;padding:9px 12px;border:1px solid var(--map-control-border);border-radius:9px;background:var(--map-control);color:var(--map-ink);font-size:16px;outline:none}
+#map-quantia input:focus,#map-quantia select:focus{border-color:#4ca8eb;box-shadow:0 0 0 3px rgba(76,168,235,.12)}
+#map-quantia input::placeholder{color:var(--map-placeholder)}
+#map-quantia .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--map-row-border)}
+#map-quantia .m{padding:15px;border:1px solid var(--map-row-border);border-radius:11px;background:var(--map-control);text-align:center}
+#map-quantia .m small{display:block;min-height:34px;color:var(--map-muted);line-height:1.3}
+#map-quantia .m strong{display:block;margin-top:5px;color:var(--map-ink);font-size:20px}
+#map-quantia .m.pending{background:rgba(76,168,235,.10);border-color:rgba(76,168,235,.35)}
+#map-quantia .m.pending strong{color:var(--map-accent-value)}
+#map-quantia .only{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;padding:14px 16px;border:1px solid rgba(76,168,235,.35);border-radius:11px;background:rgba(76,168,235,.10);color:var(--map-ink);font-weight:800}
+#map-quantia .only span{color:var(--map-accent-value);font-size:18px}
+#map-quantia .note{margin-top:16px;padding:13px 15px;border-left:3px solid #4ca8eb;border-radius:0 9px 9px 0;background:var(--map-control);color:var(--map-muted);font-size:13px;line-height:1.55}
+#map-quantia .sub{margin:13px 0;padding:17px;border:1px solid var(--map-row-border);border-radius:13px;background:var(--map-control)}
+#map-quantia .subtop{display:flex;align-items:center;gap:12px;margin-bottom:5px}
+#map-quantia .title{flex:1;font-weight:800;background:transparent;border:0;border-bottom:1px dashed var(--map-control-border);border-radius:0;box-shadow:none!important}
+#map-quantia .remove{border:0;background:transparent;color:#e68d8d;font-weight:700;cursor:pointer}
+#map-quantia .map-tool-button{min-height:44px;padding:11px 17px;border:1px solid var(--map-control-border);border-radius:9px;background:var(--map-control);color:var(--map-ink);font-weight:700;cursor:pointer}
+#map-quantia .map-tool-button:hover{border-color:#4ca8eb}
+#map-quantia .err{margin-top:9px;color:#ef9a9a;font-size:13px}
+#map-quantia .hide{display:none!important}
+#map-quantia .map-tool-result{border-color:rgba(76,168,235,.42)}
+#map-quantia table{width:100%;border-collapse:collapse}
+#map-quantia td{padding:11px 5px;border-bottom:1px solid var(--map-row-border);color:var(--map-text);vertical-align:top}
+#map-quantia td:last-child{text-align:right;color:var(--map-ink);font-weight:700;white-space:nowrap}
+#map-quantia .total td{border-top:2px solid rgba(76,168,235,.45);font-weight:800}
+#map-quantia .final{margin-top:22px;padding:25px;border:1px solid rgba(76,168,235,.38);border-radius:14px;background:var(--map-final-bg);color:var(--map-muted);text-align:center;font-size:12px;font-weight:800;letter-spacing:.08em}
+#map-quantia .final strong{display:block;margin-top:7px;color:#4ca8eb;font-family:Georgia,"Times New Roman",serif;font-size:clamp(35px,6vw,48px);letter-spacing:-.02em}
+#map-quantia .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#map-quantia .actions .map-button{margin-left:auto}
+#map-quantia .actions .map-tool-button{background:var(--map-cta);border-color:var(--map-cta);color:var(--map-cta-text)}
+#map-quantia .actions .map-tool-button:hover{background:var(--map-cta-hover);border-color:var(--map-cta-hover)}
+#map-quantia .actions #pdf,#map-quantia .actions #reset{border-color:var(--map-cta);background:var(--map-cta);color:var(--map-cta-text)}
+#map-quantia .actions #pdf:hover,#map-quantia .actions #reset:hover{background:var(--map-cta-hover);border-color:var(--map-cta-hover)}
+#map-quantia button:disabled{opacity:.45;cursor:not-allowed}
+
+#map-quantia .map-footer{padding:10px 0 8px;background:var(--map-ivory);color:var(--map-navy);border-top:1px solid var(--map-ivory-border)}
+#map-quantia .map-footer-main{min-height:40px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+#map-quantia .map-footer-logo{display:block;width:60px;height:auto}
+#map-quantia .map-footer-domain{grid-column:3;justify-self:end;color:var(--map-navy);font-size:11px;font-weight:700}
+#map-quantia .map-footer-bottom{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:5px;padding-top:6px;border-top:1px solid var(--map-ivory-border);color:#334155;font-size:9px;line-height:1.35}
+#map-quantia .map-footer-legal{display:flex;align-items:center;justify-content:flex-end;gap:14px;justify-self:end;text-align:right}
+#map-quantia .map-footer-legal a{color:var(--map-navy);font-size:9px;font-weight:600}
+
+#map-quantia[data-theme="dark"]{--map-surface:#0d2032;--map-control:#091a29;--map-control-border:rgba(112,178,228,.20);--map-row-border:rgba(112,178,228,.14);--map-ink:#f7fbff;--map-text:#d7e2ed;--map-muted:#92a7bb;--map-placeholder:#718596;--map-accent-value:#8fd0ff;--map-final-bg:#071522;background:#06101d;color:#d7e2ed}
+#map-quantia[data-theme="light"]{--map-surface:#fff;--map-control:#f7f9fb;--map-control-border:rgba(23,56,98,.18);--map-row-border:rgba(23,56,98,.10);--map-ink:#102039;--map-text:#334155;--map-muted:#687386;--map-placeholder:#8b98a5;--map-accent-value:#173862;--map-final-bg:#f4f0ed;background:#fff;color:#334155}
+#map-quantia[data-theme="light"] .map-tool-main{background:#fff}
+#map-quantia[data-theme="dark"] .map-tool-main{background:#06101d}
+
+@media(max-width:980px){
+ #map-quantia .map-container{width:min(100% - 36px,760px)}
+ #map-quantia .map-header-inner{min-height:88px;grid-template-columns:1fr auto}
+ #map-quantia .map-logo-link{width:96px}
+ #map-quantia .map-desktop-nav,#map-quantia .map-header-controls{display:none}
+ #map-quantia .map-mobile-toggle{display:inline-flex}
+}
+@media(max-width:640px){
+ #map-quantia .map-container{width:min(100% - 28px,560px)}
+ #map-quantia .map-header-inner{min-height:80px}
+ #map-quantia .map-logo-link{width:84px}
+ #map-quantia .map-tool-main{padding:38px 0 64px}
+ #map-quantia .map-tool-hero{padding:34px 0 30px}
+ #map-quantia .map-tool-hero p{font-size:17px}
+ #map-quantia .map-tool-card{padding:20px 17px}
+ #map-quantia .row{grid-template-columns:minmax(0,1fr) minmax(120px,44%);gap:11px}
+ #map-quantia .last-head{grid-template-columns:1fr 1fr;gap:9px;padding-top:4px}
+ #map-quantia .last-head span:first-child{display:none}
+ #map-quantia .last-head span:nth-child(2),#map-quantia .last-head span:nth-child(3){text-align:center;font-size:11px}
+ #map-quantia .last-row{grid-template-columns:1fr 1fr;gap:9px}
+ #map-quantia .last-row label{grid-column:1/-1;padding-top:3px}
+
+ #map-quantia .sum{grid-template-columns:1fr}
+ #map-quantia .m{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+ #map-quantia .m small{min-height:0}
+ #map-quantia .m strong{margin:0;white-space:nowrap}
+ #map-quantia .actions{display:grid;grid-template-columns:1fr}
+ #map-quantia .actions .map-button{width:100%;margin-left:0}
+ #map-quantia .map-footer-bottom{grid-template-columns:1fr;gap:4px}
+ #map-quantia .map-footer-legal{justify-self:start;justify-content:flex-start;flex-wrap:wrap;text-align:left}
+}
+</style>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head><body>
+<div id="map-quantia" data-theme="dark">
+  <div class="map-mobile-panel" id="map-mobile-panel" aria-hidden="true">
+    <div class="map-mobile-panel-top">
+      <img class="map-mobile-panel-logo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      <button type="button" class="map-mobile-close" id="map-mobile-close" aria-label="Cerrar menú">×</button>
+    </div>
+    <nav class="map-mobile-links">
+      <a href="../inicio/">Inicio</a>
+      <a href="../nosotros/">Nosotros</a>
+      <a href="../inicio/#map-herramientas">Herramientas</a>
+      <a href="../agenda/">Asesoría</a>
+    </nav>
+    <div class="map-mobile-panel-footer"><a class="map-button" href="../agenda/">Agendar asesoría</a></div>
+  </div>
+  <header class="map-header">
+    <div class="map-container map-header-inner">
+      <a class="map-logo-link" href="../inicio/" aria-label="Ir al inicio">
+        <img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      </a>
+      <nav class="map-desktop-nav">
+        <a href="../inicio/">Inicio</a>
+        <a href="../nosotros/">Nosotros</a>
+        <a href="../inicio/#map-herramientas">Herramientas</a>
+        <a href="../agenda/">Asesoría</a>
+      </nav>
+      <div class="map-header-controls">
+        <a class="map-button" href="../agenda/">Agendar asesoría</a>
+        <button type="button" class="map-theme-toggle" id="map-theme-toggle"><span class="map-theme-icon">☀</span> <span class="map-theme-text">Light</span></button>
+      </div>
+      <button type="button" class="map-mobile-toggle" id="map-mobile-toggle"><span>Menú</span><span class="map-hamburger"><span></span><span></span><span></span></span></button>
+    </div>
+  </header>
+  <main class="map-tool-main"><div class="map-container">
+
+<section class="map-tool-hero"><h1>Cuantía de necesidades</h1><p>Estime la protección de vida necesaria para cubrir las principales necesidades económicas que podrían quedar pendientes ante un fallecimiento prematuro.</p><button class="map-button" onclick="location.href='../agenda/'">Agendar asesoría</button></section>
+<section class="map-tool-card"><h2>Datos del análisis</h2><div class="row"><label>Fecha</label><input id="date" type="date"></div><div class="row"><label>Preparado para</label><input id="name"></div><div class="row"><label>Edad actual</label><input id="age" type="number" min="0"></div></section>
+
+<section class="map-tool-card hide" id="n1"><h2>1. Últimos Gastos</h2><div class="q">¿Tiene cubierta totalmente la protección para últimos gastos?</div><div class="yn" data-n="1"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="covered hide only">Protección pendiente <span>$0</span></div><div class="details hide"><div class="last-head"><span>Rubro</span><span>Monto ya cubierto</span><span>Monto de la necesidad total</span></div><div id="last"></div><div class="sum" id="s1"></div></div></section>
+
+<section class="map-tool-card hide" id="n2"><h2>2. Reajuste Económico</h2><div class="q">¿Tiene cubierta totalmente la protección para el reajuste económico de su familia?</div><div class="yn" data-n="2"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="covered hide only">Protección pendiente <span>$0</span></div><div class="details hide">
+<div class="row"><label>Presupuesto familiar mensual</label><input id="budget" type="number" min="0" placeholder="$0"></div>
+<div class="row"><label>Estrategia</label><select id="strategy"><option value="term">Cubrir el ingreso por un periodo</option><option value="nom">Cubrir el ingreso y conservar el capital</option><option value="perp">Patrimonio generador de ingreso</option></select></div>
+<div class="row" id="yrrow"><label>Número mínimo de años para proveer ingreso</label><input id="years" type="number" min="0"></div>
+<div class="row"><label>Inflación estimada anual</label><input id="inf" type="number" min="0" value="3"></div><div class="row"><label>Rendimiento estimado anual</label><input id="ret" type="number" min="0" value="8"></div><div class="row"><label>Monto ya disponible para esta necesidad</label><input id="a2" type="number" min="0" placeholder="$0"></div><div class="note" id="note2"></div><div class="err hide" id="err2"></div><div class="sum" id="s2"></div></div></section>
+
+<section class="map-tool-card hide" id="n3"><h2>3. Continuación del Negocio</h2><div class="q">¿Tiene cubierta totalmente la protección para la continuación de su negocio?</div><div class="yn" data-n="3"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="covered hide only">Protección pendiente <span>$0</span></div><div class="details hide"><div class="row"><label>Costo mensual estimado para sustituir su rol</label><input id="bc" type="number" min="0" placeholder="$0"></div><div class="row"><label>Periodo estimado para organizar, vender o transicionar el negocio</label><input id="bm" type="number" min="0" placeholder="Meses"></div><div class="row"><label>Inflación estimada anual</label><input id="bi" type="number" min="0" value="3"></div><div class="row"><label>Monto ya disponible para esta necesidad</label><input id="a3" type="number" min="0" placeholder="$0"></div><div class="note">Este periodo representa el tiempo estimado que necesitaría su familia para sustituir su rol mientras organiza, vende o transiciona el negocio.</div><div class="sum" id="s3"></div></div></section>
+
+<section class="map-tool-card hide" id="n4"><h2>4. Fondos para Estudios Universitarios</h2><div class="q">¿Tiene cubierta totalmente la protección para los estudios universitarios de sus hijos?</div><div class="yn" data-n="4"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="covered hide only">Protección pendiente <span>$0</span></div><div class="details hide"><div id="children"></div><button class="map-tool-button" id="addchild">+ Agregar hijo</button><div class="sum" id="s4"></div></div></section>
+
+<section class="map-tool-card hide" id="n5"><h2>5. Protección de Pasivos</h2><div class="q">¿Tiene cubierta totalmente la protección de sus pasivos pendientes?</div><div class="yn" data-n="5"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="covered hide only">Protección pendiente <span>$0</span></div><div class="details hide"><div class="note">Incluya únicamente las deudas que quedarían pendientes en caso de fallecimiento y que desea dejar cubiertas, como préstamos con familiares, amigos u otras obligaciones sin cobertura asociada.</div><div id="debts"></div><button class="map-tool-button" id="adddebt">+ Agregar deuda</button><div class="sum" id="s5"></div></div></section>
+
+<section class="map-tool-card hide" id="cov"><h2>Coberturas de Vida Existentes</h2><div class="q">¿Tiene actualmente algún seguro de vida individual o empresarial/grupal?</div><div class="yn" data-n="6"><button data-v="y">Sí</button><button data-v="n">No</button></div><div class="details hide"><div class="row"><label>Individual</label><input id="ind" type="number" min="0" placeholder="$0"></div><div class="row"><label>Grupo</label><input id="grp" type="number" min="0" placeholder="$0"></div><div class="only">Total coberturas existentes <span id="ct">$0</span></div></div></section>
+
+<section class="map-tool-card map-tool-result hide" id="result"><h2>Resultado de su análisis</h2><table><tr><td>1. Últimos Gastos</td><td id="r1"></td></tr><tr><td>2. Reajuste Económico</td><td id="r2"></td></tr><tr><td>3. Continuación del Negocio</td><td id="r3"></td></tr><tr><td>4. Fondos para Estudios Universitarios</td><td id="r4"></td></tr><tr><td>5. Protección de Pasivos</td><td id="r5"></td></tr><tr class="total"><td>Total Requerido Seguro de Vida (1+2+3+4+5)</td><td id="req"></td></tr><tr><td colspan="2"><b>Coberturas de Vida Existentes</b></td></tr><tr><td>Individual</td><td id="ri"></td></tr><tr><td>Grupo</td><td id="rg"></td></tr></table><div class="final">COBERTURA ADICIONAL NECESARIA<strong id="additional"></strong></div><div class="actions"><button class="map-tool-button" id="pdf">Descargar PDF</button><button class="map-tool-button" id="reset">Nuevo cálculo</button><button class="map-button" onclick="location.href='../agenda/'">Agendar asesoría</button></div></section>
+
+  </div></main>
+  <footer class="map-footer">
+    <div class="map-container">
+      <div class="map-footer-main">
+        <a href="../inicio/"><img class="map-footer-logo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+        <a class="map-footer-domain" href="../inicio/">mapfinancialadvisors.com</a>
+      </div>
+      <div class="map-footer-bottom">
+        <span>© <span id="map-year"></span> MAP Financial Advisors.</span>
+        <span class="map-footer-legal"><span>Contenido educativo e informativo. No sustituye una asesoría financiera personalizada.</span><a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a></span>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],v=s=>Math.max(0,+$(s)?.value||0),fmt=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Math.max(0,n||0));let st={a:{},need:[0,0,0,0,0],c:0,d:0};
+const edu={lat:[0,52000,54000,56000,58000,60000,63000,65000,68000,71000,73000,76000,79000,82000,86000,89000,92000,95000,98000],pub:[0,122000,126000,130000,134000,138000,142000,146000,150000,154000,158000,162000,167000,172000,177000,182000,187000,192000,198000],pri:[0,194000,201000,208000,216000,224000,232000,240000,249000,258000,267000,277000,286000,296000,307000,318000,330000,342000,354000]};
+function sum(id,a,b,c,l=['Necesidad calculada','Ya disponible','Protección pendiente']){$(id).innerHTML=`<div class="m"><small>${l[0]}</small><strong>${fmt(a)}</strong></div><div class="m"><small>${l[1]}</small><strong>${fmt(b)}</strong></div><div class="m pending"><small>${l[2]}</small><strong>${fmt(c)}</strong></div>`}
+function reveal(){let p=$('#name').value.trim()&&$('#age').value!=='';$('#n1').classList.toggle('hide',!p);for(let i=2;i<=5;i++)$('#n'+i).classList.toggle('hide',!st.a[i-1]);$('#cov').classList.toggle('hide',!st.a[5]);$('#result').classList.toggle('hide',!st.a[6])}
+function calc(){let g=0,a=0,p=0;$$('#last .last-row').forEach(x=>{let covered=Math.max(0,+x.querySelector('.last-covered').value||0),need=Math.max(0,+x.querySelector('.last-need').value||0);g+=need;a+=covered;p+=Math.max(need-covered,0)});st.need[0]=st.a[1]=='y'?0:p;sum('#s1',g,a,st.need[0],['Necesidad total','Ya cubierto','Protección pendiente']);
+let P=v('#budget')*12,inf=v('#inf')/100,r=v('#ret')/100,n=Math.floor(v('#years')),str=$('#strategy').value,req=0,err='';$('#yrrow').classList.toggle('hide',str==='perp');if(str==='term'){for(let t=0;t<n;t++)req+=P*(1+inf)**t/(1+r)**t}else if(str==='nom'){let pv=0;for(let t=0;t<n;t++)pv+=P*(1+inf)**t/(1+r)**t;let den=1-(1+r)**(-n);if(n>0&&den>0)req=pv/den;else if(P)err='Con estos supuestos no es posible conservar el capital nominal mientras se realizan retiros.'}else{if(r>inf)req=P*(1+r)/(r-inf);else if(P)err='Con estos supuestos, esta estrategia no es sostenible de forma indefinida.'}let a2=v('#a2');st.need[1]=st.a[2]=='y'?0:Math.max(req-a2,0);$('#err2').textContent=err;$('#err2').classList.toggle('hide',!err);$('#note2').textContent=str==='term'?`Durante ${n} años se contempla un ingreso inicial de ${fmt(P)} anuales, ajustándolo un ${v('#inf')}% cada año por inflación. El capital restante se proyecta con un rendimiento anual del ${v('#ret')}%. Los rendimientos pueden variar y no están garantizados.`:str==='nom'?`Durante ${n} años se contempla un ingreso inicial de ${fmt(P)} anuales, ajustándolo un ${v('#inf')}% cada año por inflación y procurando conservar al finalizar al menos el mismo capital inicial en términos nominales. Los rendimientos pueden variar y no están garantizados.`:`Se calcula el patrimonio necesario para generar un ingreso inicial de ${fmt(P)} anuales, incrementándolo un ${v('#inf')}% cada año y preservando el poder adquisitivo del capital, bajo un rendimiento estimado del ${v('#ret')}% anual. Los rendimientos pueden variar y no están garantizados.`;sum('#s2',req,a2,st.need[1]);
+let bc=v('#bc'),bm=Math.floor(v('#bm')),bi=v('#bi')/100,bg=0;for(let k=0;k<bm;k++)bg+=bc*(1+bi)**Math.floor(k/12);let a3=v('#a3');st.need[2]=st.a[3]=='y'?0:Math.max(bg-a3,0);sum('#s3',bg,a3,st.need[2]);
+let eg=0,ea=0,ep=0;$$('#children .sub').forEach(x=>{let y=Math.min(18,Math.max(0,+x.querySelector('.entry').value||0)),type=x.querySelector('.ut').value,c=edu[type][y]||0,sv=y?Math.max(0,+x.querySelector('.saved').value||0):0;x.querySelector('.savedrow').classList.toggle('hide',!y);let p=Math.max(c-sv,0);x.querySelector('.cc').textContent=`Costo proyectado: ${fmt(c)} · Protección pendiente: ${fmt(p)}`;eg+=c;ea+=sv;ep+=p});st.need[3]=st.a[4]=='y'?0:ep;sum('#s4',eg,ea,st.need[3]);
+let dg=$$('#debts .bal').reduce((a,e)=>a+Math.max(0,+e.value||0),0);st.need[4]=st.a[5]=='y'?0:dg;$('#s5').innerHTML=`<div class="m"><small>Saldo pendiente total</small><strong>${fmt(dg)}</strong></div><div class="m pending"><small>Protección pendiente</small><strong>${fmt(st.need[4])}</strong></div>`;
+let ind=st.a[6]=='y'?v('#ind'):0,grp=st.a[6]=='y'?v('#grp'):0,total=st.need.reduce((a,b)=>a+b,0);$('#ct').textContent=fmt(ind+grp);st.need.forEach((x,i)=>$('#r'+(i+1)).textContent=fmt(x));$('#req').textContent=fmt(total);$('#ri').textContent=fmt(ind);$('#rg').textContent=fmt(grp);$('#additional').textContent=fmt(Math.max(total-ind-grp,0));$('#pdf').disabled=total<=0}
+async function generatePdf(){
+ calc();
+ if(!window.jspdf||!window.jspdf.jsPDF){alert("No se pudo cargar el generador de PDF. Recargue la página e inténtelo nuevamente.");return;}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+ const navy=[23,56,98],refBlue=[14,126,183],ink=[10,22,38],muted=[100,112,128],light=[220,225,230];
+ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Math.max(0,n||0));
+
+ const rawDate=$('#date').value;let dateText=rawDate||'—',coverDate=dateText;
+ if(rawDate){const [yy,mm,dd]=rawDate.split('-');dateText=`${dd}/${mm}/${yy}`;const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];coverDate=`${+dd} de ${months[(+mm)-1]} de ${yy}`;}
+ const prepared=$('#name').value.trim()||'—',age=$('#age').value||'—';
+ const ind=st.a[6]=='y'?v('#ind'):0,grp=st.a[6]=='y'?v('#grp'):0,total=st.need.reduce((a,b)=>a+b,0),additional=Math.max(total-ind-grp,0);
+ const budget=v('#budget'),years=Math.floor(v('#years')),strategy=$('#strategy').value;
+ const children=$$('#children .sub').map(x=>{const childAge=Math.max(0,+x.querySelector('.cage').value||0),entry=Math.min(18,Math.max(0,+x.querySelector('.entry').value||0)),type=x.querySelector('.ut').value,projected=edu[type][entry]||0,saved=entry?Math.max(0,+x.querySelector('.saved').value||0):0;return{age:childAge,entry,pending:Math.max(projected-saved,0)};});
+
+ const logoUrl='https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png';
+ const loadImageData=url=>new Promise(resolve=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);resolve(c.toDataURL('image/png'));}catch(e){resolve(null)}};img.onerror=()=>resolve(null);img.src=url;});
+ const logoData=await loadImageData(logoUrl);
+
+ function mapHeader(){doc.setFillColor(...navy);doc.rect(0,0,210,20,'F');if(logoData){try{doc.addImage(logoData,'PNG',16,4.2,14,11.5)}catch(e){}}doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(255,255,255);doc.text('MAP Financial Advisors',194,11.8,{align:'right'});}
+ function mapFooter(page){doc.setFillColor(...navy);doc.rect(0,287,210,10,'F');doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(255,255,255);doc.text('mapfinancialadvisors.com',16,293.2);doc.setFont('helvetica','bold');doc.text(`Página ${page} de 2`,194,293.2,{align:'right'});}
+
+ // PÁGINA 1 — PORTADA MAP
+ mapHeader();
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...navy);doc.text('CUANTÍA DE NECESIDADES',16,48);
+ doc.setFont('helvetica','bold');doc.setFontSize(24);doc.setTextColor(...ink);doc.text(['Cálculo de Cuantía y','Necesidades de Protección'],16,64,{lineHeightFactor:1.18});
+ doc.setDrawColor(...light);doc.setLineWidth(.35);doc.line(16,91,194,91);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);doc.text('Preparado para:',16,114);
+ doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...ink);doc.text(prepared,16,126);
+ doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...muted);doc.text(`Fecha: ${coverDate}`,16,142);
+ mapFooter(1);
+
+ // PÁGINA 2 — MAQUETA BASADA EN LA REFERENCIA DE CUANTÍA
+ doc.addPage();
+ mapHeader();
+
+ // Barra de título
+ doc.setFillColor(...refBlue);doc.rect(16,27,178,9,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(255,255,255);
+ doc.text('CÁLCULO DE CUANTÍA Y NECESIDADES DE PROTECCIÓN',105,33.1,{align:'center'});
+
+ // Datos personales
+ doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(8.8);
+ doc.text('DATOS PERSONALES',17,43);
+ doc.setFont('helvetica','normal');doc.setFontSize(8.3);
+ doc.text('Fecha',48,51,{align:'right'});doc.text(dateText,51,51);
+ doc.text('Preparado para',48,58,{align:'right'});doc.text(prepared,51,58);
+ doc.text('Edad Actual',48,65,{align:'right'});doc.text(String(age),51,65);
+
+ // Barra análisis
+ doc.setFillColor(...refBlue);doc.rect(16,75,178,9,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(255,255,255);
+ doc.text('ANÁLISIS DE NECESIDADES',105,81.2,{align:'center'});
+
+ let y=96;
+ const rightX=112;
+ doc.setTextColor(...ink);doc.setFontSize(8.5);
+
+ // 1
+ doc.setFont('helvetica','bold');doc.text('1. Últimos Gastos',17,y);
+ doc.text(money(st.need[0]),rightX,y,{align:'right'});
+ y+=18;
+
+ // 2
+ doc.text('2. Reajuste Económico',17,y);y+=7;
+ doc.setFont('helvetica','normal');
+ doc.text('Presupuesto Familiar Mensual',17,y);doc.text(money(budget),rightX,y,{align:'right'});y+=7;
+ if(strategy!=='perp'){doc.text('Número de Años para proveer ingreso',17,y);doc.text(String(years),rightX,y,{align:'right'});y+=7;}
+ doc.text('Total Cobertura Requerida',17,y);doc.text(money(st.need[1]),rightX,y,{align:'right'});y+=14;
+
+ // 3
+ doc.setFont('helvetica','bold');doc.text('3. Continuación del Negocio',17,y);
+ doc.text(money(st.need[2]),rightX,y,{align:'right'});y+=14;
+
+ // 4
+ doc.text('4. Fondos para Estudios Universitarios',17,y);y+=8;
+ doc.setFont('helvetica','normal');doc.setFontSize(7.4);
+ doc.text('Edad Actual Hijos',39,y,{align:'center'});
+ doc.text(['Años para','ingresar'],76,y,{align:'center',lineHeightFactor:1.05});
+ doc.text('Estimado Costo',112,y,{align:'right'});
+ y+=10;
+ children.forEach(c=>{
+  doc.setFontSize(8);doc.text(String(c.age),39,y,{align:'center'});
+  doc.text(String(c.entry),76,y,{align:'center'});
+  doc.text(money(c.pending),112,y,{align:'right'});y+=6.5;
+ });
+ doc.setFontSize(8.3);doc.text('Total',91,y,{align:'right'});doc.text(money(st.need[3]),112,y,{align:'right'});y+=13;
+
+ // 5
+ doc.setFont('helvetica','bold');doc.text('5. Protección de Pasivos',17,y);
+ doc.text(money(st.need[4]),112,y,{align:'right'});
+ y+=20;
+
+ // Cierre escalonado, siguiendo la referencia
+ const closeLabelX=134,closeValueX=172;
+ doc.setFont('helvetica','normal');doc.setFontSize(8.2);
+ doc.text('Total Requerido Seguro de Vida (1+2+3+4+5)',closeLabelX,y,{align:'right'});
+ doc.setFontSize(11);doc.text(money(total),closeValueX,y,{align:'right'});
+ y+=10;
+
+ doc.setFontSize(8.2);doc.text('Coberturas de Vida Existentes',closeLabelX,y,{align:'right'});y+=8;
+ doc.text('Individual',closeLabelX,y,{align:'right'});doc.text(money(ind),closeValueX,y,{align:'right'});y+=7;
+ doc.text('Grupo',closeLabelX,y,{align:'right'});doc.text(money(grp),closeValueX,y,{align:'right'});y+=13;
+
+ doc.setFontSize(8.2);doc.text('Cobertura adicional necesaria',closeLabelX,y,{align:'right'});
+ doc.setFontSize(11);doc.text(money(additional),closeValueX,y,{align:'right'});
+
+ doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.setTextColor(...muted);
+ doc.text('Contenido educativo e informativo. No sustituye una asesoría financiera personalizada.',105,278,{align:'center'});
+ mapFooter(2);
+ doc.save('Cuantia_de_Necesidades_MAP.pdf');
+}
+function child(){st.c++;let d=document.createElement('div');d.className='sub';d.innerHTML=`<div class="subtop"><input class="title" value="Hijo ${st.c}"><button class="remove">Eliminar</button></div><div class="row"><label>Edad actual</label><input class="cage" type="number" min="0"></div><div class="row"><label>Años para entrar a la universidad</label><input class="entry" type="number" min="0" max="18" value="18"></div><div class="row"><label>Tipo de universidad</label><select class="ut"><option value="lat">Privada LATAM</option><option value="pub">Pública USA / Europa</option><option value="pri">Privada USA</option></select></div><div class="row savedrow"><label>Monto ya ahorrado/invertido para estudios</label><input class="saved" type="number" min="0" placeholder="$0"></div><div class="note cc"></div>`;$('#children').append(d);d.querySelector('.remove').onclick=()=>{d.remove();calc()};d.querySelector('.cage').oninput=e=>{d.querySelector('.entry').value=Math.max(18-(+e.target.value||0),0);calc()};d.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc()}
+function debt(){st.d++;let d=document.createElement('div');d.className='sub';d.innerHTML=`<div class="subtop"><input class="title" value="Deuda ${st.d}"><button class="remove">Eliminar</button></div><div class="row"><label>Saldo pendiente</label><input class="bal" type="number" min="0" placeholder="$0"></div>`;$('#debts').append(d);d.querySelector('.remove').onclick=()=>{d.remove();calc()};d.querySelector('.bal').oninput=calc;calc()}
+['Gastos funerarios','Gastos médicos y hospitalarios','Traslados','Gastos legales','Otros gastos'].forEach(t=>$('#last').insertAdjacentHTML('beforeend',`<div class="last-row"><label>${t}</label><input class="last-covered" type="number" min="0" placeholder="$0" aria-label="Monto ya cubierto - ${t}"><input class="last-need" type="number" min="0" placeholder="$0" aria-label="Monto de la necesidad total - ${t}"></div>`));
+$$('.yn').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{let n=+g.dataset.n;st.a[n]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));let card=g.closest('.map-tool-card'),yes=b.dataset.v==='y';if(n===6){card.querySelector('.details')?.classList.toggle('hide',!yes);if(!yes){$('#ind').value=0;$('#grp').value=0}else{$('#ind').value='';$('#grp').value=''}reveal();calc();return}card.querySelector('.covered')?.classList.toggle('hide',!yes);card.querySelector('.details')?.classList.toggle('hide',yes);if(n===4&&!yes&&!$('#children').children.length)child();if(n===5&&!yes&&!$('#debts').children.length)debt();reveal();calc()}));
+$$('input,select').forEach(e=>e.addEventListener('input',()=>{reveal();calc()}));$('#addchild').onclick=child;$('#adddebt').onclick=debt;const pdfBtn=document.getElementById('pdf');if(pdfBtn)pdfBtn.addEventListener('click',generatePdf);$('#reset').onclick=()=>{if(confirm('Este nuevo cálculo borrará todos los datos ingresados. ¿Desea continuar?'))location.reload()};let d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;calc();reveal()})();
+</script>
+<script>
+(function(){
+ const root=document.getElementById("map-quantia"),toggle=document.getElementById("map-theme-toggle");
+ function setTheme(t){
+   root.setAttribute("data-theme",t); localStorage.setItem("map-theme",t);
+   if(toggle){toggle.querySelector(".map-theme-icon").textContent=t==="dark"?"☀":"☾";toggle.querySelector(".map-theme-text").textContent=t==="dark"?"Light":"Dark";}
+ }
+ setTheme(localStorage.getItem("map-theme")==="light"?"light":"dark");
+ if(toggle)toggle.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+ const panel=document.getElementById("map-mobile-panel"),open=document.getElementById("map-mobile-toggle"),close=document.getElementById("map-mobile-close");
+ function closeMenu(){panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";}
+ if(open)open.addEventListener("click",()=>{panel.classList.add("is-open");panel.setAttribute("aria-hidden","false");document.documentElement.style.overflow="hidden";});
+ if(close)close.addEventListener("click",closeMenu);
+ panel.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+ document.getElementById("map-year").textContent=new Date().getFullYear();
+})();
+</script>
+</body></html>

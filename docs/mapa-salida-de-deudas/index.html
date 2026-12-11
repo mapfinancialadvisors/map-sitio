@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de Salida de Deudas | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="debt-map-app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+  --dm-blue:#081F5C;--dm-button:#173862;--dm-green:#9FCE63;--dm-red:#B02418;--dm-gold:#7B611D;
+  --dm-border:#C7CDD6;--dm-bg:#F3F4F6;--dm-card:#FFFFFF;--dm-warning-bg:#FFF3CD;--dm-warning-text:#856404;
+}
+#debt-map-app{
+  --dm-ivory:var(--map-identidad-fondo);
+  --dm-ivory-border:var(--map-identidad-borde);
+  --dm-brand-font:Inter,Arial,Helvetica,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;color:#111827;width:100vw;
+  min-height:100vh;margin-left:calc(50% - 50vw);
+  display:flex;flex-direction:column;background:var(--dm-bg);box-sizing:border-box;
+}
+#debt-map-app *{box-sizing:border-box}
+body:has(> #debt-map-app),
+body:has(#preview-container .custom-code-container > #debt-map-app){
+  margin:0;
+}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #debt-map-app){
+  padding:0;
+}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #debt-map-app) > .inner{
+  width:100%;max-width:none;
+}
+body > #debt-map-app,
+#preview-container .custom-code-container > #debt-map-app{
+  width:100%;margin-left:0;
+}
+
+#debt-map-app .dm-site-header,
+#debt-map-app .dm-site-footer{
+  background:var(--dm-ivory);color:var(--dm-button);font-family:var(--dm-brand-font);
+}
+#debt-map-app .dm-site-header{
+  position:sticky;top:0;z-index:1000;border-bottom:1px solid var(--dm-ivory-border);
+}
+#debt-map-app .dm-site-container{
+  width:min(1180px,calc(100% - 48px));margin:0 auto;
+}
+#debt-map-app .dm-site-header-inner{
+  display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;
+  gap:32px;min-height:96px;
+}
+#debt-map-app .dm-site-logo{display:block;width:106px}
+#debt-map-app .dm-site-logo img{display:block;width:100%;height:auto}
+#debt-map-app .dm-site-title{
+  color:var(--dm-button);margin:0;text-align:center;
+  font:500 20px/1.2 Georgia,"Times New Roman",serif;
+}
+#debt-map-app .dm-site-controls{
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap;
+}
+#debt-map-app .dm-site-cta,
+#debt-map-app .dm-theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;
+}
+#debt-map-app .dm-site-cta{
+  min-height:54px;padding:14px 25px;border:1px solid #4ca8eb;border-radius:8px;
+  background:#4ca8eb;color:#06101d;text-decoration:none;font-size:16px;font-weight:750;line-height:1.2;
+}
+#debt-map-app .dm-site-cta:hover{background:#3d95d2;border-color:#3d95d2}
+#debt-map-app .dm-theme-toggle{
+  min-height:32px;gap:3px;padding:5px 9px;border:1px solid var(--dm-ivory-border);
+  border-radius:999px;background:transparent;color:var(--dm-button);font-size:10.5px;font-weight:700;
+}
+#debt-map-app .dm-theme-toggle:hover{background:rgba(23,56,98,.06)}
+
+#debt-map-app .dm-site-footer{
+  padding:10px 0 8px;border-top:1px solid var(--dm-ivory-border);
+}
+#debt-map-app .dm-site-footer-main{
+  min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+#debt-map-app .dm-site-footer-logo{width:60px;height:auto;display:block}
+#debt-map-app .dm-site-footer a{color:var(--dm-button);text-decoration:none}
+#debt-map-app .dm-site-footer a:hover{text-decoration:underline}
+#debt-map-app .dm-site-domain{font-size:11px;font-weight:700}
+#debt-map-app .dm-site-footer-bottom{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;margin-top:5px;padding-top:6px;
+  border-top:1px solid var(--dm-ivory-border);color:#334155;font-size:9px;line-height:1.35;
+}
+#debt-map-app .dm-site-footer-legal{
+  display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right;
+}
+#debt-map-app .dm-site-footer-legal a{font-weight:600}
+
+.dm-content{flex:1;padding:24px 0}
+.dm-wrapper{width:calc(98% - 32px);margin:0 auto;border:1px solid var(--dm-border);border-radius:14px;overflow:hidden;background:#E5E7EB;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.dm-body{padding:22px;background:var(--dm-bg)}
+.dm-card{border:1px solid var(--dm-border);border-radius:12px;padding:22px;margin-bottom:24px;background:var(--dm-card);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.dm-card h2{margin:0 0 10px;font-size:24px;color:var(--dm-blue)}
+.dm-card p{margin:0 0 18px;line-height:1.5}
+.dm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dm-field label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+.dm-field small{display:block;color:#4b5563;font-size:12px;margin-top:6px;line-height:1.4}
+.dm-input,.dm-select,.dm-row-input{
+  width:100%;border:1px solid #B8C0CC;border-radius:8px;padding:11px 12px;font-size:14px;background:#fff;color:#111827;
+}
+.dm-row-input{padding:8px;font-size:13px;border-radius:6px}
+.dm-input:focus,.dm-select:focus,.dm-row-input:focus{outline:2px solid #A7B8D8;border-color:var(--dm-blue)}
+.dm-currency-preview{border:1px solid var(--dm-border);border-radius:12px;padding:18px;background:#E9EDF3;display:flex;align-items:center;gap:16px;min-height:88px}
+.dm-currency-symbol{width:56px;height:56px;border-radius:14px;background:var(--dm-button);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.dm-currency-name{color:#4b5563;font-size:13px;line-height:1.4}
+.dm-btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.dm-btn{border:1px solid var(--dm-button);background:var(--dm-button);color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.dm-btn:hover{opacity:.92}
+.dm-btn-secondary{background:#fff;color:var(--dm-button);border:1px solid var(--dm-button)}
+.dm-btn-agenda{background:#4ca8eb;color:#fff;border:1px solid #4ca8eb}
+.dm-btn-agenda:hover{background:#3d95d2;border-color:#3d95d2;opacity:1}
+.dm-btn-small{padding:7px 8px;font-size:11px}
+.dm-btn-danger{background:#fff;color:var(--dm-red);border-color:var(--dm-red)}
+.dm-section-title{color:#fff;padding:12px 16px;border-radius:8px 8px 0 0;font-weight:800;text-transform:uppercase;font-size:22px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--dm-blue)}
+.dm-description{padding:12px 16px;border-left:1px solid var(--dm-border);border-right:1px solid var(--dm-border);color:#374151;background:#EEF2F7}
+.dm-table-wrap{overflow-x:auto;border:1px solid var(--dm-border);margin-bottom:12px;background:#fff}
+.dm-main-table{width:100%;min-width:1180px;border-collapse:collapse;table-layout:fixed}
+.dm-main-table th,.dm-main-table td{border:1px solid var(--dm-border);padding:8px;vertical-align:middle;font-size:13px}
+.dm-main-table th{text-align:center;background:#E5E7EB;color:#111827;font-weight:800}
+.dm-main-table tbody tr:nth-child(odd) td{background:#fff}
+.dm-main-table tbody tr:nth-child(even) td{background:#F8FAFC}
+.dm-main-table th:nth-child(1),.dm-main-table td:nth-child(1){width:22%}
+.dm-main-table th:nth-child(2),.dm-main-table td:nth-child(2){width:15%}
+.dm-main-table th:nth-child(3),.dm-main-table td:nth-child(3){width:15%}
+.dm-main-table th:nth-child(4),.dm-main-table td:nth-child(4){width:14%}
+.dm-main-table th:nth-child(5),.dm-main-table td:nth-child(5){width:14%}
+.dm-main-table th:nth-child(6),.dm-main-table td:nth-child(6){width:14%}
+.dm-main-table th:nth-child(7),.dm-main-table td:nth-child(7){width:6%}
+.dm-action-cell{background:#F8FAFC!important;text-align:center;white-space:nowrap}
+.dm-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.dm-kpi{border:1px solid var(--dm-border);border-radius:10px;padding:16px;background:#fff}
+.dm-kpi-label{font-size:13px;color:#4b5563;margin-bottom:8px;font-weight:700}
+.dm-kpi-value{font-size:22px;font-weight:900;color:var(--dm-blue)}
+.dm-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dm-method-card{border:1px solid var(--dm-border);border-radius:18px;padding:20px;background:#fff;position:relative;transition:.2s ease}
+.dm-method-card.dm-selected{border:3px solid var(--dm-button);box-shadow:0 10px 24px rgba(23,56,98,.18)}
+.dm-method-card.dm-traditional{border-color:var(--dm-red)}
+.dm-method-name{font-size:24px;color:var(--dm-blue);font-weight:900;margin-bottom:6px}
+.dm-method-tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:5px 9px;background:#EEF2F7;color:#111827;margin-bottom:12px}
+.dm-method-number{font-size:30px;font-weight:900;color:var(--dm-blue);margin:8px 0 2px}
+.dm-method-label{font-size:12px;color:#4b5563;font-weight:700}
+.dm-method-list{margin:14px 0 0;padding-left:18px;line-height:1.55;font-size:13px}
+.dm-choice-btn{margin-top:16px;width:100%}
+.dm-message{padding:14px 16px;border-radius:10px;margin:14px 0;line-height:1.45;font-weight:600}
+.dm-message-warning{background:var(--dm-warning-bg);color:var(--dm-warning-text)}
+.dm-message-critical{background:var(--dm-red);color:#fff}
+.dm-analysis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dm-analysis-card{border:1px solid var(--dm-border);border-radius:14px;padding:18px;background:#fff}
+.dm-analysis-card.dm-bank{border-color:var(--dm-red)}
+.dm-analysis-card.dm-selected-analysis{border-color:var(--dm-blue)}
+.dm-analysis-card.dm-saving{border-color:var(--dm-green)}
+.dm-analysis-title{font-size:14px;font-weight:900;color:#4b5563;margin-bottom:8px}
+.dm-analysis-value{font-size:26px;font-weight:900;color:var(--dm-blue)}
+.dm-analysis-sub{font-size:13px;color:#4b5563;margin-top:6px;line-height:1.45}
+.dm-final-cta{text-align:center}
+.dm-final-cta .dm-btn{min-width:190px}
+
+#debt-map-app.dm-dark{background:#111827;color:#f9fafb}
+#debt-map-app.dm-dark .dm-wrapper{background:#1f2937;border-color:#374151}
+#debt-map-app.dm-dark .dm-body,
+#debt-map-app.dm-dark .dm-card,
+#debt-map-app.dm-dark .dm-table-wrap,
+#debt-map-app.dm-dark .dm-kpi,
+#debt-map-app.dm-dark .dm-method-card,
+#debt-map-app.dm-dark .dm-analysis-card,
+#debt-map-app.dm-dark .dm-currency-preview{background:#1f2937;color:#f9fafb;border-color:#374151}
+#debt-map-app.dm-dark .dm-card h2,
+#debt-map-app.dm-dark .dm-method-name,
+#debt-map-app.dm-dark .dm-kpi-value,
+#debt-map-app.dm-dark .dm-method-number,
+#debt-map-app.dm-dark .dm-analysis-value{color:#fff}
+#debt-map-app.dm-dark .dm-method-card p,
+#debt-map-app.dm-dark .dm-method-list,
+#debt-map-app.dm-dark .dm-method-list li{color:#fff}
+#debt-map-app.dm-dark .dm-description{background:#1f2937;color:#f9fafb;border-color:#374151}
+#debt-map-app.dm-dark .dm-input,
+#debt-map-app.dm-dark .dm-select,
+#debt-map-app.dm-dark .dm-row-input{background:#111827;color:#fff;border-color:#4b5563}
+#debt-map-app.dm-dark .dm-main-table th{background:#111827;color:#fff}
+#debt-map-app.dm-dark .dm-main-table tbody tr:nth-child(odd) td,
+#debt-map-app.dm-dark .dm-main-table tbody tr:nth-child(even) td{background:#374151;color:#fff}
+#debt-map-app.dm-dark .dm-action-cell{background:#1f2937!important;color:#fff}
+#debt-map-app.dm-dark .dm-btn-secondary{background:#111827;color:#fff;border-color:#fff}
+#debt-map-app.dm-dark .dm-btn-agenda{background:#4ca8eb;color:#fff;border-color:#4ca8eb}
+#debt-map-app.dm-dark .dm-btn-agenda:hover{background:#3d95d2;border-color:#3d95d2;color:#fff}
+#debt-map-app.dm-dark .dm-btn-danger{background:#111827;color:#ffb4b4;border-color:#ffb4b4}
+#debt-map-app.dm-dark .dm-kpi-label,
+#debt-map-app.dm-dark .dm-field small,
+#debt-map-app.dm-dark .dm-currency-name,
+#debt-map-app.dm-dark .dm-method-label,
+#debt-map-app.dm-dark .dm-analysis-title,
+#debt-map-app.dm-dark .dm-analysis-sub{color:#d1d5db}
+#debt-map-app.dm-dark .dm-method-tag{background:#374151;color:#fff}
+
+@media(max-width:1200px){.dm-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){
+  .dm-wrapper{width:calc(100% - 20px)}
+  .dm-grid,.dm-kpi-grid,.dm-analysis-grid{grid-template-columns:1fr}
+  .dm-method-grid{grid-template-columns:1fr}
+}
+@media(max-width:980px){
+  #debt-map-app .dm-site-container{width:min(760px,calc(100% - 36px))}
+  #debt-map-app .dm-site-header-inner{grid-template-columns:auto minmax(0,1fr) auto;min-height:88px;gap:16px}
+  #debt-map-app .dm-site-logo{width:96px}
+  #debt-map-app .dm-site-cta{display:none}
+}
+@media(max-width:640px){
+  #debt-map-app .dm-site-container{width:min(560px,calc(100% - 28px))}
+  #debt-map-app .dm-site-header-inner{min-height:80px;gap:8px}
+  #debt-map-app .dm-site-logo{width:84px}
+  #debt-map-app .dm-site-title{font-size:16px}
+  #debt-map-app .dm-site-footer-bottom{grid-template-columns:1fr;gap:4px}
+  #debt-map-app .dm-site-footer-legal{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;text-align:left}
+}
+</style>
+
+<script>
+(function(){
+const LOGO_URL="../assets/map-logo-web.webp";
+const CALENDAR_URL="../agenda/";
+const THEME_STORAGE_KEY="map-theme";
+const NAME_MAX_LENGTH=28;
+
+const CURRENCIES={
+USD:{label:"Dólares — USD",symbol:"$"},
+CRC:{label:"Costa Rica — Colón costarricense",symbol:"₡"},
+EUR:{label:"Euros — EUR",symbol:"€"},
+MXN:{label:"México — Peso mexicano",symbol:"$"},
+COP:{label:"Colombia — Peso colombiano",symbol:"$"},
+CLP:{label:"Chile — Peso chileno",symbol:"$"},
+ARS:{label:"Argentina — Peso argentino",symbol:"$"},
+UYU:{label:"Uruguay — Peso uruguayo",symbol:"$"},
+PEN:{label:"Perú — Sol",symbol:"S/"},
+PYG:{label:"Paraguay — Guaraní",symbol:"₲"},
+BRL:{label:"Brasil — Real",symbol:"R$"},
+BOB:{label:"Bolivia — Boliviano",symbol:"Bs"},
+HNL:{label:"Honduras — Lempira",symbol:"L"},
+GTQ:{label:"Guatemala — Quetzal",symbol:"Q"},
+NIO:{label:"Nicaragua — Córdoba",symbol:"C$"},
+DOP:{label:"República Dominicana — Peso dominicano",symbol:"RD$"},
+PAB:{label:"Panamá — Balboa",symbol:"B/."}
+};
+
+const COLORS={blue:"#081F5C",button:"#173862",green:"#9FCE63",red:"#B02418",gold:"#7B611D"};
+
+const METHOD_INFO={
+snowball:{name:"Bola de Nieve",tag:"Motivación rápida",description:"Prioriza la deuda con menor saldo. Pagas mínimos en todas las deudas y todo el dinero extra se dirige a la deuda más pequeña para generar motivación rápida.",ideal:"Ideal si necesitas victorias rápidas para mantener motivación."},
+avalanche:{name:"Avalancha",tag:"Menos intereses",description:"Prioriza la deuda con mayor tasa de interés. Pagas mínimos en todas las deudas y todo el dinero extra se dirige a la deuda más cara financieramente.",ideal:"Ideal si quieres reducir el costo financiero total."},
+map:{name:"Método MAP",tag:"Estrategia híbrida",description:"Es una estrategia creada por Felipe y Mario que combina eficiencia financiera con victorias rápidas, buscando reducir intereses sin perder motivación durante el proceso.",ideal:"Ideal si quieres una estrategia equilibrada entre eficiencia financiera y motivación."}
+};
+
+function debtTemplate(name){
+return{name:name,balance:0,minPayment:0,rate:0,paymentsLeftManual:null,paymentsAccumulatedManual:null,paymentsAccumulatedTouched:false};
+}
+
+let initialDarkMode=true;
+try {
+  initialDarkMode=localStorage.getItem(THEME_STORAGE_KEY)!=="light";
+} catch {
+  // El selector sigue disponible cuando el navegador restringe el almacenamiento.
+}
+
+const state={
+darkMode:initialDarkMode,
+selectedMethod:"map",
+config:{pdfName:"",planName:"Mapa de Salida de Deudas",currency:"USD",extraMonthly:0},
+debts:[
+debtTemplate("Tarjeta crédito 1"),
+debtTemplate("Tarjeta crédito 2"),
+debtTemplate("Préstamo personal"),
+debtTemplate("Crédito vehículo"),
+debtTemplate("Préstamo estudiantil"),
+debtTemplate("Otra deuda")
+]
+};
+
+const app=document.getElementById("debt-map-app");
+let tabMove=false;
+
+function n(value){
+const cleaned=String(value||"").replace(/,/g,"").replace(/%/g,"").replace(/[^\d.-]/g,"").trim();
+const num=Number(cleaned);
+return Number.isFinite(num)?num:0;
+}
+function nOrNull(value){
+const raw=String(value||"").replace(/,/g,"").replace(/%/g,"").replace(/[^\d.-]/g,"").trim();
+if(raw==="")return null;
+const num=Number(raw);
+return Number.isFinite(num)?Math.max(0,Math.round(num)):null;
+}
+function limitName(value){return String(value||"").slice(0,NAME_MAX_LENGTH)}
+function getCurrency(){return CURRENCIES[state.config.currency]||CURRENCIES.USD}
+function fmt(value){
+const currency=getCurrency();
+return currency.symbol+" "+Number(value||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+}
+function getPdfCurrencyPrefix(){
+const code=state.config.currency;
+const pdfSafeOverrides={CRC:"CRC",PYG:"PYG",EUR:"EUR"};
+if(pdfSafeOverrides[code])return pdfSafeOverrides[code];
+const currency=CURRENCIES[code]||CURRENCIES.USD;
+return currency.symbol;
+}
+function fmtPdf(value){
+const prefix=getPdfCurrencyPrefix();
+const amount=Number(value||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+return prefix+" "+amount;
+}
+function pdfCurrencyDisplayLabel(){return getPdfCurrencyPrefix()+" — "+getCurrency().label}
+function moneyInputValue(value){const number=n(value);return number?fmt(number):""}
+function rawInputValue(value){const number=n(value);return number?String(number):""}
+function percentInputValue(value){const number=n(value);return number?Number(number).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2})+"%":""}
+function rawPercentValue(value){const number=n(value);return number?String(number):""}
+function escapeHtml(str){
+return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function activeDebts(){
+return state.debts.map((d,i)=>Object.assign({},d,{sourceIndex:i})).filter(d=>n(d.balance)>0);
+}
+function totalDebt(){return activeDebts().reduce((s,d)=>s+n(d.balance),0)}
+function totalMinimums(){return activeDebts().reduce((s,d)=>s+n(d.minPayment),0)}
+function totalMonthlyPayment(){return totalMinimums()+n(state.config.extraMonthly)}
+function debtCount(){return activeDebts().length}
+function addMonthsToToday(months){
+const d=new Date();
+d.setMonth(d.getMonth()+Number(months||0));
+return d.toLocaleDateString("es-CR",{month:"long",year:"numeric"});
+}
+function monthText(months){
+if(!months)return"0 meses";
+const years=Math.floor(months/12);
+const rest=months%12;
+if(years&&rest)return years+" años y "+rest+" meses";
+if(years)return years+" años";
+return rest+" meses";
+}
+
+function manualTermForDebt(d){
+const original=state.debts[d.sourceIndex];
+const term=original?n(original.paymentsLeftManual):0;
+return term>0?Math.round(term):0;
+}
+
+function effectiveAnnualRate(d){
+const term=manualTermForDebt(d);
+const balance=n(d.balance);
+const pay=n(d.minPayment);
+
+if(term>0&&balance>0&&pay>0){
+const totalPaidByOffer=pay*term;
+const totalInterestByOffer=Math.max(0,totalPaidByOffer-balance);
+const simpleAnnual=((totalInterestByOffer/balance)/term)*12*100;
+if(Number.isFinite(simpleAnnual)&&simpleAnnual>=0)return simpleAnnual;
+}
+
+return n(d.rate);
+}
+
+function cloneDebt(d){
+return{
+sourceIndex:d.sourceIndex,
+name:d.name,
+balance:n(d.balance),
+minPayment:n(d.minPayment),
+rate:n(d.rate),
+effectiveRate:effectiveAnnualRate(d),
+manualTerm:manualTermForDebt(d)
+};
+}
+
+function baseDebts(){return activeDebts().map(cloneDebt)}
+function snowballOrder(){return baseDebts().sort((a,b)=>n(a.balance)-n(b.balance)||n(b.effectiveRate)-n(a.effectiveRate))}
+function avalancheOrder(){return baseDebts().sort((a,b)=>n(b.effectiveRate)-n(a.effectiveRate)||n(a.balance)-n(b.balance))}
+
+function mapPriorityOrder(){
+const debts=baseDebts();
+if(!debts.length)return [];
+
+const avgBalance=debts.reduce((s,d)=>s+n(d.balance),0)/debts.length;
+const avgRate=debts.reduce((s,d)=>s+n(d.effectiveRate),0)/debts.length;
+
+function priority(d){
+const lowBalance=n(d.balance)<=avgBalance;
+const highRate=n(d.effectiveRate)>avgRate;
+if(lowBalance&&highRate)return 1;
+if(!lowBalance&&highRate)return 2;
+if(lowBalance&&!highRate)return 3;
+return 4;
+}
+
+return debts.sort((a,b)=>{
+const pa=priority(a);
+const pb=priority(b);
+if(pa!==pb)return pa-pb;
+return n(a.balance)-n(b.balance)||n(b.effectiveRate)-n(a.effectiveRate)||String(a.name).localeCompare(String(b.name));
+});
+}
+
+function simulateOrder(order,method){
+if(!order.length){
+return{method,months:0,interest:0,totalPaid:0,firstDebt:"Sin deudas",order:[],countdown:[],worksheets:[],success:false};
+}
+
+let debts=order.map((d,index)=>({
+priority:index+1,
+sourceIndex:d.sourceIndex,
+name:d.name,
+balance:n(d.balance),
+originalBalance:n(d.balance),
+minPayment:n(d.minPayment),
+rate:n(d.rate),
+effectiveRate:n(d.effectiveRate),
+manualTerm:n(d.manualTerm),
+paidMonth:null,
+startMonth:null,
+newPayment:0,
+interestPaid:0,
+mainHandled:false,
+secondaryTableCreated:false
+}));
+
+const monthlyBudget=debts.reduce((s,d)=>s+d.minPayment,0)+n(state.config.extraMonthly);
+
+if(monthlyBudget<=0){
+return{method,months:0,interest:0,totalPaid:0,firstDebt:debts[0].name,order:debts,countdown:[],worksheets:[],success:false,message:"Agrega pagos mínimos o dinero extra para calcular el plan."};
+}
+
+let month=0;
+let totalInterest=0;
+const maxMonths=600;
+let mainPointer=0;
+
+function currentActiveIndex(){
+return debts.findIndex(d=>d.balance>0.01);
+}
+
+function activePaymentForIndex(index){
+if(index<0)return 0;
+return Math.max(0,monthlyBudget-debts.filter((d,i)=>i!==index&&d.balance>0.01).reduce((s,d)=>s+d.minPayment,0));
+}
+
+function remainingRowsSnapshot(activeIndex){
+return debts.filter(d=>d.balance>0.01).map(d=>({
+sourceIndex:d.sourceIndex,
+balance:d.balance,
+stageNewPayment:debts.indexOf(d)===activeIndex?activePaymentForIndex(activeIndex):d.minPayment
+}));
+}
+
+const worksheetEvents=[
+{
+type:"table",
+baseMonth:0,
+title:"Empieza aquí con todas tus deudas ordenadas según el método seleccionado",
+note:"Recuerda: la deuda de arriba es la deuda activa. Las demás siguen con su pago mínimo.",
+rows:debts.filter(d=>d.balance>0.01).map((d,i)=>({
+sourceIndex:d.sourceIndex,
+balance:d.originalBalance,
+stageNewPayment:i===0?activePaymentForIndex(0):d.minPayment
+}))
+}
+];
+
+while(debts.some(d=>d.balance>0.01)&&month<maxMonths){
+month++;
+
+let activeIndexAtStart=currentActiveIndex();
+let focusAtStart=debts[activeIndexAtStart];
+
+if(focusAtStart&&focusAtStart.startMonth===null){
+focusAtStart.startMonth=month;
+focusAtStart.newPayment=activePaymentForIndex(activeIndexAtStart);
+}
+
+debts.forEach(d=>{
+if(d.balance>0.01){
+const interest=d.balance*(d.effectiveRate/100/12);
+d.balance+=interest;
+d.interestPaid+=interest;
+totalInterest+=interest;
+}
+});
+
+let remainingBudget=monthlyBudget;
+
+debts.forEach(d=>{
+if(d.balance>0.01&&remainingBudget>0.01){
+const minPay=Math.min(d.minPayment,d.balance,remainingBudget);
+d.balance-=minPay;
+remainingBudget-=minPay;
+if(d.balance<=0.01&&d.paidMonth===null){
+d.balance=0;
+d.paidMonth=month;
+}
+}
+});
+
+while(remainingBudget>0.01&&debts.some(d=>d.balance>0.01)){
+let focusIndex=currentActiveIndex();
+let focus=debts[focusIndex];
+if(!focus)break;
+
+if(focus.startMonth===null){
+focus.startMonth=month;
+focus.newPayment=activePaymentForIndex(focusIndex);
+}
+
+const pay=Math.min(remainingBudget,focus.balance);
+focus.balance-=pay;
+remainingBudget-=pay;
+
+if(focus.balance<=0.01&&focus.paidMonth===null){
+focus.balance=0;
+focus.paidMonth=month;
+}
+}
+
+const activeStillOpen=focusAtStart&&focusAtStart.balance>0.01;
+
+const secondaryPaidThisMonth=debts.filter((d,i)=>
+d.paidMonth===month &&
+i>activeIndexAtStart &&
+!d.secondaryTableCreated &&
+activeStillOpen
+);
+
+if(secondaryPaidThisMonth.length&&focusAtStart){
+secondaryPaidThisMonth.forEach(d=>{d.secondaryTableCreated=true});
+const releasedNames=secondaryPaidThisMonth.map(d=>d.name).join(", ");
+const activeIndex=currentActiveIndex();
+
+worksheetEvents.push({
+type:"table",
+baseMonth:month,
+title:"Se liberó el pago de "+releasedNames+". Ahora este aporte se suma a "+focusAtStart.name,
+note:"La deuda eliminada ya no aparece en la tabla. Su pago mínimo ahora se suma a la deuda activa, por eso el nuevo pago aumenta.",
+rows:remainingRowsSnapshot(activeIndex)
+});
+}
+
+let keepHandling=true;
+while(keepHandling){
+keepHandling=false;
+
+while(mainPointer<debts.length&&debts[mainPointer].paidMonth!==null&&debts[mainPointer].secondaryTableCreated&&!debts[mainPointer].mainHandled){
+debts[mainPointer].mainHandled=true;
+mainPointer++;
+keepHandling=true;
+}
+
+if(mainPointer<debts.length){
+const d=debts[mainPointer];
+if(d.paidMonth!==null&&!d.mainHandled){
+d.mainHandled=true;
+mainPointer++;
+
+const remainingDebts=debts.filter(x=>x.balance>0.01);
+
+if(remainingDebts.length){
+const activeIndex=currentActiveIndex();
+worksheetEvents.push({
+type:"table",
+baseMonth:month,
+title:"Ya terminaste "+d.name+". Ahora continúa con las deudas restantes",
+note:"Recuerda: la deuda de arriba es la deuda activa. Las demás siguen con su pago mínimo.",
+rows:remainingRowsSnapshot(activeIndex)
+});
+}else{
+worksheetEvents.push({
+type:"final",
+month:month,
+title:"¡Felicidades, terminaste tu plan de salida de deudas!",
+monthlyFreed:monthlyBudget
+});
+}
+
+keepHandling=true;
+}
+}
+}
+}
+
+const countdown=debts.map(d=>{
+const paidMonth=d.paidMonth||0;
+const startMonth=d.startMonth||1;
+const originalDebt=state.debts[d.sourceIndex]||{};
+const calcLeft=paidMonth?Math.max(1,paidMonth-startMonth+1):0;
+
+const manualLeft=originalDebt.paymentsLeftManual;
+const leftForDisplay=manualLeft!==null&&manualLeft!==undefined?manualLeft:calcLeft;
+
+let accumulatedForDisplay;
+if(originalDebt.paymentsAccumulatedTouched){
+accumulatedForDisplay=originalDebt.paymentsAccumulatedManual!==null&&originalDebt.paymentsAccumulatedManual!==undefined?originalDebt.paymentsAccumulatedManual:leftForDisplay;
+}else{
+accumulatedForDisplay=leftForDisplay;
+}
+
+return{
+priority:d.priority,
+sourceIndex:d.sourceIndex,
+name:d.name,
+balance:d.originalBalance,
+minPayment:d.minPayment,
+rate:d.rate,
+effectiveRate:d.effectiveRate,
+newPayment:d.newPayment||d.minPayment,
+paymentsLeft:leftForDisplay,
+paymentsAccumulated:accumulatedForDisplay,
+calculatedPaymentsLeft:calcLeft,
+calculatedPaymentsAccumulated:paidMonth,
+estimatedDate:paidMonth?addMonthsToToday(paidMonth):"-",
+interestPaid:d.interestPaid
+};
+});
+
+const countdownMap={};
+countdown.forEach(row=>{countdownMap[row.sourceIndex]=row});
+
+const worksheets=worksheetEvents.map(event=>{
+if(event.type==="table"){
+return{
+type:"table",
+baseMonth:event.baseMonth,
+title:event.title,
+note:event.note,
+rows:event.rows.map(item=>{
+const base=countdownMap[item.sourceIndex];
+return Object.assign({},base,{balance:item.balance,stageNewPayment:item.stageNewPayment});
+}).filter(Boolean)
+};
+}
+return event;
+});
+
+const motivationScore=countdown.reduce((s,d)=>s+(d.calculatedPaymentsAccumulated||9999),0);
+
+return{
+method,
+months:month,
+interest:totalInterest,
+totalPaid:totalDebt()+totalInterest,
+firstDebt:debts[0]?debts[0].name:"Sin deudas",
+order:debts,
+countdown,
+worksheets,
+motivationScore,
+success:month<maxMonths,
+message:month>=maxMonths?"El plan supera 600 meses. Revisa pagos mínimos, tasas o dinero extra.":""
+};
+}
+
+function simulateTraditional(){
+const original=baseDebts();
+if(!original.length){
+return{method:"traditional",months:0,interest:0,totalPaid:0,success:false,firstDebt:"No aplica"};
+}
+
+let totalInterest=0;
+let maxMonth=0;
+let success=true;
+const maxMonths=1200;
+
+original.forEach(d=>{
+const term=n(d.manualTerm);
+const balance=n(d.balance);
+const payment=n(d.minPayment);
+const rate=n(d.effectiveRate);
+
+if(term>0&&payment>0){
+const interest=Math.max(0,(payment*term)-balance);
+totalInterest+=interest;
+maxMonth=Math.max(maxMonth,term);
+return;
+}
+
+let month=0;
+let runningBalance=balance;
+
+if(payment<=0){
+success=false;
+return;
+}
+
+while(runningBalance>0.01&&month<maxMonths){
+month++;
+const interest=runningBalance*(rate/100/12);
+runningBalance+=interest;
+totalInterest+=interest;
+
+const pay=Math.min(payment,runningBalance);
+runningBalance-=pay;
+}
+
+if(month>=maxMonths&&runningBalance>0.01)success=false;
+maxMonth=Math.max(maxMonth,month);
+});
+
+return{
+method:"traditional",
+months:maxMonth,
+interest:totalInterest,
+totalPaid:totalDebt()+totalInterest,
+success,
+firstDebt:"No aplica",
+message:success?"":"Con pago mínimo tradicional, una o más deudas no se cancelan dentro del límite estimado."
+};
+}
+
+function simulateMethod(method){
+if(method==="snowball")return simulateOrder(snowballOrder(),"snowball");
+if(method==="avalanche")return simulateOrder(avalancheOrder(),"avalanche");
+return simulateOrder(mapPriorityOrder(),"map");
+}
+
+function allResults(){
+return{
+traditional:simulateTraditional(),
+snowball:simulateMethod("snowball"),
+avalanche:simulateMethod("avalanche"),
+map:simulateMethod("map")
+};
+}
+
+function traditionalSavingsAnalysis(results){
+const traditional=results.traditional;
+const selected=results[state.selectedMethod];
+
+if(!activeDebts().length||!selected)return null;
+
+return{
+traditional,
+selected,
+timeSaved:Math.max(0,(traditional.months||0)-(selected.months||0)),
+moneySaved:Math.max(0,(traditional.totalPaid||0)-(selected.totalPaid||0)),
+interestSaved:Math.max(0,(traditional.interest||0)-(selected.interest||0)),
+selectedName:METHOD_INFO[state.selectedMethod].name
+};
+}
+
+function selectedCountdownMap(){
+const result=simulateMethod(state.selectedMethod);
+const map={};
+(result.countdown||[]).forEach(row=>{map[row.sourceIndex]=row});
+return map;
+}
+
+function renderDebtRows(){
+const calcMap=selectedCountdownMap();
+return state.debts.map((d,index)=>{
+const calc=calcMap[index];
+const hasBalance=n(d.balance)>0;
+
+const leftValue=d.paymentsLeftManual!==null&&d.paymentsLeftManual!==undefined
+?d.paymentsLeftManual
+:(hasBalance&&calc?calc.paymentsLeft:"");
+
+let accumValue;
+if(d.paymentsAccumulatedTouched){
+accumValue=d.paymentsAccumulatedManual!==null&&d.paymentsAccumulatedManual!==undefined?d.paymentsAccumulatedManual:leftValue;
+}else{
+accumValue=leftValue;
+}
+
+return`
+<tr>
+<td><input class="dm-row-input" data-focus-id="debts.${index}.name" value="${escapeHtml(d.name)}" data-path="debts.${index}.name" maxlength="${NAME_MAX_LENGTH}"></td>
+<td><input class="dm-row-input dm-money" data-focus-id="debts.${index}.balance" value="${moneyInputValue(d.balance)}" data-path="debts.${index}.balance" data-money="true" inputmode="decimal"></td>
+<td><input class="dm-row-input dm-money" data-focus-id="debts.${index}.minPayment" value="${moneyInputValue(d.minPayment)}" data-path="debts.${index}.minPayment" data-money="true" inputmode="decimal"></td>
+<td><input class="dm-row-input" data-focus-id="debts.${index}.rate" value="${percentInputValue(d.rate)}" data-path="debts.${index}.rate" data-percent="true" inputmode="decimal" placeholder="0%"></td>
+<td><input class="dm-row-input" data-focus-id="debts.${index}.paymentsLeftManual" value="${leftValue}" data-path="debts.${index}.paymentsLeftManual" data-manual-int="true" inputmode="numeric"></td>
+<td><input class="dm-row-input" data-focus-id="debts.${index}.paymentsAccumulatedManual" value="${accumValue}" data-path="debts.${index}.paymentsAccumulatedManual" data-manual-int="true" inputmode="numeric"></td>
+<td class="dm-action-cell"><button class="dm-btn dm-btn-danger dm-btn-small" data-delete-debt="${index}">X</button></td>
+</tr>
+`;
+}).join("");
+}
+
+function renderKpis(){
+const results=allResults();
+const selected=results[state.selectedMethod];
+const traditional=results.traditional;
+const savedMonths=traditional&&selected?Math.max(0,traditional.months-selected.months):0;
+const savedMoney=traditional&&selected?Math.max(0,traditional.totalPaid-selected.totalPaid):0;
+
+return`
+<div class="dm-kpi-grid">
+<div class="dm-kpi"><div class="dm-kpi-label">Total de deuda</div><div class="dm-kpi-value">${fmt(totalDebt())}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Pago mensual acelerado</div><div class="dm-kpi-value">${fmt(totalMonthlyPayment())}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Tiempo ahorrado vs banco</div><div class="dm-kpi-value">${savedMonths} meses</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Pagado de menos vs banco</div><div class="dm-kpi-value">${fmt(savedMoney)}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Pagos mínimos mensuales</div><div class="dm-kpi-value">${fmt(totalMinimums())}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Dinero extra mensual</div><div class="dm-kpi-value">${fmt(n(state.config.extraMonthly))}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Cantidad de deudas</div><div class="dm-kpi-value">${debtCount()}</div></div>
+<div class="dm-kpi"><div class="dm-kpi-label">Método seleccionado</div><div class="dm-kpi-value">${METHOD_INFO[state.selectedMethod].name}</div></div>
+</div>
+`;
+}
+
+function renderCombinedMethodComparison(){
+const results=allResults();
+const traditional=results.traditional;
+
+const cards=[
+{key:"traditional",name:"Tradicional",tag:"Pago mínimo del banco",description:"Paga solo los mínimos mensuales, sin usar dinero extra y sin transferir pagos liberados. Normalmente tarda más y genera más intereses.",result:traditional,traditional:true},
+{key:"snowball",name:"Bola de Nieve",tag:"Motivación rápida",description:METHOD_INFO.snowball.description,result:results.snowball},
+{key:"avalanche",name:"Avalancha",tag:"Menos intereses",description:METHOD_INFO.avalanche.description,result:results.avalanche},
+{key:"map",name:"Método MAP",tag:"Estrategia híbrida",description:METHOD_INFO.map.description,result:results.map}
+];
+
+return`
+<div class="dm-card">
+<h2>Comparación de métodos</h2>
+<p>Primero entiende cómo funciona cada método y luego compara el tiempo, intereses y total estimado pagado.</p>
+<div class="dm-method-grid">
+${cards.map(card=>{
+const result=card.result;
+const selected=!card.traditional&&state.selectedMethod===card.key;
+return`
+<div class="dm-method-card ${selected?"dm-selected":""} ${card.traditional?"dm-traditional":""}">
+<div class="dm-method-name">${card.name}</div>
+<div class="dm-method-tag">${card.tag}</div>
+<p>${card.description}</p>
+<div class="dm-method-label">Tiempo estimado</div>
+<div class="dm-method-number">${result&&result.success!==false?monthText(result.months):"Revisar"}</div>
+<div class="dm-method-label" style="margin-top:12px;">Intereses estimados</div>
+<div class="dm-method-number">${fmt(result?result.interest:0)}</div>
+<div class="dm-method-label" style="margin-top:12px;">Total estimado pagado</div>
+<div class="dm-method-number" style="font-size:22px;">${fmt(result?result.totalPaid:0)}</div>
+${card.traditional?`
+<ul class="dm-method-list">
+<li>No usa dinero extra.</li>
+<li>No acumula pagos liberados.</li>
+<li>Sirve como comparación contra el banco.</li>
+</ul>
+`:
+`
+<div class="dm-method-label" style="margin-top:12px;">Primera deuda recomendada</div>
+<div class="dm-method-number" style="font-size:20px;">${escapeHtml(result.firstDebt)}</div>
+<ul class="dm-method-list">
+<li>${METHOD_INFO[card.key].ideal}</li>
+<li>${result.success?"Plan calculado correctamente.":"Necesita ajustes en pagos o tasas."}</li>
+</ul>
+<button class="dm-btn dm-choice-btn ${selected?"":"dm-btn-secondary"}" data-select-method="${card.key}">
+${selected?"Método seleccionado":"Elegir este método"}
+</button>
+`}
+</div>
+`;
+}).join("")}
+</div>
+</div>
+`;
+}
+
+function renderTraditionalAnalysis(){
+const results=allResults();
+const analysis=traditionalSavingsAnalysis(results);
+if(!analysis)return"";
+
+return`
+<div class="dm-card">
+<h2>Ahorro contra el pago tradicional del banco</h2>
+<p>Compara lo que pasaría pagando solo los mínimos como el banco espera, versus usar el método seleccionado con pagos acumulados.</p>
+
+<div class="dm-analysis-grid">
+<div class="dm-analysis-card dm-bank">
+<div class="dm-analysis-title">Pago tradicional del banco</div>
+<div class="dm-analysis-value">${monthText(analysis.traditional.months)}</div>
+<div class="dm-analysis-sub">
+Intereses estimados: <strong>${fmt(analysis.traditional.interest)}</strong><br>
+Total estimado pagado: <strong>${fmt(analysis.traditional.totalPaid)}</strong><br>
+Basado en aportes que faltan cuando fueron ingresados.
+</div>
+</div>
+
+<div class="dm-analysis-card dm-selected-analysis">
+<div class="dm-analysis-title">${analysis.selectedName}</div>
+<div class="dm-analysis-value">${monthText(analysis.selected.months)}</div>
+<div class="dm-analysis-sub">
+Intereses estimados: <strong>${fmt(analysis.selected.interest)}</strong><br>
+Total estimado pagado: <strong>${fmt(analysis.selected.totalPaid)}</strong><br>
+Fecha estimada de libertad: <strong>${addMonthsToToday(analysis.selected.months)}</strong>
+</div>
+</div>
+
+<div class="dm-analysis-card dm-saving">
+<div class="dm-analysis-title">Ahorro estimado</div>
+<div class="dm-analysis-value">${fmt(analysis.moneySaved)}</div>
+<div class="dm-analysis-sub">
+Tiempo ahorrado: <strong>${analysis.timeSaved} meses</strong><br>
+Intereses pagados de menos: <strong>${fmt(analysis.interestSaved)}</strong><br>
+Ese es dinero que el banco deja de ganar y el usuario conserva.
+</div>
+</div>
+</div>
+</div>
+`;
+}
+
+function renderFinalButtons(hasDebt){
+return`
+<div class="dm-card dm-final-cta">
+<h2>Próximo paso</h2>
+<p>Cuando termines de revisar tu comparación, descarga tu PDF o agenda una sesión 1 a 1 para revisar tu estrategia.</p>
+<div class="dm-btn-row" style="justify-content:center;">
+<button class="dm-btn" id="dm-download-pdf" ${!hasDebt?"disabled":""}>Descargar PDF</button>
+<a class="dm-btn dm-btn-agenda" href="${CALENDAR_URL}">Agendar sesión 1 a 1</a>
+</div>
+</div>
+`;
+}
+
+function renderSiteFrame(){
+  app.innerHTML=`
+<header class="dm-site-header">
+  <div class="dm-site-container dm-site-header-inner">
+    <a class="dm-site-logo" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors">
+      <img src="${LOGO_URL}" alt="MAP Financial Advisors" width="600" height="453">
+    </a>
+    <h1 class="dm-site-title">Mapa de Salida de Deudas</h1>
+    <div class="dm-site-controls">
+      <a class="dm-site-cta" href="${CALENDAR_URL}">Agendar asesoría</a>
+      <button class="dm-theme-toggle" id="dm-toggle-theme" type="button">
+        <span class="dm-theme-icon" aria-hidden="true"></span><span class="dm-theme-text"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="dm-content"></main>
+
+<footer class="dm-site-footer">
+  <div class="dm-site-container">
+    <div class="dm-site-footer-main">
+      <a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors">
+        <img class="dm-site-footer-logo" src="${LOGO_URL}" alt="MAP Financial Advisors" width="600" height="453">
+      </a>
+      <a class="dm-site-domain" href="../inicio/">mapfinancialadvisors.com</a>
+    </div>
+    <div class="dm-site-footer-bottom">
+      <span>© ${new Date().getFullYear()} MAP Financial Advisors.</span>
+      <span class="dm-site-footer-legal">
+        <span>Contenido educativo e informativo. No sustituye una asesoría financiera personalizada.</span>
+        <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+`;
+
+  const themeButton=app.querySelector("#dm-toggle-theme");
+  const themeIcon=themeButton.querySelector(".dm-theme-icon");
+  const themeText=themeButton.querySelector(".dm-theme-text");
+
+  function applyTheme(){
+    app.classList.toggle("dm-dark",state.darkMode);
+    themeIcon.textContent=state.darkMode?"☀":"☾";
+    themeText.textContent=state.darkMode?"Light":"Dark";
+    themeButton.setAttribute("aria-label","Cambiar a modo "+(state.darkMode?"claro":"oscuro"));
+  }
+
+  applyTheme();
+  themeButton.addEventListener("click",()=>{
+    state.darkMode=!state.darkMode;
+    applyTheme();
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY,state.darkMode?"dark":"light");
+    } catch {
+      // El tema sigue activo durante la visita.
+    }
+  });
+  return app.querySelector(".dm-content");
+}
+
+function render(){
+const currency=getCurrency();
+const hasDebt=activeDebts().length>0;
+
+content.innerHTML=`
+<div class="dm-wrapper">
+<div class="dm-body">
+<div class="dm-card">
+<h2>Configura tu plan</h2>
+<p>Ingresa los datos generales de tu Mapa de Salida de Deudas. Usa siempre la misma moneda para todos los montos.</p>
+
+<div class="dm-grid">
+<div class="dm-field">
+<label>Nombre para el PDF</label>
+<input class="dm-input" data-focus-id="config.pdfName" data-config="pdfName" value="${escapeHtml(state.config.pdfName)}" placeholder="Nombre Apellidos">
+</div>
+
+<div class="dm-field">
+<label>Nombre del plan</label>
+<input class="dm-input" data-focus-id="config.planName" data-config="planName" value="${escapeHtml(state.config.planName)}">
+</div>
+
+<div class="dm-field">
+<label>Moneda</label>
+<select class="dm-select" data-focus-id="config.currency" data-config="currency">
+${Object.keys(CURRENCIES).map(code=>`<option value="${code}" ${state.config.currency===code?"selected":""}>${CURRENCIES[code].symbol} — ${CURRENCIES[code].label}</option>`).join("")}
+</select>
+<small>Selecciona la moneda que quieres visualizar en tu plan.</small>
+</div>
+
+<div class="dm-field">
+<label>Dinero extra mensual disponible</label>
+<input class="dm-input dm-money" data-focus-id="config.extraMonthly" data-config="extraMonthly" data-money="true" value="${moneyInputValue(state.config.extraMonthly)}" inputmode="decimal" placeholder="$ 0">
+<small>Este monto se suma a tus pagos mínimos para acelerar la salida de deudas.</small>
+</div>
+
+<div class="dm-currency-preview">
+<div class="dm-currency-symbol">${currency.symbol}</div>
+<div>
+<strong>Moneda seleccionada</strong>
+<div class="dm-currency-name">${currency.label}</div>
+<div style="margin-top:6px;font-weight:800;">Ejemplo: ${fmt(1000000)}</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dm-card">
+<div class="dm-section-title">
+<span>Cuenta regresiva hacia la libertad</span>
+<span>${fmt(totalDebt())}</span>
+</div>
+
+<div class="dm-description">
+Completa los datos de tus deudas. <strong>Aportes que faltan</strong> controla la proyección cuando lo ingresas manualmente. <strong>Aportes acumulados</strong> se iguala automáticamente, salvo que lo edites directamente.
+</div>
+
+<div class="dm-table-wrap">
+<table class="dm-main-table">
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Saldo total</th>
+<th>Pago mínimo</th>
+<th>Tasa interés anual %</th>
+<th>Aportes que faltan</th>
+<th>Aportes acumulados</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+${renderDebtRows()}
+</tbody>
+</table>
+</div>
+
+<button class="dm-btn dm-btn-secondary dm-btn-small" id="dm-add-debt">+ Agregar deuda</button>
+</div>
+
+<div class="dm-card">
+<h2>Resumen del plan</h2>
+${renderKpis()}
+${!hasDebt?`<div class="dm-message dm-message-warning">Agrega al menos una deuda con balance para comparar los métodos.</div>`:""}
+${hasDebt&&totalMonthlyPayment()<=0?`<div class="dm-message dm-message-critical">Agrega pagos mínimos o dinero extra mensual para calcular el plan.</div>`:""}
+</div>
+
+${hasDebt?`
+${renderTraditionalAnalysis()}
+${renderCombinedMethodComparison()}
+`:""}
+
+${renderFinalButtons(hasDebt)}
+</div>
+</div>
+`;
+
+bindEvents();
+}
+
+function updateConfigValue(element){
+const key=element.getAttribute("data-config");
+if(key==="extraMonthly")state.config[key]=n(element.value);
+else state.config[key]=element.value;
+}
+
+function focusableIds(){
+return Array.from(app.querySelectorAll("[data-focus-id]")).map(el=>el.getAttribute("data-focus-id"));
+}
+
+function focusById(id){
+const el=app.querySelector(`[data-focus-id="${id}"]`);
+if(!el)return;
+el.focus();
+if(el.getAttribute("data-money")==="true"||el.getAttribute("data-percent")==="true"||el.tagName==="INPUT"){
+setTimeout(()=>el.select&&el.select(),0);
+}
+}
+
+function prepareFocus(el){
+if(el.getAttribute("data-money")==="true"){
+if(el.hasAttribute("data-config")){
+el.value=rawInputValue(state.config[el.getAttribute("data-config")]);
+}else{
+el.value=rawInputValue(getPath(el.getAttribute("data-path")));
+}
+setTimeout(()=>el.select(),0);
+}
+if(el.getAttribute("data-percent")==="true"){
+el.value=rawPercentValue(getPath(el.getAttribute("data-path")));
+setTimeout(()=>el.select(),0);
+}
+}
+
+function handleTab(e,applyFn){
+if(e.key!=="Tab")return;
+e.preventDefault();
+applyFn(e.target);
+const ids=focusableIds();
+const current=e.target.getAttribute("data-focus-id");
+const index=ids.indexOf(current);
+let nextIndex=e.shiftKey?index-1:index+1;
+if(nextIndex<0)nextIndex=0;
+if(nextIndex>=ids.length)nextIndex=ids.length-1;
+const nextId=ids[nextIndex];
+tabMove=true;
+render();
+setTimeout(()=>{focusById(nextId);tabMove=false},0);
+}
+
+function bindEvents(){
+app.querySelectorAll("[data-config]").forEach(input=>{
+input.addEventListener("focus",e=>prepareFocus(e.target));
+input.addEventListener("keydown",e=>handleTab(e,el=>updateConfigValue(el)));
+input.addEventListener("input",e=>updateConfigValue(e.target));
+input.addEventListener("change",e=>{updateConfigValue(e.target);if(!tabMove)render()});
+input.addEventListener("blur",e=>{updateConfigValue(e.target);if(!tabMove)render()});
+});
+
+app.querySelectorAll("[data-path]").forEach(input=>{
+input.addEventListener("focus",e=>prepareFocus(e.target));
+input.addEventListener("keydown",e=>handleTab(e,el=>setPath(el.getAttribute("data-path"),el.value)));
+input.addEventListener("input",e=>setPath(e.target.getAttribute("data-path"),e.target.value));
+input.addEventListener("change",e=>{setPath(e.target.getAttribute("data-path"),e.target.value);if(!tabMove)render()});
+input.addEventListener("blur",e=>{setPath(e.target.getAttribute("data-path"),e.target.value);if(!tabMove)render()});
+});
+
+app.querySelectorAll("[data-delete-debt]").forEach(btn=>{
+btn.addEventListener("click",e=>{state.debts.splice(Number(e.target.getAttribute("data-delete-debt")),1);render()});
+});
+
+app.querySelectorAll("[data-select-method]").forEach(btn=>{
+btn.addEventListener("click",e=>{state.selectedMethod=e.target.getAttribute("data-select-method");render()});
+});
+
+const addDebt=document.getElementById("dm-add-debt");
+if(addDebt){
+addDebt.addEventListener("click",()=>{
+state.debts.push(debtTemplate("Nueva deuda"));
+render();
+});
+}
+
+const pdfBtn=document.getElementById("dm-download-pdf");
+if(pdfBtn){
+pdfBtn.addEventListener("click",generatePdf);
+}
+}
+
+function getPath(path){
+const parts=path.split(".");
+let target=state;
+for(let i=0;i<parts.length;i++)target=target[parts[i]];
+return target;
+}
+
+function setPath(path,value){
+const parts=path.split(".");
+let target=state;
+for(let i=0;i<parts.length-1;i++)target=target[parts[i]];
+const last=parts[parts.length-1];
+
+if(last==="name"){
+target[last]=limitName(value);
+return;
+}
+
+if(last==="paymentsLeftManual"){
+const val=nOrNull(value);
+target[last]=val;
+if(!target.paymentsAccumulatedTouched){
+target.paymentsAccumulatedManual=val;
+}
+return;
+}
+
+if(last==="paymentsAccumulatedManual"){
+target[last]=nOrNull(value);
+target.paymentsAccumulatedTouched=true;
+return;
+}
+
+target[last]=n(value);
+}
+
+function hexToRgb(hex){
+const clean=String(hex||"#000000").replace("#","");
+return{
+r:parseInt(clean.substring(0,2),16),
+g:parseInt(clean.substring(2,4),16),
+b:parseInt(clean.substring(4,6),16)
+};
+}
+
+function generatePdf(){
+if(!activeDebts().length)return;
+if(!window.jspdf||!window.jspdf.jsPDF){
+alert("No se pudo cargar el generador de PDF. Recarga la página e intenta nuevamente.");
+return;
+}
+
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF({orientation:"landscape",unit:"pt",format:"letter"});
+const pageW=doc.internal.pageSize.getWidth();
+const pageH=doc.internal.pageSize.getHeight();
+const margin=24;
+const usableW=pageW-margin*2;
+const bottomLimit=pageH-58;
+let y=margin;
+
+const results=allResults();
+const selected=results[state.selectedMethod];
+const methodInfo=METHOD_INFO[state.selectedMethod];
+const savings=traditionalSavingsAnalysis(results);
+
+function setFill(hex){const c=hexToRgb(hex);doc.setFillColor(c.r,c.g,c.b)}
+function setText(hex){const c=hexToRgb(hex);doc.setTextColor(c.r,c.g,c.b)}
+function setDraw(hex){const c=hexToRgb(hex);doc.setDrawColor(c.r,c.g,c.b)}
+
+function roundRect(x,y,w,h,r,fillColor,strokeColor){
+if(fillColor)setFill(fillColor);
+setDraw(strokeColor||fillColor||"#CBD5E1");
+doc.roundedRect(x,y,w,h,r,r,fillColor?"FD":"S");
+}
+
+function text(value,x,y,options={}){
+if(doc.setCharSpace)doc.setCharSpace(0);
+doc.text(String(value??""),x,y,options);
+}
+
+function fitText(value,x,y,maxWidth,options={}){
+const baseSize=options.baseSize||10;
+const minSize=options.minSize||6.5;
+let size=baseSize;
+doc.setFontSize(size);
+
+while(doc.getTextWidth(String(value))>maxWidth&&size>minSize){
+size-=0.35;
+doc.setFontSize(size);
+}
+
+text(value,x,y,{align:options.align||"left"});
+doc.setFontSize(baseSize);
+}
+
+function addPage(){
+doc.addPage();
+drawSmallHeader();
+y=margin+70;
+}
+
+function checkPage(h){
+if(y+h>bottomLimit)addPage();
+}
+
+function drawSmallHeader(){
+roundRect(margin,margin,usableW,42,10,COLORS.button,COLORS.button);
+setText("#FFFFFF");
+doc.setFont("helvetica","bold");
+doc.setFontSize(16);
+text("Mapa de Salida de Deudas",pageW/2,margin+27,{align:"center"});
+}
+
+function drawMainHeader(){
+roundRect(margin,y,usableW,82,12,COLORS.button,COLORS.button);
+setText("#FFFFFF");
+doc.setFont("helvetica","bold");
+doc.setFontSize(18);
+text("Mapa de Salida de Deudas",pageW/2,y+27,{align:"center"});
+
+doc.setFont("helvetica","normal");
+doc.setFontSize(9);
+text("Preparado para: "+(state.config.pdfName||"Sin nombre"),pageW/2,y+46,{align:"center"});
+text("Nombre del plan: "+state.config.planName+" | Moneda: "+pdfCurrencyDisplayLabel()+" | Fecha: "+new Date().toLocaleDateString("es-CR"),pageW/2,y+62,{align:"center"});
+y+=100;
+}
+
+function drawKpiCards(){
+const gap=12;
+const cardW=(usableW-gap*3)/4;
+const cards=[
+{label:"Total de deuda",value:fmtPdf(totalDebt()),color:COLORS.red},
+{label:"Pago mensual acelerado",value:fmtPdf(totalMonthlyPayment()),color:COLORS.blue},
+{label:"Tiempo ahorrado vs banco",value:(savings?savings.timeSaved:0)+" meses",color:COLORS.gold},
+{label:"Pagado de menos vs banco",value:fmtPdf(savings?savings.moneySaved:0),color:COLORS.green,text:"#111827"}
+];
+
+cards.forEach((card,i)=>{
+const x=margin+i*(cardW+gap);
+roundRect(x,y,cardW,52,10,card.color,card.color);
+setText(card.text||"#FFFFFF");
+doc.setFont("helvetica","bold");
+doc.setFontSize(8);
+text(card.label,x+cardW/2,y+18,{align:"center"});
+fitText(card.value,x+cardW/2,y+38,cardW-12,{align:"center",baseSize:13,minSize:8});
+});
+y+=70;
+}
+
+function drawSelectedMethod(){
+roundRect(margin,y,usableW,82,12,"#F8FAFC","#D9E1EC");
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(13);
+text("Método seleccionado: "+methodInfo.name,margin+16,y+22);
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(9);
+doc.text(doc.splitTextToSize(methodInfo.description,usableW-32),margin+16,y+40);
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+text("Primera deuda recomendada: "+selected.firstDebt+" | Fecha estimada de libertad: "+addMonthsToToday(selected.months),margin+16,y+70);
+y+=100;
+}
+
+function drawBankSavingsBox(){
+if(!savings)return;
+checkPage(90);
+
+roundRect(margin,y,usableW,74,10,"#F8FAFC","#D9E1EC");
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+text("Ahorro contra el pago tradicional del banco",margin+14,y+20);
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(8.5);
+text("Pago tradicional: "+monthText(savings.traditional.months)+" | Intereses: "+fmtPdf(savings.traditional.interest)+" | Total: "+fmtPdf(savings.traditional.totalPaid),margin+14,y+40);
+text(methodInfo.name+": "+monthText(savings.selected.months)+" | Intereses: "+fmtPdf(savings.selected.interest)+" | Total: "+fmtPdf(savings.selected.totalPaid),margin+14,y+56);
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+fitText("Ahorro estimado: "+savings.timeSaved+" meses y "+fmtPdf(savings.moneySaved)+" pagados de menos.",margin+420,y+56,usableW-430,{align:"left",baseSize:8.5,minSize:6.5});
+
+y+=92;
+}
+
+function drawComparison(){
+checkPage(160);
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+text("Comparación de métodos",margin,y);
+y+=12;
+
+const gap=10;
+const cardW=(usableW-gap*3)/4;
+
+[
+{key:"traditional",name:"Tradicional",tag:"Pago mínimo del banco",description:"Paga solo mínimos, sin extra y sin acumular pagos liberados.",result:results.traditional},
+{key:"snowball",name:"Bola de Nieve",tag:"Motivación rápida",description:METHOD_INFO.snowball.description,result:results.snowball},
+{key:"avalanche",name:"Avalancha",tag:"Menos intereses",description:METHOD_INFO.avalanche.description,result:results.avalanche},
+{key:"map",name:"Método MAP",tag:"Estrategia híbrida",description:METHOD_INFO.map.description,result:results.map}
+].forEach((card,i)=>{
+const x=margin+i*(cardW+gap);
+const selectedCard=card.key===state.selectedMethod;
+
+roundRect(x,y,cardW,140,12,selectedCard?"#EEF2F7":"#FFFFFF",selectedCard?COLORS.button:"#D9E1EC");
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(10);
+text(card.name,x+cardW/2,y+18,{align:"center"});
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(6.8);
+doc.text(doc.splitTextToSize(card.description,cardW-18),x+9,y+36);
+
+doc.setFontSize(7.2);
+
+text("Tiempo",x+9,y+78);
+doc.setFont("helvetica","bold");
+fitText(card.result.success!==false?monthText(card.result.months):"Revisar",x+cardW-9,y+78,cardW-70,{align:"right",baseSize:7.2,minSize:6});
+
+doc.setFont("helvetica","normal");
+doc.setFontSize(7.2);
+text("Intereses",x+9,y+96);
+doc.setFont("helvetica","bold");
+fitText(fmtPdf(card.result.interest),x+cardW-9,y+96,cardW-70,{align:"right",baseSize:7.2,minSize:6});
+
+doc.setFont("helvetica","normal");
+doc.setFontSize(7.2);
+text("Total pagado",x+9,y+114);
+doc.setFont("helvetica","bold");
+fitText(fmtPdf(card.result.totalPaid),x+cardW-9,y+114,cardW-76,{align:"right",baseSize:7.2,minSize:6});
+
+if(selectedCard){
+setText("#081F5C");
+doc.setFontSize(7);
+text("Seleccionado",x+cardW/2,y+132,{align:"center"});
+}
+});
+
+y+=160;
+}
+
+function drawFreedomInstruction(){
+addPage();
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(17);
+text("Cuenta regresiva hacia la libertad",pageW/2,y,{align:"center"});
+y+=26;
+
+roundRect(margin, y, usableW, 126, 12, "#F8FAFC", "#D9E1EC");
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+text("Instrucción general", margin+18, y+22);
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(9.2);
+
+const lines = [
+"1. Paga siempre primero la deuda que aparece arriba en cada tabla.",
+"2. En las demás deudas paga solo el mínimo.",
+"3. Cuando termines la deuda de arriba, pasa a la siguiente hoja.",
+"4. Repite el proceso hasta quedar libre de deudas."
+];
+
+let lineY = y + 45;
+lines.forEach(function(line){
+text(line, margin+18, lineY);
+lineY += 15;
+});
+
+doc.setFont("helvetica","bold");
+setText("#081F5C");
+text("El pago mensual total hacia deudas no baja: cada pago liberado se suma a la siguiente deuda.", margin+18, lineY+10);
+
+y+=148;
+}
+
+function drawFinalCelebration(event){
+addPage();
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(20);
+text("¡Felicidades, terminaste tu plan de salida de deudas!",pageW/2,y,{align:"center"});
+y+=34;
+
+roundRect(margin,y,usableW,86,14,COLORS.button,COLORS.button);
+setText("#FFFFFF");
+doc.setFont("helvetica","bold");
+doc.setFontSize(13);
+text("Presupuesto mensual liberado",pageW/2,y+26,{align:"center"});
+doc.setFontSize(24);
+text(fmtPdf(event.monthlyFreed),pageW/2,y+60,{align:"center"});
+y+=108;
+
+roundRect(margin,y,usableW,112,12,"#F8FAFC","#D9E1EC");
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(13);
+text("Ahora este dinero puede trabajar para ti",margin+18,y+24);
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(9.3);
+doc.text(doc.splitTextToSize(
+"El mayor beneficio de terminar este proceso no es solo dejar de pagar intereses. El verdadero cambio es recuperar tu capacidad de ahorro, inversión y protección financiera. Ese dinero que antes iba al banco ahora puede empezar a construir seguridad, patrimonio y tranquilidad para ti.",
+usableW-36),margin+18,y+46);
+
+y+=134;
+
+const gap=14;
+const cardW=(usableW-gap*3)/4;
+const cards=[
+{title:"Ahorro",text:"Construye o fortalece tu fondo de emergencia."},
+{title:"Inversión",text:"Pon tu dinero a trabajar para tus metas futuras."},
+{title:"Protección",text:"Protege tu ingreso, tu familia y tu patrimonio."},
+{title:"Objetivos",text:"Acelera nuevas metas financieras sin volver a endeudarte."}
+];
+
+cards.forEach((card,i)=>{
+const x=margin+i*(cardW+gap);
+roundRect(x,y,cardW,94,12,"#FFFFFF","#D9E1EC");
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+text(card.title,x+cardW/2,y+26,{align:"center"});
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(8.4);
+doc.text(doc.splitTextToSize(card.text,cardW-18),x+9,y+48);
+});
+y+=118;
+
+roundRect(margin,y,usableW,84,12,"#FFF3CD","#E7C86B");
+setText("#7B611D");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+text("Recomendación importante",margin+18,y+24);
+doc.setFont("helvetica","normal");
+doc.setFontSize(9.3);
+doc.text(doc.splitTextToSize(
+"No incorpores automáticamente este dinero a tu estilo de vida. Si mantienes la disciplina que usaste para salir de deudas, este presupuesto liberado puede convertirse en ahorro, inversión y protección para ti en vez de intereses para el banco.",
+usableW-36),margin+18,y+46);
+}
+
+function drawRoundedCountdownTable(title, rows, baseMonth, note){
+const tableRows = rows || [];
+if(!tableRows.length)return;
+
+const titleH=54;
+const headerH=34;
+const availableH=bottomLimit-y-titleH-20;
+let rowH=26;
+
+if(headerH + tableRows.length*rowH > availableH){
+rowH=Math.max(17, Math.floor((availableH-headerH)/tableRows.length));
+}
+
+const tableW=usableW;
+const tableX=margin;
+const tableY=y+titleH;
+const tableH=headerH+(tableRows.length*rowH);
+const radius=12;
+
+const colWidths=[.15,.14,.14,.11,.14,.16,.16];
+const headers=["Cuenta","Saldo total","Pago mínimo","Tasa anual","Nuevo pago","Aportes que faltan","Aportes acumulados"];
+
+setText("#081F5C");
+doc.setFont("helvetica","bold");
+doc.setFontSize(12);
+fitText(title, margin, y+12, usableW-110, {align:"left",baseSize:12,minSize:8});
+
+setText("#111827");
+doc.setFont("helvetica","normal");
+doc.setFontSize(8.4);
+text("Fecha: "+new Date().toLocaleDateString("es-CR"), pageW-margin, y+12, {align:"right"});
+
+doc.setFontSize(8.5);
+doc.text(
+  doc.splitTextToSize(note || "Recuerda: la deuda de arriba es la deuda activa. Las demás siguen con su pago mínimo.", usableW),
+  margin,
+  y+32
+);
+
+roundRect(tableX, tableY, tableW, tableH, radius, "#FFFFFF", "#C7CDD6");
+
+setFill("#E5E7EB");
+doc.roundedRect(tableX, tableY, tableW, headerH+radius, radius, radius, "F");
+
+setFill("#FFFFFF");
+doc.rect(tableX, tableY+headerH, tableW, tableH-headerH, "F");
+
+setDraw("#C7CDD6");
+doc.setLineWidth(.5);
+doc.line(tableX, tableY+headerH, tableX+tableW, tableY+headerH);
+
+let x=tableX;
+
+headers.forEach((h,i)=>{
+const w=colWidths[i]*tableW;
+setText("#111827");
+doc.setFont("helvetica","bold");
+doc.setFontSize(7.2);
+text(h,x+w/2,tableY+20,{align:"center"});
+if(i>0){
+setDraw("#D1D5DB");
+doc.line(x, tableY, x, tableY+tableH);
+}
+x+=w;
+});
+
+let rowY=tableY+headerH;
+
+tableRows.forEach((row,r)=>{
+x=tableX;
+
+if(r<tableRows.length-1){
+setDraw("#E5E7EB");
+doc.line(tableX,rowY+rowH,tableX+tableW,rowY+rowH);
+}
+
+const isActive=r===0;
+const paymentsLeftFromThisSheet=Math.max(1,(row.paymentsAccumulated||0)-(baseMonth||0));
+
+const vals=[
+row.name,
+fmtPdf(row.balance),
+fmtPdf(row.minPayment),
+Number(row.effectiveRate!==undefined?row.effectiveRate:row.rate||0).toFixed(2)+"%",
+isActive ? fmtPdf(row.stageNewPayment || row.newPayment) : fmtPdf(row.minPayment),
+String(paymentsLeftFromThisSheet),
+String(row.paymentsAccumulated || paymentsLeftFromThisSheet)
+];
+
+vals.forEach((val,i)=>{
+const w=colWidths[i]*tableW;
+setText("#111827");
+doc.setFont("helvetica",isActive?"bold":"normal");
+
+if(i===0){
+doc.setFontSize(rowH<20?6.8:7.4);
+fitText(String(val).slice(0,22),x+7,rowY+(rowH/2)+3,w-12,{align:"left",baseSize:rowH<20?6.8:7.4,minSize:5.8});
+}else{
+doc.setFontSize(rowH<20?6.4:7.0);
+fitText(String(val),x+w-7,rowY+(rowH/2)+3,w-12,{align:"right",baseSize:rowH<20?6.4:7.0,minSize:5.4});
+}
+
+x+=w;
+});
+
+rowY+=rowH;
+});
+
+setDraw("#FFFFFF");
+doc.setLineWidth(2);
+doc.line(tableX+radius, tableY+tableH, tableX+tableW-radius, tableY+tableH);
+
+setDraw("#C7CDD6");
+doc.setLineWidth(1);
+doc.roundedRect(tableX, tableY, tableW, tableH, radius, radius, "S");
+
+y=tableY+tableH+20;
+}
+
+function drawAllFreedomWorksheets(){
+const worksheets=selected.worksheets||[];
+if(!worksheets.length)return;
+
+drawFreedomInstruction();
+
+worksheets.forEach(function(sheet,index){
+if(sheet.type==="table"){
+if(index>0)addPage();
+drawRoundedCountdownTable(sheet.title,sheet.rows,sheet.baseMonth || 0,sheet.note);
+}
+if(sheet.type==="final"){
+drawFinalCelebration(sheet);
+}
+});
+}
+
+function drawFooters(){
+const pageCount=doc.internal.getNumberOfPages();
+for(let i=1;i<=pageCount;i++){
+doc.setPage(i);
+const footerY=pageH-34;
+const footerH=24;
+roundRect(margin,footerY,usableW,footerH,8,COLORS.button,COLORS.button);
+setText("#FFFFFF");
+doc.setFont("helvetica","bold");
+doc.setFontSize(8);
+text("MAP Financial Advisors",pageW/2,footerY+15.5,{align:"center"});
+doc.setFont("helvetica","normal");
+doc.setFontSize(7);
+text("Página "+i+" de "+pageCount,pageW-margin-12,footerY+15.5,{align:"right"});
+}
+}
+
+drawMainHeader();
+drawKpiCards();
+drawSelectedMethod();
+drawBankSavingsBox();
+drawComparison();
+drawAllFreedomWorksheets();
+drawFooters();
+
+const filename=(state.config.planName||"Mapa de Salida de Deudas").replace(/[^\w\s-]/g,"").trim().replace(/\s+/g,"-")+".pdf";
+doc.save(filename);
+}
+
+const content=renderSiteFrame();
+render();
+})();
+</script>
+</body>
+</html>

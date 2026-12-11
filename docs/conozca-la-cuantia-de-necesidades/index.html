@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conozca la Cuantía de Necesidades | MAP Financial Advisors</title>
+
+<style>
+:root{
+  --map-navy:#173862;
+  --map-dark:#06101d;
+  --map-dark-surface:#0d2032;
+  --map-white:#ffffff;
+  --map-cream:#f4f0ed;
+  --map-ink:#102039;
+  --map-text:#334155;
+  --map-muted:#687386;
+  --map-cta:#4ca8eb;
+  --map-cta-hover:#3d95d2;
+  --map-border-light:rgba(23,56,98,.14);
+  --map-border-dark:rgba(112,178,228,.18);
+  --map-serif:Georgia,"Times New Roman",serif;
+  --map-sans:Inter,Arial,Helvetica,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+
+#map-quant-page,
+#map-quant-page *{
+  box-sizing:border-box;
+}
+
+#map-quant-page{
+  --map-ivory:var(--map-identidad-fondo);
+  --map-ivory-border:var(--map-identidad-borde);
+  --map-header-height:96px;
+  width:100vw;
+  max-width:none;
+  margin-left:calc(50% - 50vw);
+  overflow-x:clip;
+  font-family:var(--map-sans);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Contenedores del bloque Conozca la Cuantía de Necesidades en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-quant-page){
+  padding:0;
+}
+
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-quant-page) > .inner{
+  width:100%;
+  max-width:none;
+}
+
+body > #map-quant-page,
+#preview-container .custom-code-container > #map-quant-page{
+  width:100%;
+  margin-left:0;
+}
+
+#map-quant-page[data-theme="light"]{
+  --bg-a:#ffffff;
+  --bg-b:#f4f0ed;
+  --surface:#ffffff;
+  --heading:#102039;
+  --copy:#334155;
+  --muted:#687386;
+  --border:var(--map-border-light);
+  background:var(--bg-a);
+  color:var(--copy);
+}
+
+#map-quant-page[data-theme="dark"]{
+  --bg-a:#06101d;
+  --bg-b:#0d2032;
+  --surface:#0d2032;
+  --heading:#f7fbff;
+  --copy:#d7e2ed;
+  --muted:#a9bbcb;
+  --border:var(--map-border-dark);
+  background:var(--bg-a);
+  color:var(--copy);
+}
+
+#map-quant-page a{
+  color:inherit;
+  text-decoration:none;
+}
+
+#map-quant-page img{
+  display:block;
+  max-width:100%;
+}
+
+.map-container{
+  width:min(1180px,calc(100% - 48px));
+  margin:auto;
+}
+
+.map-section{
+  padding:92px 0;
+}
+
+.map-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 18px;
+  color:#4c97cd;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.map-eyebrow:before{
+  content:"";
+  width:30px;
+  height:2px;
+  background:currentColor;
+}
+
+.map-heading,
+.map-heading-medium{
+  margin:0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+
+.map-heading{
+  font-size:clamp(42px,5vw,68px);
+  line-height:1.05;
+}
+
+.map-heading-medium{
+  font-size:clamp(34px,4vw,52px);
+  line-height:1.1;
+}
+
+.map-lead{
+  max-width:760px;
+  margin:22px 0 0;
+  color:var(--muted);
+  font-size:clamp(18px,2vw,21px);
+  line-height:1.72;
+}
+
+.map-button{
+  display:inline-flex;
+  min-height:52px;
+  align-items:center;
+  justify-content:center;
+  padding:13px 24px;
+  border:1px solid var(--map-cta);
+  border-radius:9px;
+  background:var(--map-cta);
+  color:#06101d;
+  font-weight:800;
+  line-height:1.2;
+  cursor:pointer;
+}
+
+.map-button:hover{
+  background:var(--map-cta-hover);
+  border-color:var(--map-cta-hover);
+}
+
+.map-button-secondary{
+  background:var(--map-cta)!important;
+  color:#06101d!important;
+  border-color:var(--map-cta)!important;
+}
+
+.map-button-secondary:hover{
+  background:var(--map-cta-hover)!important;
+  border-color:var(--map-cta-hover)!important;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+#map-quant-page .map-header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--map-ivory);
+  border-bottom:1px solid var(--map-ivory-border);
+}
+
+#map-quant-page main [id]{
+  scroll-margin-top:calc(var(--map-header-height) + 1px);
+}
+
+.map-header-inner{
+  display:grid;
+  min-height:var(--map-header-height);
+  grid-template-columns:180px 1fr auto;
+  align-items:center;
+  gap:32px;
+}
+
+#map-quant-page .map-logo{
+  display:block;
+  width:106px;
+}
+
+#map-quant-page .map-logo img{
+  width:100%;
+  height:auto;
+}
+
+.map-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:32px;
+}
+
+#map-quant-page .map-header .map-nav a{
+  position:relative;
+  padding:10px 0;
+  font-size:16px;
+  font-weight:550;
+}
+
+#map-quant-page .map-header .map-nav a::after{
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:2px;
+  left:0;
+  height:2px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .18s ease;
+}
+
+#map-quant-page .map-header .map-nav a:is(:hover,:focus-visible)::after{
+  transform:scaleX(1);
+}
+
+.map-header-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+#map-quant-page .map-header-controls .map-button{
+  min-height:54px;
+  padding:14px 25px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:750;
+  white-space:nowrap;
+}
+
+.map-theme-toggle{
+  display:inline-flex;
+  min-height:32px;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:5px 9px;
+  border:1px solid var(--map-ivory-border);
+  border-radius:999px;
+  background:transparent;
+  color:var(--map-navy);
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.map-mobile-toggle{
+  display:none;
+  min-height:48px;
+  align-items:center;
+  padding:10px 4px;
+  border:0;
+  background:transparent;
+  color:var(--map-navy);
+  font:700 16px var(--map-sans);
+  cursor:pointer;
+}
+
+/* =========================================================
+   MOBILE PANEL
+========================================================= */
+
+.map-mobile-panel{
+  position:fixed;
+  z-index:1600;
+  inset:0;
+  display:grid;
+  visibility:hidden;
+  padding:24px;
+  background:#173862;
+  opacity:0;
+  transform:translateY(-10px);
+  transition:.18s ease;
+}
+
+.map-mobile-panel.is-open{
+  visibility:visible;
+  opacity:1;
+  transform:none;
+}
+
+.map-mobile-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+#map-quant-page .map-mobile-logo{
+  width:125px;
+  height:auto;
+  padding:6px;
+  border-radius:6px;
+  background:var(--map-ivory);
+}
+
+.map-mobile-close{
+  width:44px;
+  height:44px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:50%;
+  background:transparent;
+  color:#fff;
+  font-size:26px;
+}
+
+.map-mobile-links{
+  display:grid;
+  align-content:center;
+  gap:6px;
+}
+
+.map-mobile-links a{
+  padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  color:#fff;
+  font-family:var(--map-serif);
+  font-size:27px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.map-hero{
+  padding:94px 0 82px;
+  background:var(--bg-b);
+}
+
+.map-hero-grid{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  align-items:center;
+  gap:72px;
+}
+
+.map-step-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:20px;
+  padding:7px 12px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--heading);
+  font-size:12px;
+  font-weight:800;
+}
+
+.map-step-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--map-cta);
+}
+
+.map-hero strong{
+  color:#4c97cd;
+}
+
+.map-hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+
+.map-visual{
+  padding:34px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--surface);
+  box-shadow:0 18px 50px rgba(16,32,57,.10);
+}
+
+[data-theme="dark"] .map-visual{
+  box-shadow:none;
+}
+
+.map-visual-label{
+  color:#4c97cd;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.map-visual h2{
+  margin:18px 0 0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:34px;
+  font-weight:500;
+  line-height:1.12;
+}
+
+.map-need-preview{
+  display:grid;
+  gap:10px;
+  margin-top:26px;
+}
+
+.map-need-preview-item{
+  display:grid;
+  grid-template-columns:38px 1fr;
+  gap:12px;
+  align-items:center;
+  padding:13px 15px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--bg-b);
+}
+
+.map-need-preview-number{
+  color:#4ca8eb;
+  font-family:var(--map-serif);
+  font-size:21px;
+}
+
+.map-need-preview-item span{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.map-visual-result{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--border);
+  color:var(--heading);
+  font-weight:800;
+}
+
+.map-visual-result strong{
+  color:#4c97cd;
+  font-family:var(--map-serif);
+  font-size:30px;
+  font-weight:500;
+}
+
+/* =========================================================
+   VALUE STRIP
+========================================================= */
+
+.map-value-strip{
+  background:var(--bg-a);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.map-value-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+
+.map-value{
+  padding:23px;
+  text-align:center;
+  border-right:1px solid var(--border);
+}
+
+.map-value:last-child{
+  border-right:0;
+}
+
+.map-value strong{
+  display:block;
+  color:var(--heading);
+  font-size:13px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+
+.map-value span{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+.map-explanation,
+.map-needs,
+.map-result{
+  background:var(--bg-a);
+}
+
+.map-process,
+.map-strategy,
+.map-cta{
+  background:var(--bg-b);
+}
+
+.map-explanation-grid{
+  display:grid;
+  grid-template-columns:.83fr 1.17fr;
+  gap:82px;
+  align-items:start;
+}
+
+.map-definition{
+  position:sticky;
+  top:132px;
+  padding:30px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+}
+
+.map-definition small{
+  color:#4c97cd;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.map-definition p{
+  margin:16px 0 0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:25px;
+  line-height:1.38;
+}
+
+.map-copy p{
+  margin:24px 0 0;
+  color:var(--copy);
+  font-size:17px;
+  line-height:1.8;
+}
+
+.map-copy strong{
+  color:var(--heading);
+}
+
+/* =========================================================
+   FORMULA
+========================================================= */
+
+.map-formulas{
+  display:grid;
+  gap:14px;
+  margin-top:34px;
+}
+
+.map-formula{
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+
+.map-formula-line{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  color:var(--heading);
+  font-size:16px;
+  font-weight:800;
+}
+
+.map-formula-symbol{
+  color:#4c97cd;
+  font-family:var(--map-serif);
+  font-size:26px;
+  font-weight:500;
+}
+
+.map-formula-result{
+  color:#4c97cd;
+}
+
+/* =========================================================
+   FIVE NEEDS
+========================================================= */
+
+.map-needs-intro{
+  max-width:820px;
+}
+
+.map-needs-list{
+  display:grid;
+  gap:22px;
+  margin-top:50px;
+}
+
+.map-need-card{
+  display:grid;
+  grid-template-columns:88px 1fr;
+  gap:28px;
+  padding:34px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--surface);
+}
+
+.map-need-number{
+  color:#4c97cd;
+  font-family:var(--map-serif);
+  font-size:48px;
+  line-height:1;
+}
+
+.map-need-content h3{
+  margin:0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:30px;
+  font-weight:500;
+  line-height:1.15;
+}
+
+.map-need-tagline{
+  margin:9px 0 0;
+  color:#4c97cd;
+  font-size:15px;
+  font-weight:800;
+}
+
+.map-need-content > p{
+  margin:18px 0 0;
+  color:var(--copy);
+  font-size:16px;
+  line-height:1.75;
+}
+
+.map-detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:24px;
+}
+
+.map-detail{
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg-b);
+}
+
+.map-detail h4{
+  margin:0;
+  color:var(--heading);
+  font-size:15px;
+}
+
+.map-detail p{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.map-need-note{
+  margin-top:20px;
+  padding:16px 18px;
+  border-left:3px solid #4ca8eb;
+  background:var(--bg-b);
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+
+/* EDUCATION OPTIONS */
+
+.map-education-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.map-education-option{
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg-b);
+}
+
+.map-education-option strong{
+  display:block;
+  color:var(--heading);
+  font-size:14px;
+}
+
+.map-education-option span{
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55;
+}
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.map-process-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  margin-top:46px;
+}
+
+.map-process-card{
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+}
+
+.map-process-number{
+  color:#4c97cd;
+  font-family:var(--map-serif);
+  font-size:42px;
+}
+
+.map-process-card h3{
+  margin:18px 0 8px;
+  color:var(--heading);
+  font-size:18px;
+}
+
+.map-process-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+}
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.map-result-box{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--surface);
+}
+
+.map-result-art{
+  display:grid;
+  min-height:390px;
+  place-items:center;
+  padding:30px;
+  background:var(--bg-b);
+}
+
+.map-result-symbol{
+  color:#4c97cd;
+  font-family:var(--map-serif);
+  font-size:105px;
+  line-height:.9;
+  text-align:center;
+}
+
+.map-result-symbol span{
+  display:block;
+  max-width:220px;
+  margin:20px auto 0;
+  color:var(--muted);
+  font-family:var(--map-sans);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.12em;
+  line-height:1.5;
+  text-transform:uppercase;
+}
+
+.map-result-copy{
+  display:grid;
+  align-content:center;
+  padding:46px;
+}
+
+.map-result-copy h2{
+  margin:0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:clamp(34px,4vw,49px);
+  font-weight:500;
+  line-height:1.1;
+}
+
+.map-result-copy p{
+  margin:18px 0 0;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.72;
+}
+
+.map-result-highlight{
+  margin-top:24px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--bg-b);
+}
+
+.map-result-highlight small{
+  display:block;
+  color:#4c97cd;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.map-result-highlight strong{
+  display:block;
+  margin-top:8px;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:25px;
+  font-weight:500;
+}
+
+.map-result-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:26px;
+}
+
+/* =========================================================
+   STRATEGY
+========================================================= */
+
+.map-strategy-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:46px;
+}
+
+.map-strategy-card{
+  padding:32px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:var(--surface);
+}
+
+.map-strategy-label{
+  color:#4c97cd;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.map-strategy-card h3{
+  margin:15px 0 0;
+  color:var(--heading);
+  font-family:var(--map-serif);
+  font-size:28px;
+  font-weight:500;
+}
+
+.map-strategy-card p{
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.72;
+}
+
+.map-change-note{
+  margin-top:22px;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--surface);
+}
+
+.map-change-note strong{
+  color:var(--heading);
+}
+
+.map-change-note p{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.map-cta-grid{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:54px;
+  align-items:center;
+}
+
+.map-cta-actions{
+  display:grid;
+  min-width:250px;
+  gap:10px;
+}
+
+.map-cta-meta{
+  margin-top:22px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.05em;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+#map-quant-page .map-footer{
+  background:var(--map-ivory);
+  padding:10px 0 8px;
+  color:var(--map-navy);
+  border-top:1px solid var(--map-ivory-border);
+}
+
+.map-footer-main{
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+}
+
+#map-quant-page .map-footer-logo{
+  width:60px;
+  height:auto;
+}
+
+#map-quant-page .map-footer-domain{
+  color:var(--map-navy);
+  font-size:11px;
+  font-weight:700;
+}
+
+.map-footer-bottom{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:24px;
+  align-items:center;
+  margin-top:5px;
+  padding-top:6px;
+  border-top:1px solid var(--map-ivory-border);
+  color:var(--map-text);
+  font-size:9px;
+  line-height:1.35;
+}
+
+.map-footer-bottom span:last-child{
+  text-align:right;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+  .map-process-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(min-width:981px) and (max-width:1120px){
+  .map-header-inner{
+    grid-template-columns:106px 1fr auto;
+    column-gap:24px;
+  }
+
+  .map-nav{
+    gap:20px;
+  }
+}
+
+@media(max-width:980px){
+
+  #map-quant-page{
+    --map-header-height:88px;
+  }
+
+  .map-container{
+    width:min(100% - 36px,760px);
+  }
+
+  .map-nav,
+  .map-header-controls{
+    display:none;
+  }
+
+  .map-mobile-toggle{
+    display:inline-flex;
+  }
+
+  .map-header-inner{
+    grid-template-columns:1fr auto;
+  }
+
+  #map-quant-page .map-logo{
+    width:96px;
+  }
+
+  .map-hero-grid,
+  .map-explanation-grid,
+  .map-cta-grid,
+  .map-result-box{
+    grid-template-columns:1fr;
+  }
+
+  .map-definition{
+    position:static;
+  }
+
+  .map-detail-grid,
+  .map-strategy-grid{
+    grid-template-columns:1fr;
+  }
+
+  .map-education-options{
+    grid-template-columns:1fr;
+  }
+
+  .map-process-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:640px){
+
+  .map-container{
+    width:min(100% - 28px,560px);
+  }
+
+  .map-section{
+    padding:60px 0;
+  }
+
+  #map-quant-page{
+    --map-header-height:80px;
+  }
+
+  #map-quant-page .map-logo{
+    width:84px;
+  }
+
+  .map-hero{
+    padding:58px 0 52px;
+  }
+
+  .map-heading{
+    font-size:clamp(40px,12vw,54px);
+  }
+
+  .map-heading-medium{
+    font-size:clamp(34px,10vw,44px);
+  }
+
+  .map-hero-actions,
+  .map-result-actions{
+    display:grid;
+  }
+
+  .map-button{
+    width:100%;
+  }
+
+  .map-value-grid{
+    grid-template-columns:1fr;
+  }
+
+  .map-value{
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .map-value:last-child{
+    border-bottom:0;
+  }
+
+  .map-need-card{
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:25px 21px;
+  }
+
+  .map-need-number{
+    font-size:40px;
+  }
+
+  .map-process-grid{
+    grid-template-columns:1fr;
+  }
+
+  .map-result-copy{
+    padding:30px 22px;
+  }
+
+  .map-cta-actions{
+    width:100%;
+    min-width:0;
+  }
+
+  .map-footer-bottom{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+
+  .map-footer-bottom span:last-child{
+    text-align:left;
+  }
+}
+
+/* =========================================================
+   MAP QA / GHL OVERRIDES
+========================================================= */
+
+#map-quant-page .map-header .map-nav a{
+  color:var(--map-navy) !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+
+#map-quant-page .map-button,
+#map-quant-page .map-button:link,
+#map-quant-page .map-button:visited,
+#map-quant-page .map-button-secondary,
+#map-quant-page[data-theme="light"] .map-button,
+#map-quant-page[data-theme="dark"] .map-button,
+#map-quant-page[data-theme="light"] .map-button-secondary,
+#map-quant-page[data-theme="dark"] .map-button-secondary{
+  background:#4ca8eb !important;
+  border-color:#4ca8eb !important;
+  color:#06101d !important;
+  -webkit-text-fill-color:#06101d !important;
+}
+
+#map-quant-page .map-button:hover,
+#map-quant-page .map-button-secondary:hover{
+  background:#3d95d2 !important;
+  border-color:#3d95d2 !important;
+  color:#06101d !important;
+  -webkit-text-fill-color:#06101d !important;
+}
+
+#map-quant-page .map-theme-toggle{
+  background:transparent !important;
+  border-color:var(--map-ivory-border) !important;
+  color:var(--map-navy) !important;
+  -webkit-text-fill-color:currentColor !important;
+}
+
+#map-quant-page .map-theme-toggle:hover{
+  background:rgba(23,56,98,.06) !important;
+}
+
+#map-quant-page .map-mobile-links a,
+#map-quant-page .map-mobile-links a:visited{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+
+#map-quant-page[data-theme="light"] .map-heading,
+#map-quant-page[data-theme="light"] .map-heading-medium,
+#map-quant-page[data-theme="light"] .map-visual h2,
+#map-quant-page[data-theme="light"] .map-definition p,
+#map-quant-page[data-theme="light"] .map-need-content h3,
+#map-quant-page[data-theme="light"] .map-detail h4,
+#map-quant-page[data-theme="light"] .map-process-card h3,
+#map-quant-page[data-theme="light"] .map-result-copy h2,
+#map-quant-page[data-theme="light"] .map-strategy-card h3{
+  color:#102039 !important;
+}
+
+#map-quant-page[data-theme="light"] .map-lead,
+#map-quant-page[data-theme="light"] .map-copy p,
+#map-quant-page[data-theme="light"] .map-need-content > p,
+#map-quant-page[data-theme="light"] .map-detail p,
+#map-quant-page[data-theme="light"] .map-process-card p,
+#map-quant-page[data-theme="light"] .map-result-copy p,
+#map-quant-page[data-theme="light"] .map-strategy-card p{
+  color:#687386 !important;
+}
+
+#map-quant-page[data-theme="dark"] .map-heading,
+#map-quant-page[data-theme="dark"] .map-heading-medium,
+#map-quant-page[data-theme="dark"] .map-visual h2,
+#map-quant-page[data-theme="dark"] .map-definition p,
+#map-quant-page[data-theme="dark"] .map-need-content h3,
+#map-quant-page[data-theme="dark"] .map-detail h4,
+#map-quant-page[data-theme="dark"] .map-process-card h3,
+#map-quant-page[data-theme="dark"] .map-result-copy h2,
+#map-quant-page[data-theme="dark"] .map-strategy-card h3{
+  color:#f7fbff !important;
+}
+
+#map-quant-page[data-theme="dark"] .map-lead,
+#map-quant-page[data-theme="dark"] .map-copy p,
+#map-quant-page[data-theme="dark"] .map-need-content > p,
+#map-quant-page[data-theme="dark"] .map-detail p,
+#map-quant-page[data-theme="dark"] .map-process-card p,
+#map-quant-page[data-theme="dark"] .map-result-copy p,
+#map-quant-page[data-theme="dark"] .map-strategy-card p{
+  color:#a9bbcb !important;
+}
+</style>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+
+<body>
+
+<div id="map-quant-page" data-theme="dark">
+
+<!-- =======================================================
+     MOBILE MENU
+======================================================== -->
+
+<div class="map-mobile-panel" id="map-mobile-panel" aria-hidden="true">
+
+  <div class="map-mobile-top">
+    <img
+      class="map-mobile-logo"
+      src="../assets/map-logo-web.webp"
+      alt="MAP Financial Advisors"
+      width="600"
+      height="453"
+    >
+
+    <button
+      class="map-mobile-close"
+      id="map-mobile-close"
+      aria-label="Cerrar menú"
+    >×</button>
+  </div>
+
+  <nav class="map-mobile-links">
+    <a href="../inicio/">Inicio</a>
+    <a href="#que-es">Qué es</a>
+    <a href="#necesidades">5 necesidades</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#resultado">Resultado</a>
+    <a href="../cuantia-de-necesidades/">Calcular mi cuantía</a>
+  </nav>
+
+</div>
+
+<!-- =======================================================
+     HEADER
+======================================================== -->
+
+<header class="map-header">
+
+  <div class="map-container map-header-inner">
+
+    <a
+      class="map-logo"
+      href="../inicio/"
+    >
+      <img
+        src="../assets/map-logo-web.webp"
+        alt="MAP Financial Advisors"
+        width="600"
+        height="453"
+      >
+    </a>
+
+    <nav class="map-nav">
+      <a href="../inicio/">Inicio</a>
+      <a href="#que-es">Qué es</a>
+      <a href="#necesidades">5 necesidades</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#resultado">Resultado</a>
+    </nav>
+
+    <div class="map-header-controls">
+
+      <a
+        class="map-button"
+        href="../cuantia-de-necesidades/"
+      >
+        Calcular mi cuantía
+      </a>
+
+      <button
+        class="map-theme-toggle"
+        id="map-theme-toggle"
+        type="button"
+      >
+        <span id="map-theme-icon">☀</span>
+        <span id="map-theme-text">Light</span>
+      </button>
+
+    </div>
+
+    <button
+      class="map-mobile-toggle"
+      id="map-mobile-toggle"
+      type="button"
+    >
+      Menú
+    </button>
+
+  </div>
+
+</header>
+
+<main>
+
+<!-- =======================================================
+     01 HERO
+======================================================== -->
+
+<section class="map-hero">
+
+  <div class="map-container map-hero-grid">
+
+    <div>
+
+      <div class="map-step-label">
+        <span class="map-step-dot"></span>
+        Paso 1 de 2: comprenda su cuantía
+      </div>
+
+      <div class="map-eyebrow">
+        Cuantía de necesidades
+      </div>
+
+      <h1 class="map-heading">
+        ¿Cuánto capital necesitaría su familia
+        <strong>si usted ya no estuviera?</strong>
+      </h1>
+
+      <p class="map-lead">
+        Identifique las necesidades económicas que deberían quedar cubiertas ante su ausencia y estime el capital necesario para proteger a su familia, sus objetivos y su patrimonio.
+      </p>
+
+      <div class="map-hero-actions">
+
+        <a
+          class="map-button"
+          href="../cuantia-de-necesidades/"
+        >
+          Calcular mi cuantía
+        </a>
+
+        <a
+          class="map-button map-button-secondary"
+          href="#que-es"
+        >
+          Entender cómo funciona
+        </a>
+
+      </div>
+
+    </div>
+
+    <aside class="map-visual">
+
+      <div class="map-visual-label">
+        5 necesidades · 1 cuantía
+      </div>
+
+      <h2>
+        Su necesidad de protección se construye a partir de su realidad particular.
+      </h2>
+
+      <div class="map-need-preview">
+
+        <div class="map-need-preview-item">
+          <div class="map-need-preview-number">01</div>
+          <span>Últimos Gastos</span>
+        </div>
+
+        <div class="map-need-preview-item">
+          <div class="map-need-preview-number">02</div>
+          <span>Reajuste Económico</span>
+        </div>
+
+        <div class="map-need-preview-item">
+          <div class="map-need-preview-number">03</div>
+          <span>Continuación del Negocio</span>
+        </div>
+
+        <div class="map-need-preview-item">
+          <div class="map-need-preview-number">04</div>
+          <span>Fondos para Estudios Universitarios</span>
+        </div>
+
+        <div class="map-need-preview-item">
+          <div class="map-need-preview-number">05</div>
+          <span>Protección de Pasivos</span>
+        </div>
+
+      </div>
+
+      <div class="map-visual-result">
+        <strong>1</strong>
+        <span>cuantía de protección</span>
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     VALUE STRIP
+======================================================== -->
+
+<section class="map-value-strip">
+
+  <div class="map-container map-value-grid">
+
+    <div class="map-value">
+      <strong>Identifique</strong>
+      <span>Sus necesidades</span>
+    </div>
+
+    <div class="map-value">
+      <strong>Cuantifique</strong>
+      <span>El capital requerido</span>
+    </div>
+
+    <div class="map-value">
+      <strong>Considere</strong>
+      <span>Su protección actual</span>
+    </div>
+
+    <div class="map-value">
+      <strong>Determine</strong>
+      <span>Su cuantía</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     02 QUÉ ES
+======================================================== -->
+
+<section
+  class="map-section map-explanation"
+  id="que-es"
+>
+
+  <div class="map-container map-explanation-grid">
+
+    <aside class="map-definition">
+
+      <small>Definición sencilla</small>
+
+      <p>
+        La cuantía de necesidades estima el capital que debería estar disponible ante el fallecimiento de una persona para atender las necesidades económicas que dependen de ella.
+      </p>
+
+    </aside>
+
+    <div class="map-copy">
+
+      <div class="map-eyebrow">
+        Qué es la cuantía de necesidades
+      </div>
+
+      <h2 class="map-heading-medium">
+        Su protección debería responder a necesidades concretas, no a un número al azar.
+      </h2>
+
+      <p>
+        La cuantía de necesidades es una estimación del capital que debería estar disponible ante el fallecimiento de una persona para atender las necesidades económicas que dependen de ella.
+      </p>
+
+      <p>
+        El cálculo parte de identificar <strong>qué necesita proteger</strong>, determinar el capital requerido para cada necesidad y reconocer los recursos que ya existen para cubrirla.
+      </p>
+
+      <p>
+        Posteriormente, ese resultado se compara con las coberturas de vida que la persona ya posee para determinar si existe una necesidad adicional de protección.
+      </p>
+
+      <div class="map-formulas">
+
+        <div class="map-formula">
+          <div class="map-formula-line">
+            <span>Necesidades económicas</span>
+            <span class="map-formula-symbol">−</span>
+            <span>Recursos disponibles</span>
+            <span class="map-formula-symbol">=</span>
+            <span class="map-formula-result">Total requerido de protección</span>
+          </div>
+        </div>
+
+        <div class="map-formula">
+          <div class="map-formula-line">
+            <span>Total requerido de protección</span>
+            <span class="map-formula-symbol">−</span>
+            <span>Coberturas de vida existentes</span>
+            <span class="map-formula-symbol">=</span>
+            <span class="map-formula-result">Cobertura adicional necesaria</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p>
+        La cuantía no comienza preguntando cuánto seguro desea contratar. Comienza identificando <strong>qué necesita quedar económicamente protegido.</strong>
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     03 CINCO NECESIDADES
+======================================================== -->
+
+<section
+  class="map-section map-needs"
+  id="necesidades"
+>
+
+  <div class="map-container">
+
+    <div class="map-needs-intro">
+
+      <div class="map-eyebrow">
+        Las 5 necesidades de protección
+      </div>
+
+      <h2 class="map-heading-medium">
+        Cinco áreas permiten construir una cuantía de acuerdo con su realidad.
+      </h2>
+
+      <p class="map-lead">
+        Cada necesidad responde a un impacto económico diferente. La herramienta permite analizar únicamente aquellas que correspondan a su situación particular.
+      </p>
+
+    </div>
+
+    <div class="map-needs-list">
+
+      <!-- 01 -->
+
+      <article class="map-need-card">
+
+        <div class="map-need-number">01</div>
+
+        <div class="map-need-content">
+
+          <h3>Últimos Gastos</h3>
+
+          <div class="map-need-tagline">
+            Cubrir los gastos inmediatos sin trasladarlos a la familia.
+          </div>
+
+          <p>
+            Los últimos gastos representan las obligaciones económicas que pueden surgir inmediatamente después del fallecimiento de una persona. El objetivo es estimar cuánto capital debería estar disponible para atenderlas sin depender del patrimonio o de la liquidez de la familia.
+          </p>
+
+          <div class="map-detail-grid">
+
+            <div class="map-detail">
+              <h4>Gastos funerarios</h4>
+              <p>Costos relacionados con los servicios funerarios, ceremonia, cremación o sepultura y otros gastos asociados.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Gastos médicos y hospitalarios</h4>
+              <p>Facturas médicas, hospitalarias o de atención relacionadas con el periodo previo al fallecimiento que puedan quedar pendientes.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Traslados</h4>
+              <p>Costos necesarios para el traslado de la persona fallecida, especialmente cuando el fallecimiento ocurre lejos de su lugar de residencia o del lugar donde se realizarán los servicios funerarios.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Gastos legales</h4>
+              <p>Costos profesionales y administrativos que puedan surgir para atender trámites legales relacionados con el fallecimiento y la gestión inicial de sus asuntos.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Otros gastos</h4>
+              <p>Cualquier otro desembolso inmediato relacionado con el fallecimiento que no esté contemplado en las categorías anteriores.</p>
+            </div>
+
+          </div>
+
+          <div class="map-need-note">
+            Si alguno de estos gastos ya cuenta con recursos destinados específicamente para cubrirlo, puede considerarse dentro del análisis para determinar únicamente el monto que todavía requiere protección.
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- 02 -->
+
+      <article class="map-need-card">
+
+        <div class="map-need-number">02</div>
+
+        <div class="map-need-content">
+
+          <h3>Reajuste Económico</h3>
+
+          <div class="map-need-tagline">
+            Dar tiempo y recursos a la familia para adaptarse a una nueva realidad económica.
+          </div>
+
+          <p>
+            El fallecimiento de una persona puede representar también la pérdida total o parcial de los ingresos que sostenían el estilo de vida familiar. Esta necesidad busca determinar cuánto capital sería necesario para respaldar el presupuesto familiar mensual y permitir que los beneficiarios atraviesen ese reajuste económico sin depender únicamente de sus recursos actuales.
+          </p>
+
+          <p>
+            Para determinar esta necesidad no solo importa cuánto dinero requiere la familia cada mes. También debe considerarse durante cuánto tiempo necesitará ese respaldo y quién administrará el capital recibido.
+          </p>
+
+          <div class="map-detail-grid">
+
+            <div class="map-detail">
+              <h4>Presupuesto familiar mensual</h4>
+              <p>El ingreso que sería necesario reemplazar para sostener las necesidades económicas de la familia.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Periodo de reajuste</h4>
+              <p>El tiempo durante el cual se espera que la familia necesite ese respaldo económico.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Administración del capital</h4>
+              <p>La experiencia, conocimiento y capacidad de los beneficiarios para administrar e invertir el capital recibido de acuerdo con el objetivo para el cual fue destinado.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Recursos disponibles</h4>
+              <p>Capital que ya se encuentre destinado específicamente a respaldar esta necesidad y que puede reducir la cobertura faltante.</p>
+            </div>
+
+          </div>
+
+          <div class="map-need-note">
+            Recibir un capital elevado no significa necesariamente que este pueda convertirse de manera adecuada en un ingreso sostenible. La estrategia puede variar según la experiencia y conocimiento en inversiones de los beneficiarios.
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- 03 -->
+
+      <article class="map-need-card">
+
+        <div class="map-need-number">03</div>
+
+        <div class="map-need-content">
+
+          <h3>Continuación del Negocio</h3>
+
+          <div class="map-need-tagline">
+            Dar al negocio tiempo y recursos para continuar operando ante la ausencia de una persona clave.
+          </div>
+
+          <p>
+            Cuando una persona cumple funciones importantes dentro de una empresa, su fallecimiento puede dejar responsabilidades operativas, comerciales o administrativas que deben ser asumidas inmediatamente para que el negocio continúe funcionando.
+          </p>
+
+          <p>
+            Esta necesidad busca estimar cuánto costaría contratar a una o varias personas para realizar esas funciones durante un periodo determinado, permitiendo que la empresa siga operando mientras los beneficiarios y demás involucrados definen el futuro de la participación.
+          </p>
+
+          <div class="map-detail-grid">
+
+            <div class="map-detail">
+              <h4>Funciones que deben ser sustituidas</h4>
+              <p>Identificar las responsabilidades que actualmente dependen de la persona y cuáles tendrían que ser asumidas por otras personas para mantener la operación.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Costo de reemplazo</h4>
+              <p>Estimar el salario o costo mensual de contratar a una o varias personas capaces de asumir esas funciones. El costo de reemplazo no necesariamente corresponde al ingreso que recibía la persona fallecida.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Periodo de transición</h4>
+              <p>Determinar durante cuánto tiempo sería necesario financiar esos reemplazos mientras la empresa se reorganiza y los beneficiarios deciden qué hacer con la participación recibida.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Continuidad hasta una decisión</h4>
+              <p>El capital busca proporcionar tiempo para que el negocio continúe caminando mientras los beneficiarios evalúan si desean mantener su participación, reorganizarla o eventualmente gestionar su salida.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Recursos disponibles</h4>
+              <p>Capital o mecanismos que ya estén destinados específicamente a cubrir esta transición y que pueden reducir la necesidad adicional de protección.</p>
+            </div>
+
+          </div>
+
+          <div class="map-need-note">
+            Este cálculo no pretende determinar el valor de la empresa ni el valor de la participación heredada. Cuantifica el costo de mantener cubiertas las funciones de esa persona durante el periodo de transición.
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- 04 -->
+
+      <article class="map-need-card">
+
+        <div class="map-need-number">04</div>
+
+        <div class="map-need-content">
+
+          <h3>Fondos para Estudios Universitarios</h3>
+
+          <div class="map-need-tagline">
+            Proteger la posibilidad de que los hijos continúen con el plan educativo previsto.
+          </div>
+
+          <p>
+            Cuando dentro de la planificación familiar se contempla financiar los estudios universitarios de los hijos, el fallecimiento de uno de los responsables económicos puede poner en riesgo ese objetivo.
+          </p>
+
+          <p>
+            Esta necesidad busca estimar el capital que debería estar disponible para cada hijo al momento de iniciar sus estudios, considerando su edad, el tiempo disponible, el costo futuro de la educación y los recursos que la familia ya haya destinado para este objetivo.
+          </p>
+
+          <div class="map-detail-grid">
+
+            <div class="map-detail">
+              <h4>Edad actual y años para ingresar</h4>
+              <p>Permiten establecer cuánto tiempo falta para el inicio de los estudios y proyectar la necesidad al momento en que se requerirá el capital.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Nivel de educación</h4>
+              <p>Cada familia puede tener una realidad, expectativa y objetivo educativo diferente. La herramienta permite seleccionar un escenario de referencia acorde con ese objetivo.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Costo futuro de los estudios</h4>
+              <p>La necesidad no se limita al costo que tendría estudiar hoy. La herramienta proyecta ese costo hasta el momento estimado de ingreso a la universidad.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Fondos ya destinados a estudios</h4>
+              <p>Los ahorros o inversiones que ya hayan sido destinados específicamente a este objetivo se consideran para determinar la necesidad que todavía queda por cubrir.</p>
+            </div>
+
+          </div>
+
+          <div class="map-education-options">
+
+            <div class="map-education-option">
+              <strong>Privada LATAM</strong>
+              <span>Para familias que contemplan una educación universitaria privada dentro de Latinoamérica.</span>
+            </div>
+
+            <div class="map-education-option">
+              <strong>Pública USA / Europa</strong>
+              <span>Para quienes contemplan estudios en una universidad pública en Estados Unidos o Europa.</span>
+            </div>
+
+            <div class="map-education-option">
+              <strong>Privada USA</strong>
+              <span>Para quienes desean contemplar el costo de una educación universitaria privada en Estados Unidos.</span>
+            </div>
+
+          </div>
+
+          <div class="map-need-note">
+            Cuando existen varios hijos, el análisis se realiza individualmente, permitiendo seleccionar el escenario educativo correspondiente a la realidad y objetivo de cada uno.
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- 05 -->
+
+      <article class="map-need-card">
+
+        <div class="map-need-number">05</div>
+
+        <div class="map-need-content">
+
+          <h3>Protección de Pasivos</h3>
+
+          <div class="map-need-tagline">
+            Evitar que determinadas obligaciones financieras se conviertan en una carga para la familia o el patrimonio.
+          </div>
+
+          <p>
+            Al fallecer una persona, pueden existir deudas u obligaciones financieras pendientes. Sin embargo, para determinar la necesidad de protección no basta con sumar todos los saldos: primero es necesario identificar cuáles obligaciones continuarían vigentes, cuáles ya cuentan con algún mecanismo de protección y cuáles realmente se desea cubrir con el seguro de vida.
+          </p>
+
+          <div class="map-detail-grid">
+
+            <div class="map-detail">
+              <h4>Obligaciones que quedarían pendientes</h4>
+              <p>Identificar las deudas cuyo saldo podría permanecer después del fallecimiento y generar una obligación para la familia, el patrimonio o la sucesión.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Coberturas asociadas a las deudas</h4>
+              <p>Algunos créditos pueden contar con seguros o mecanismos destinados a cancelar total o parcialmente el saldo ante el fallecimiento.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Monto realmente desprotegido</h4>
+              <p>Si una obligación está parcialmente cubierta, interesa determinar únicamente la parte que permanecería pendiente.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Decisión de proteger el pasivo</h4>
+              <p>No necesariamente todas las deudas requieren ser canceladas mediante la cobertura de vida. La familia puede determinar cuáles obligaciones considera importante eliminar.</p>
+            </div>
+
+            <div class="map-detail">
+              <h4>Capital necesario</h4>
+              <p>Una vez identificadas las obligaciones que efectivamente se desean proteger y descontadas las coberturas asociadas, se determina el monto que debe incorporarse a la cuantía.</p>
+            </div>
+
+          </div>
+
+          <div class="map-need-note">
+            Antes de incluir una deuda, verifique si actualmente cuenta con un seguro de vida, seguro de saldo deudor u otra cobertura asociada.
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     04 CÓMO FUNCIONA
+======================================================== -->
+
+<section
+  class="map-section map-process"
+  id="como-funciona"
+>
+
+  <div class="map-container">
+
+    <div class="map-eyebrow">
+      Cómo funciona
+    </div>
+
+    <h2 class="map-heading-medium">
+      De sus necesidades a una cuantía de protección.
+    </h2>
+
+    <p class="map-lead">
+      La herramienta le guía paso a paso para identificar las necesidades que aplican a su situación y convertirlas en una estimación de capital.
+    </p>
+
+    <div class="map-process-grid">
+
+      <article class="map-process-card">
+        <div class="map-process-number">01</div>
+        <h3>Complete sus datos</h3>
+        <p>Ingrese la información básica necesaria para realizar y documentar su cálculo.</p>
+      </article>
+
+      <article class="map-process-card">
+        <div class="map-process-number">02</div>
+        <h3>Analice sus necesidades</h3>
+        <p>Recorra las cinco áreas y complete aquellas que correspondan a su realidad.</p>
+      </article>
+
+      <article class="map-process-card">
+        <div class="map-process-number">03</div>
+        <h3>Incorpore sus coberturas</h3>
+        <p>Indique las coberturas de vida individuales y grupales que ya posee.</p>
+      </article>
+
+      <article class="map-process-card">
+        <div class="map-process-number">04</div>
+        <h3>Obtenga su cuantía</h3>
+        <p>La herramienta consolida la información para determinar la cobertura adicional necesaria.</p>
+      </article>
+
+      <article class="map-process-card">
+        <div class="map-process-number">05</div>
+        <h3>Descargue su análisis</h3>
+        <p>Genere un PDF con el resumen del cálculo para conservarlo y revisarlo posteriormente.</p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     05 RESULTADO
+======================================================== -->
+
+<section
+  class="map-section map-result"
+  id="resultado"
+>
+
+  <div class="map-container">
+
+    <div class="map-result-box">
+
+      <div class="map-result-art">
+
+        <div class="map-result-symbol">
+          1
+          <span>
+            resultado principal<br>
+            su cuantía de protección
+          </span>
+        </div>
+
+      </div>
+
+      <div class="map-result-copy">
+
+        <div class="map-eyebrow">
+          Su cuantía de protección
+        </div>
+
+        <h2>
+          Su situación particular termina en un solo resultado.
+        </h2>
+
+        <p>
+          Al finalizar el análisis, obtiene una estimación de la cobertura requerida para su situación particular, construida a partir de las necesidades económicas que identificó y de la protección con la que ya cuenta.
+        </p>
+
+        <p>
+          La herramienta integra Últimos Gastos, Reajuste Económico, Continuación del Negocio, Fondos para Estudios Universitarios y Protección de Pasivos, considerando los recursos disponibles y las coberturas de vida existentes.
+        </p>
+
+        <div class="map-result-highlight">
+
+          <small>Resultado principal</small>
+
+          <strong>
+            Cobertura adicional necesaria
+          </strong>
+
+          <p>
+            El capital adicional que, de acuerdo con la información y los supuestos ingresados, sería necesario para completar su necesidad de protección.
+          </p>
+
+        </div>
+
+        <p>
+          El detalle de cada necesidad permite comprender de dónde surge la cifra final y queda documentado en el PDF generado por la herramienta.
+        </p>
+
+        <div class="map-result-actions">
+
+          <a
+            class="map-button"
+            href="../cuantia-de-necesidades/"
+          >
+            Calcular mi cuantía
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     06 DEL CÁLCULO A LA ESTRATEGIA
+======================================================== -->
+
+<section class="map-section map-strategy">
+
+  <div class="map-container">
+
+    <div class="map-eyebrow">
+      Del cálculo a una estrategia
+    </div>
+
+    <h2 class="map-heading-medium">
+      Conocer su cuantía es el primer paso. El siguiente es definir cómo cubrirla.
+    </h2>
+
+    <p class="map-lead">
+      La herramienta permite estimar su necesidad de protección. Una asesoría permite revisar los supuestos y analizar cómo estructurar una estrategia de acuerdo con su situación patrimonial.
+    </p>
+
+    <div class="map-strategy-grid">
+
+      <article class="map-strategy-card">
+
+        <div class="map-strategy-label">
+          La herramienta
+        </div>
+
+        <h3>
+          Le ayuda a cuantificar.
+        </h3>
+
+        <p>
+          Identifica sus necesidades, considera los recursos disponibles y las coberturas existentes para estimar su cobertura adicional necesaria.
+        </p>
+
+      </article>
+
+      <article class="map-strategy-card">
+
+        <div class="map-strategy-label">
+          La asesoría
+        </div>
+
+        <h3>
+          Le ayuda a estructurar.
+        </h3>
+
+        <p>
+          Permite revisar el cálculo, analizar las coberturas que ya posee y evaluar alternativas para atender la necesidad identificada.
+        </p>
+
+      </article>
+
+    </div>
+
+    <div class="map-change-note">
+
+      <strong>Su cuantía puede cambiar con el tiempo.</strong>
+
+      <p>
+        Cambios en los ingresos, nacimiento de hijos, adquisición o cancelación de deudas, creación de patrimonio, cambios empresariales o nuevas coberturas pueden modificar su necesidad de protección. Por eso, la cuantía representa una estimación basada en su situación actual y en los supuestos ingresados, no un número permanente.
+      </p>
+
+    </div>
+
+    <div class="map-result-actions">
+
+      <a
+        class="map-button"
+        href="../cuantia-de-necesidades/"
+      >
+        Calcular mi cuantía
+      </a>
+
+      <a
+        class="map-button map-button-secondary"
+        href="../agenda/"
+      >
+        Agendar una asesoría
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================================================
+     07 CTA FINAL
+======================================================== -->
+
+<section class="map-section map-cta">
+
+  <div class="map-container map-cta-grid">
+
+    <div>
+
+      <div class="map-eyebrow">
+        Paso 2 de 2
+      </div>
+
+      <h2 class="map-heading-medium">
+        ¿Cuánto necesita proteger en su caso particular?
+      </h2>
+
+      <p class="map-lead">
+        Cada familia, patrimonio y situación financiera es diferente. Identifique las necesidades que dependen de usted y obtenga una estimación de la cobertura requerida para su situación actual.
+      </p>
+
+      <div class="map-cta-meta">
+        5 necesidades · Un solo resultado · Su cuantía de protección
+      </div>
+
+    </div>
+
+    <div class="map-cta-actions">
+
+      <a
+        class="map-button"
+        href="../cuantia-de-necesidades/"
+      >
+        Calcular mi cuantía
+      </a>
+
+      <a
+        class="map-button map-button-secondary"
+        href="../agenda/"
+      >
+        Agendar una asesoría
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- =======================================================
+     FOOTER
+======================================================== -->
+
+<footer class="map-footer">
+
+  <div class="map-container">
+
+    <div class="map-footer-main">
+
+      <a href="../inicio/">
+        <img
+          class="map-footer-logo"
+          src="../assets/map-logo-web.webp"
+          alt="MAP Financial Advisors"
+          width="600"
+          height="453"
+        >
+      </a>
+
+      <a
+        class="map-footer-domain"
+        href="../inicio/"
+      >
+        mapfinancialadvisors.com
+      </a>
+
+    </div>
+
+    <div class="map-footer-bottom">
+
+      <span>
+        © <span id="map-year"></span> MAP Financial Advisors.
+      </span>
+
+      <span>
+        Contenido educativo e informativo. Los resultados se basan en la información y supuestos ingresados y no sustituyen una asesoría financiera personalizada.
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+</div>
+
+<script>
+(function(){
+
+  const root = document.getElementById("map-quant-page");
+  const toggle = document.getElementById("map-theme-toggle");
+  const icon = document.getElementById("map-theme-icon");
+  const text = document.getElementById("map-theme-text");
+
+  const saved = localStorage.getItem("map-theme");
+
+  setTheme(saved === "light" ? "light" : "dark");
+
+  function setTheme(theme){
+
+    root.dataset.theme = theme;
+
+    localStorage.setItem("map-theme",theme);
+
+    const nextLight = theme === "dark";
+
+    icon.textContent = nextLight ? "☀" : "☾";
+    text.textContent = nextLight ? "Light" : "Dark";
+
+  }
+
+  toggle.addEventListener("click",function(){
+
+    setTheme(
+      root.dataset.theme === "dark"
+        ? "light"
+        : "dark"
+    );
+
+  });
+
+
+  const panel = document.getElementById("map-mobile-panel");
+  const open = document.getElementById("map-mobile-toggle");
+  const close = document.getElementById("map-mobile-close");
+
+  function openMenu(){
+
+    panel.classList.add("is-open");
+    panel.setAttribute("aria-hidden","false");
+    document.documentElement.style.overflow = "hidden";
+
+  }
+
+  function closeMenu(){
+
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden","true");
+    document.documentElement.style.overflow = "";
+
+  }
+
+  open.addEventListener("click",openMenu);
+  close.addEventListener("click",closeMenu);
+
+  panel.querySelectorAll("a").forEach(function(link){
+
+    link.addEventListener("click",closeMenu);
+
+  });
+
+
+  document.getElementById("map-year").textContent =
+    new Date().getFullYear();
+
+})();
+</script>
+
+</body>
+</html>

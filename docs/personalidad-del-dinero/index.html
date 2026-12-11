@@ -1,0 +1,3137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personalidad del Dinero | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="money-personality-app" data-theme="dark">
+  <style>
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #0f172a !important;
+      overflow-x: clip !important;
+    }
+
+    #preview-container,
+    .hl_page-preview,
+    .hl_page-preview--content,
+    .hl_page-creator--content,
+    .fullSection,
+    .c-section,
+    .c-row,
+    .c-column,
+    .inner,
+    .container,
+    .container-fluid {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      background: #0f172a !important;
+    }
+
+    #money-personality-app {
+      --mp-card: #111827;
+      --mp-option: #0b0f17;
+      --mp-border: #374151;
+      --mp-border-soft: #263244;
+      --mp-text: #f9fafb;
+      --mp-muted: #cbd5e1;
+      --mp-blue: #081f5c;
+      --mp-blue-2: #173862;
+      --mp-accent: #9cc4ff;
+
+      font-family: "Poppins", "Montserrat", Arial, sans-serif;
+      color: var(--mp-text);
+      width: 100vw;
+      max-width: 100vw;
+      min-height: 100vh;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-top: -2px;
+      box-sizing: border-box;
+      background: radial-gradient(circle at top, #182032 0%, #0f172a 42%, #080c14 100%);
+      padding: 42px 18px 70px;
+      overflow-x: hidden;
+    }
+
+    #money-personality-app * {
+      box-sizing: border-box;
+    }
+
+
+    /* Tema Light: neutraliza los fondos oscuros heredados del HTML
+       original y de los contenedores habituales de GoHighLevel. */
+    body:has(#money-personality-app[data-theme="light"]) {
+      background: #ffffff !important;
+    }
+
+    body:has(#money-personality-app[data-theme="light"]) #preview-container,
+    body:has(#money-personality-app[data-theme="light"]) .hl_page-preview,
+    body:has(#money-personality-app[data-theme="light"]) .hl_page-preview--content,
+    body:has(#money-personality-app[data-theme="light"]) .hl_page-creator--content,
+    body:has(#money-personality-app[data-theme="light"]) .fullSection,
+    body:has(#money-personality-app[data-theme="light"]) .c-section,
+    body:has(#money-personality-app[data-theme="light"]) .c-row,
+    body:has(#money-personality-app[data-theme="light"]) .c-column,
+    body:has(#money-personality-app[data-theme="light"]) .inner,
+    body:has(#money-personality-app[data-theme="light"]) .container,
+    body:has(#money-personality-app[data-theme="light"]) .container-fluid {
+      background: #ffffff !important;
+    }
+
+    .mp-shell {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .mp-topbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 46px;
+    }
+
+    .mp-logo {
+      max-width: 230px;
+      height: auto;
+      display: block;
+    }
+
+    .mp-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--mp-card);
+      border-radius: 14px;
+      border: 1px solid var(--mp-border-soft);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .mp-body {
+      padding: 54px 52px 48px;
+    }
+
+    .mp-progress-wrap {
+      margin-bottom: 32px;
+    }
+
+    .mp-progress-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--mp-text);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    #mp-progress-percent {
+      color: var(--mp-accent);
+    }
+
+    .mp-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #2a2d31;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mp-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #173862;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .mp-center {
+      text-align: center;
+    }
+
+    .mp-title {
+      font-size: 34px;
+      line-height: 1.12;
+      font-weight: 900;
+      margin: 0 0 22px;
+      color: var(--mp-text);
+      text-align: center;
+    }
+
+    .mp-subtitle {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      color: var(--mp-text);
+      font-size: 17px;
+      line-height: 1.55;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .mp-info-box {
+      background: var(--mp-option);
+      border: 1px solid var(--mp-border-soft);
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin: 28px auto 18px;
+      text-align: left;
+    }
+
+    .mp-info-title {
+      color: var(--mp-text);
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 18px;
+    }
+
+    .mp-info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mp-info-list li {
+      color: var(--mp-text);
+      font-size: 15px;
+      line-height: 1.35;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .mp-info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--mp-accent);
+      font-weight: 900;
+    }
+
+    .mp-time-note {
+      text-align: center;
+      color: var(--mp-muted);
+      font-size: 15px;
+      margin: 18px 0 20px;
+    }
+
+    .mp-data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 26px 0 10px;
+    }
+
+    .mp-field {
+      text-align: left;
+    }
+
+    .mp-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--mp-text);
+      margin-bottom: 8px;
+    }
+
+    .mp-input,
+    .mp-select {
+      width: 100%;
+      min-height: 46px;
+      background: var(--mp-option);
+      border: 1px solid var(--mp-border);
+      border-radius: 8px;
+      color: var(--mp-text);
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .mp-input:focus,
+    .mp-select:focus {
+      border-color: #2f5fa7;
+      box-shadow: 0 0 0 2px rgba(47, 95, 167, 0.25);
+    }
+
+    .mp-field-error {
+      color: #ff9a9a;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .mp-field.has-error .mp-field-error {
+      display: block;
+    }
+
+    .mp-question-title {
+      font-size: 34px;
+      line-height: 1.12;
+      color: var(--mp-text);
+      margin: 0 0 34px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .mp-options {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mp-option {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      width: 100%;
+      padding: 20px 18px;
+      border: 1.5px solid var(--mp-border);
+      border-radius: 9px;
+      background: var(--mp-option);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      color: var(--mp-text);
+      min-height: 60px;
+    }
+
+    .mp-option:hover {
+      border-color: #2f5fa7;
+      background: #111827;
+    }
+
+    .mp-option.selected {
+      border-color: #2f5fa7;
+      background: linear-gradient(135deg, rgba(8, 31, 92, 0.76), rgba(23, 56, 98, 0.45));
+      box-shadow: 0 0 0 1px rgba(47, 95, 167, 0.22);
+    }
+
+    .mp-number {
+      flex: 0 0 25px;
+      height: 25px;
+      width: 25px;
+      border-radius: 5px;
+      border: 1px solid #4b5563;
+      color: var(--mp-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .mp-option.selected .mp-number {
+      border-color: var(--mp-accent);
+      background: var(--mp-blue);
+      color: #ffffff;
+    }
+
+    .mp-option-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mp-option-title {
+      color: var(--mp-text);
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .mp-option-desc {
+      display: none;
+    }
+
+    .mp-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 42px;
+      flex-wrap: wrap;
+    }
+
+    .mp-actions-center,
+    .mp-result-actions-top {
+      justify-content: center;
+    }
+
+    .mp-result-actions-top {
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .mp-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      min-height: 44px;
+      min-width: 140px;
+    }
+
+    .mp-btn-primary,
+    .mp-btn-download {
+      background: var(--mp-blue-2);
+      color: #ffffff;
+      border: 1px solid #31517c;
+    }
+
+    .mp-btn-primary:hover,
+    .mp-btn-download:hover {
+      background: var(--mp-blue);
+      transform: translateY(-1px);
+    }
+
+    .mp-btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .mp-btn-secondary {
+      background: #2a2d31;
+      color: var(--mp-text);
+      border: 1px solid #374151;
+    }
+
+    .mp-btn-secondary:hover {
+      background: #343840;
+    }
+
+    .mp-result-hero {
+      text-align: center;
+      padding-top: 4px;
+      margin-bottom: 34px;
+    }
+
+    .mp-result-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mp-result-icon {
+      width: 98px;
+      height: 98px;
+      border-radius: 999px;
+      border: 2px solid #3d414b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mp-accent);
+      font-size: 42px;
+      font-weight: 950;
+      letter-spacing: 0.5px;
+      background: #20232b;
+    }
+
+    .mp-result-icon.mp-mix-icon {
+      font-size: 26px;
+    }
+
+    .mp-result-title-wrap {
+      text-align: left;
+    }
+
+    .mp-result-label {
+      color: var(--mp-text);
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .mp-result-profile {
+      color: var(--mp-accent);
+      font-size: 32px;
+      line-height: 1.12;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .mp-result-description {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--mp-text);
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .mp-section-box {
+      background: var(--mp-option);
+      border: 1px solid var(--mp-border-soft);
+      border-radius: 13px;
+      padding: 28px 26px;
+      margin-top: 26px;
+    }
+
+    .mp-section-title {
+      text-align: center;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 900;
+      margin: 0 0 24px;
+      color: var(--mp-text);
+    }
+
+    .mp-pie-area {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 34px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mp-pie-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #mp-pie-chart {
+      width: 260px;
+      height: 260px;
+      max-width: 100%;
+      display: block;
+    }
+
+    .mp-legend {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mp-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #111827;
+      border: 1px solid var(--mp-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .mp-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mp-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      flex: 0 0 14px;
+    }
+
+    .mp-legend-name {
+      color: var(--mp-text);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .mp-legend-name.mp-is-primary {
+      color: #ffffff;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .mp-legend-value {
+      color: var(--mp-accent);
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .mp-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .mp-profile-block {
+      background: #111827;
+      border: 1px solid var(--mp-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .mp-profile-block h5,
+    .mp-recommendation-box h5 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--mp-accent);
+      font-weight: 900;
+    }
+
+    .mp-profile-block p {
+      margin: 0 0 12px;
+      color: var(--mp-muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .mp-profile-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mp-insight-list {
+      margin: 0;
+      padding-left: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mp-insight-list li {
+      color: var(--mp-muted);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-left: 4px;
+    }
+
+    .mp-insight-list li::marker {
+      color: var(--mp-accent);
+      font-weight: 900;
+    }
+
+    .mp-recommendation-box {
+      background: #111827;
+      border: 1px solid var(--mp-border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .mp-recommendation-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .mp-recommendation-list {
+      margin: 0;
+      padding-left: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .mp-recommendation-list li {
+      color: var(--mp-muted);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-left: 4px;
+    }
+
+    .mp-recommendation-list li::marker {
+      color: var(--mp-accent);
+      font-weight: 900;
+    }
+
+    .mp-note {
+      background: transparent;
+      border: 1px solid var(--mp-border);
+      color: var(--mp-muted);
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 760px) {
+      #money-personality-app {
+        padding: 26px 10px 50px;
+      }
+
+      .mp-topbar {
+        margin-bottom: 28px;
+      }
+
+      .mp-logo {
+        max-width: 190px;
+        margin: 0 auto;
+      }
+
+      .mp-body {
+        padding: 34px 20px 32px;
+      }
+
+      .mp-title,
+      .mp-question-title {
+        font-size: 26px;
+      }
+
+      .mp-subtitle {
+        font-size: 15px;
+      }
+
+      .mp-data-grid,
+      .mp-pie-area {
+        grid-template-columns: 1fr;
+      }
+
+      #mp-pie-chart {
+        width: 230px;
+        height: 230px;
+      }
+
+      .mp-option {
+        gap: 14px;
+        padding: 16px 14px;
+      }
+
+      .mp-option-title,
+      .mp-option-desc {
+        font-size: 14px;
+      }
+
+      .mp-actions {
+        flex-direction: column;
+      }
+
+      .mp-btn {
+        width: 100%;
+      }
+
+      .mp-result-main {
+        flex-direction: column;
+      }
+
+      .mp-result-title-wrap {
+        text-align: center;
+      }
+
+      .mp-result-label,
+      .mp-result-profile {
+        font-size: 27px;
+      }
+    }
+  </style>
+
+  <style id="mp-map-standard-v1">
+    /* ======================================================
+       MAP TEST STANDARD v1 — PERSONALIDAD DEL DINERO
+       FASE 1: interfaz web únicamente.
+       No modifica preguntas, perfiles, empates ni PDF.
+    ====================================================== */
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: clip !important;
+    }
+
+    /* Contenedores del bloque Personalidad del Dinero en GHL. */
+    #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #money-personality-app) {
+      padding: 0;
+    }
+
+    #preview-container :is(.c-section, .c-row, .c-column):has(.custom-code-container > #money-personality-app) > .inner {
+      width: 100%;
+      max-width: none;
+    }
+
+    #money-personality-app {
+      --mp-map-navy: #173862;
+      --mp-map-ivory: var(--map-identidad-fondo);
+      --mp-map-ivory-border: var(--map-identidad-borde);
+      --mp-map-navy-dark: #0e2746;
+      --mp-map-cta: #4ca8eb;
+      --mp-map-cta-hover: #3d95d2;
+      --mp-map-cream: #f4f0ed;
+      --mp-map-white: #ffffff;
+      --mp-map-ink: #102039;
+      --mp-map-text: #334155;
+      --mp-map-muted: #687386;
+      --mp-map-light-border: rgba(23,56,98,.14);
+      --mp-map-dark-border: rgba(112,178,228,.18);
+
+      width: 100vw;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0 0 0 calc(50% - 50vw);
+      padding: 0;
+      overflow-x: clip;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    body > #money-personality-app,
+    #preview-container .custom-code-container > #money-personality-app {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    #money-personality-app[data-theme="light"] {
+      --mp-page-a: #ffffff;
+      --mp-page-b: #f4f0ed;
+      --mp-surface: #ffffff;
+      --mp-option-bg: #ffffff;
+      --mp-heading: #102039;
+      --mp-copy: #334155;
+      --mp-soft: #687386;
+      --mp-line: var(--mp-map-light-border);
+      --mp-option-hover: #f7fafc;
+      --mp-option-selected: #eef6fb;
+      --mp-field-bg: #ffffff;
+      --mp-track: #e7edf3;
+      --mp-secondary-bg: #ffffff;
+      --mp-secondary-text: #173862;
+      --mp-result-icon-bg: #eef6fb;
+      --mp-block-bg: #ffffff;
+      background: var(--mp-page-a);
+      color: var(--mp-copy);
+    }
+
+    #money-personality-app[data-theme="dark"] {
+      --mp-page-a: #06101d;
+      --mp-page-b: #0d2032;
+      --mp-surface: #0d2032;
+      --mp-option-bg: #091625;
+      --mp-heading: #f7fbff;
+      --mp-copy: #d7e2ed;
+      --mp-soft: #a9bbcb;
+      --mp-line: var(--mp-map-dark-border);
+      --mp-option-hover: #10243a;
+      --mp-option-selected: rgba(76,168,235,.11);
+      --mp-field-bg: #081524;
+      --mp-track: #183047;
+      --mp-secondary-bg: #10243a;
+      --mp-secondary-text: #f7fbff;
+      --mp-result-icon-bg: #10243a;
+      --mp-block-bg: #10243a;
+      background: var(--mp-page-a);
+      color: var(--mp-copy);
+    }
+
+    #money-personality-app * {
+      box-sizing: border-box;
+    }
+
+    #money-personality-app .mp-map-container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    #money-personality-app .mp-map-header {
+      position: sticky;
+      z-index: 1000;
+      top: 0;
+      width: 100%;
+      background: var(--mp-map-ivory);
+      border-bottom: 1px solid var(--mp-map-ivory-border);
+    }
+
+    #money-personality-app .mp-map-header-inner {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      min-height: 96px;
+      gap: 32px;
+    }
+
+    #money-personality-app .mp-map-logo {
+      display: block;
+      width: 106px;
+    }
+
+    #money-personality-app .mp-map-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #money-personality-app .mp-map-header-title {
+      display: grid;
+      justify-items: center;
+      line-height: 1.15;
+    }
+
+    #money-personality-app .mp-map-header-title strong {
+      color: var(--mp-map-navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    #money-personality-app .mp-map-header-title span {
+      margin-top: 5px;
+      color: var(--mp-map-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #money-personality-app .mp-map-header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    #money-personality-app .mp-map-btn,
+    #money-personality-app .mp-map-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    #money-personality-app .mp-map-header-cta {
+      min-height: 54px;
+      padding: 14px 25px;
+      border: 1px solid var(--mp-map-cta);
+      border-radius: 8px;
+      background: var(--mp-map-cta);
+      color: #06101d;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    #money-personality-app .mp-map-header-cta:hover {
+      background: var(--mp-map-cta-hover);
+      border-color: var(--mp-map-cta-hover);
+    }
+
+    #money-personality-app .mp-map-theme {
+      min-height: 32px;
+      gap: 3px;
+      padding: 5px 9px;
+      border: 1px solid var(--mp-map-ivory-border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--mp-map-navy);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #money-personality-app .mp-map-theme:hover {
+      background: rgba(23,56,98,.06);
+    }
+
+    /* APP */
+    #money-personality-app .mp-shell {
+      max-width: none;
+      margin: 0;
+      padding: 72px 0 84px;
+      background: var(--mp-page-a);
+    }
+
+    #money-personality-app .mp-topbar {
+      display: none !important;
+    }
+
+    #money-personality-app .mp-wrapper {
+      width: min(900px, calc(100% - 48px));
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--mp-line);
+      border-radius: 20px;
+      background: var(--mp-surface);
+      box-shadow: 0 20px 55px rgba(16,32,57,.10);
+    }
+
+    #money-personality-app[data-theme="dark"] .mp-wrapper {
+      box-shadow: 0 22px 58px rgba(0,0,0,.25);
+    }
+
+    #money-personality-app .mp-body {
+      padding: 48px 50px 44px;
+    }
+
+    /* PROGRESO */
+    #money-personality-app .mp-progress-wrap {
+      margin-bottom: 34px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--mp-line);
+    }
+
+    #money-personality-app .mp-progress-text {
+      margin-bottom: 11px;
+      color: var(--mp-heading);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    #money-personality-app #mp-progress-percent {
+      color: var(--mp-map-cta);
+    }
+
+    #money-personality-app .mp-progress-track {
+      height: 7px;
+      background: var(--mp-track);
+    }
+
+    #money-personality-app .mp-progress-bar {
+      background: var(--mp-map-cta);
+    }
+
+    /* TIPOGRAFÍA */
+    #money-personality-app .mp-title,
+    #money-personality-app .mp-question-title {
+      color: var(--mp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+
+    #money-personality-app .mp-title {
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4.5vw, 48px);
+      line-height: 1.08;
+    }
+
+    #money-personality-app .mp-question-title {
+      max-width: 760px;
+      margin: 0 auto 32px;
+      font-size: clamp(29px, 3.8vw, 40px);
+      line-height: 1.12;
+    }
+
+    #money-personality-app .mp-subtitle,
+    #money-personality-app .mp-time-note,
+    #money-personality-app .mp-result-description,
+    #money-personality-app .mp-note,
+    #money-personality-app .mp-profile-block p,
+    #money-personality-app .mp-insight-list li,
+    #money-personality-app .mp-recommendation-list li {
+      color: var(--mp-soft);
+    }
+
+    #money-personality-app .mp-subtitle {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* BIENVENIDA */
+    #money-personality-app .mp-info-box,
+    #money-personality-app .mp-section-box {
+      border: 1px solid var(--mp-line);
+      background: var(--mp-option-bg);
+    }
+
+    #money-personality-app .mp-info-box {
+      margin-top: 30px;
+      padding: 25px 27px;
+      border-radius: 14px;
+    }
+
+    #money-personality-app .mp-info-title,
+    #money-personality-app .mp-info-list li,
+    #money-personality-app .mp-field label {
+      color: var(--mp-heading);
+    }
+
+    #money-personality-app .mp-info-list li::before {
+      color: var(--mp-map-cta);
+    }
+
+    #money-personality-app .mp-input,
+    #money-personality-app .mp-select {
+      min-height: 50px;
+      border: 1px solid var(--mp-line);
+      border-radius: 10px;
+      background: var(--mp-field-bg);
+      color: var(--mp-heading);
+    }
+
+    #money-personality-app .mp-input:focus,
+    #money-personality-app .mp-select:focus {
+      border-color: var(--mp-map-cta);
+      box-shadow: 0 0 0 3px rgba(76,168,235,.13);
+    }
+
+    /* OPCIONES */
+    #money-personality-app .mp-options {
+      gap: 13px;
+    }
+
+    #money-personality-app .mp-option {
+      min-height: 68px;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--mp-line);
+      border-radius: 12px;
+      background: var(--mp-option-bg);
+      color: var(--mp-heading);
+      box-shadow: none;
+    }
+
+    #money-personality-app .mp-option:hover {
+      border-color: rgba(76,168,235,.65);
+      background: var(--mp-option-hover);
+      transform: translateY(-1px);
+    }
+
+    #money-personality-app .mp-option.selected {
+      border-color: var(--mp-map-cta);
+      background: var(--mp-option-selected);
+      box-shadow: 0 0 0 1px rgba(76,168,235,.15);
+    }
+
+    #money-personality-app .mp-number {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--mp-line);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--mp-soft);
+      font-size: 12px;
+    }
+
+    #money-personality-app .mp-option.selected .mp-number {
+      border-color: var(--mp-map-cta);
+      background: var(--mp-map-cta);
+      color: #06101d;
+    }
+
+    #money-personality-app .mp-option-title {
+      color: var(--mp-heading);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* BOTONES */
+    #money-personality-app .mp-btn {
+      min-height: 48px;
+      padding: 12px 21px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    #money-personality-app .mp-btn-primary,
+    #money-personality-app .mp-btn-download {
+      border: 1px solid var(--mp-map-cta);
+      background: var(--mp-map-cta);
+      color: #06101d;
+    }
+
+    #money-personality-app .mp-btn-primary:hover,
+    #money-personality-app .mp-btn-download:hover {
+      border-color: var(--mp-map-cta-hover);
+      background: var(--mp-map-cta-hover);
+      color: #06101d;
+    }
+
+    #money-personality-app .mp-btn-secondary {
+      border: 1px solid var(--mp-line);
+      background: var(--mp-secondary-bg);
+      color: var(--mp-secondary-text);
+    }
+
+    #money-personality-app .mp-btn-secondary:hover {
+      border-color: rgba(76,168,235,.45);
+      background: var(--mp-option-hover);
+    }
+
+    /* RESULTADO */
+    #money-personality-app .mp-result-hero {
+      margin-bottom: 28px;
+    }
+
+    #money-personality-app .mp-result-icon {
+      width: 82px;
+      height: 82px;
+      border: 1px solid var(--mp-line);
+      background: var(--mp-result-icon-bg);
+      color: var(--mp-map-cta);
+      font-size: 34px;
+    }
+
+    #money-personality-app .mp-result-label {
+      color: var(--mp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    #money-personality-app .mp-result-profile {
+      color: var(--mp-map-cta);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 36px;
+      font-weight: 500;
+    }
+
+    #money-personality-app .mp-section-box {
+      margin-top: 18px;
+      padding: 26px;
+      border-radius: 15px;
+    }
+
+    #money-personality-app .mp-section-title {
+      color: var(--mp-heading);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    #money-personality-app .mp-legend-item,
+    #money-personality-app .mp-profile-block,
+    #money-personality-app .mp-recommendation-box {
+      border: 1px solid var(--mp-line);
+      background: var(--mp-block-bg);
+    }
+
+    #money-personality-app .mp-legend-name {
+      color: var(--mp-heading);
+    }
+
+    #money-personality-app .mp-legend-name.mp-is-primary {
+      color: var(--mp-heading);
+    }
+
+    #money-personality-app .mp-legend-value,
+    #money-personality-app .mp-profile-block h5,
+    #money-personality-app .mp-recommendation-box h5 {
+      color: var(--mp-map-cta);
+    }
+
+    #money-personality-app .mp-note {
+      border: 1px solid var(--mp-line);
+      background: transparent;
+    }
+
+    /* FOOTER */
+    #money-personality-app .mp-map-footer {
+      padding: 10px 0 8px;
+      background: var(--mp-map-ivory);
+      color: var(--mp-map-navy);
+      border-top: 1px solid var(--mp-map-ivory-border);
+    }
+
+    #money-personality-app .mp-map-footer-main {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    #money-personality-app .mp-map-footer-logo {
+      width: 60px;
+      height: auto;
+      display: block;
+    }
+
+    #money-personality-app .mp-map-domain {
+      color: var(--mp-map-navy);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #money-personality-app .mp-map-footer-bottom {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 24px;
+      margin-top: 5px;
+      padding-top: 6px;
+      border-top: 1px solid var(--mp-map-ivory-border);
+      color: var(--mp-map-text);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    #money-personality-app .mp-map-footer-legal {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      text-align: right;
+    }
+
+    #money-personality-app .mp-map-footer-legal a {
+      color: var(--mp-map-navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #money-personality-app .mp-map-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      #money-personality-app .mp-map-container {
+        width: min(100% - 36px, 760px);
+      }
+
+      #money-personality-app .mp-map-header-inner {
+        min-height: 88px;
+        grid-template-columns: 1fr auto;
+      }
+
+      #money-personality-app .mp-map-logo {
+        width: 96px;
+      }
+
+      #money-personality-app .mp-map-header-title,
+      #money-personality-app .mp-map-header-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      #money-personality-app .mp-shell {
+        padding: 52px 0 66px;
+      }
+
+      #money-personality-app .mp-wrapper {
+        width: min(100% - 36px, 760px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #money-personality-app .mp-map-container,
+      #money-personality-app .mp-wrapper {
+        width: min(100% - 28px, 560px);
+      }
+
+      #money-personality-app .mp-map-header-inner {
+        min-height: 80px;
+        gap: 12px;
+      }
+
+      #money-personality-app .mp-map-logo {
+        width: 84px;
+      }
+
+      #money-personality-app .mp-shell {
+        padding: 38px 0 52px;
+      }
+
+      #money-personality-app .mp-body {
+        padding: 30px 20px 28px;
+      }
+
+      #money-personality-app .mp-data-grid,
+      #money-personality-app .mp-pie-area {
+        grid-template-columns: 1fr;
+      }
+
+      #money-personality-app .mp-option {
+        gap: 13px;
+        padding: 14px;
+      }
+
+      #money-personality-app .mp-actions {
+        flex-direction: column-reverse;
+      }
+
+      #money-personality-app .mp-actions.mp-actions-center,
+      #money-personality-app .mp-result-actions-top {
+        flex-direction: column;
+      }
+
+      #money-personality-app .mp-btn {
+        width: 100%;
+      }
+
+      #money-personality-app .mp-result-main {
+        flex-direction: column;
+      }
+
+      #money-personality-app .mp-result-title-wrap {
+        text-align: center;
+      }
+
+      #money-personality-app .mp-map-footer-bottom {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      #money-personality-app .mp-map-footer-legal {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        text-align: left;
+      }
+    }
+  </style>
+
+
+
+  <header class="mp-map-header">
+    <div class="mp-map-container mp-map-header-inner">
+      <a class="mp-map-logo" href="../inicio/" aria-label="MAP Financial Advisors">
+        <img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+      </a>
+
+      <div class="mp-map-header-title">
+        <strong>Personalidad del Dinero</strong>
+        <span>Test de autoconocimiento financiero</span>
+      </div>
+
+      <div class="mp-map-header-controls">
+        <a
+          class="mp-map-btn mp-map-header-cta"
+          href="../agenda/"
+          rel="noopener"
+        >
+          Agendar asesoría
+        </a>
+
+        <button
+          type="button"
+          class="mp-map-theme"
+          id="mp-map-theme"
+          aria-label="Cambiar a modo claro"
+        >
+          <span id="mp-map-theme-icon" aria-hidden="true">☀</span>
+          <span id="mp-map-theme-text">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mp-shell">
+    <div class="mp-topbar">
+      <img
+        class="mp-logo"
+        src="https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png"
+        alt="MAP Financial Advisors"
+      >
+    </div>
+
+    <div class="mp-wrapper">
+      <div class="mp-body">
+        <div class="mp-progress-wrap" id="mp-progress-wrap">
+          <div class="mp-progress-text">
+            <span id="mp-step-text">Pregunta 1 de 10</span>
+            <span id="mp-progress-percent">10%</span>
+          </div>
+          <div class="mp-progress-track">
+            <div class="mp-progress-bar" id="mp-progress-bar"></div>
+          </div>
+        </div>
+
+        <div id="mp-screen"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mp-map-footer">
+    <div class="mp-map-container">
+      <div class="mp-map-footer-main">
+        <a href="../inicio/" aria-label="MAP Financial Advisors">
+          <img
+            class="mp-map-footer-logo"
+            src="../assets/map-logo-web.webp"
+            alt="MAP Financial Advisors"
+            width="600"
+            height="453"
+          >
+        </a>
+        <a class="mp-map-domain" href="../inicio/">
+          mapfinancialadvisors.com
+        </a>
+      </div>
+
+      <div class="mp-map-footer-bottom">
+        <span>© <span id="mp-map-year"></span> MAP Financial Advisors.</span>
+        <span class="mp-map-footer-legal">
+          <span>Herramienta de autoconocimiento financiero. No sustituye una asesoría patrimonial personalizada.</span>
+          <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+(function () {
+  const LOGO_URL = "https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png";
+  const CALENDAR_URL = "../agenda/";
+  const GHL_WEBHOOK_URL = "";
+
+  const clientData = {
+    clientName: "",
+    advisorName: ""
+  };
+
+  const profiles = {
+    G: {
+      key: "G",
+      name: "Gastador",
+      icon: "G",
+      shortDescription: "Disfrutas el dinero, te gusta vivir experiencias y muchas veces compras desde la emoción. Tu reto es convertir esa energía en decisiones más intencionales.",
+      actions: [
+        "Define un monto mensual específico para disfrute y evita sobrepasarlo.",
+        "Automatiza ahorro o inversión antes de usar dinero en gustos personales.",
+        "Antes de compras impulsivas, espera al menos 24 horas para decidir.",
+        "Identifica si estás comprando por deseo real o para aliviar una emoción del momento."
+      ]
+    },
+    E: {
+      key: "E",
+      name: "Evasor",
+      icon: "E",
+      shortDescription: "Tiendes a evitar conversaciones, decisiones o revisiones financieras. Tu reto no es saberlo todo, sino mirar tus números con calma y constancia.",
+      actions: [
+        "Agenda una revisión financiera semanal corta, aunque sea de 15 a 20 minutos.",
+        "Simplifica tus cuentas y categorías para que revisar tu dinero no se sienta abrumador.",
+        "Empieza por ordenar una sola área: ingresos, gastos, deudas o ahorros.",
+        "Convierte la revisión financiera en una rutina, no en una actividad que haces solo cuando hay crisis."
+      ]
+    },
+    M: {
+      key: "M",
+      name: "Monje",
+      icon: "M",
+      shortDescription: "Puedes asociar el dinero con conexión, propósito, familia o impacto emocional. Tu reto es cuidar tus vínculos sin dejar tus propias metas financieras en segundo plano.",
+      actions: [
+        "Redefine el dinero como una herramienta que puede apoyar tus valores, tus relaciones y tu propósito.",
+        "Asigna una parte de tus ingresos a generosidad o experiencias compartidas, pero con un límite claro.",
+        "Permítete crecer financieramente sin asociar prosperidad con culpa.",
+        "Observa qué decisiones tomas por conexión genuina y cuáles tomas por miedo a decepcionar a otros."
+      ]
+    },
+    A: {
+      key: "A",
+      name: "Ahorrador",
+      icon: "A",
+      shortDescription: "Te gusta tener control, seguridad y planificación. Tu reto es no convertir la prudencia en rigidez ni postergar siempre el disfrute.",
+      actions: [
+        "Incluye disfrute planificado dentro de tu presupuesto para no vivir solo en modo protección.",
+        "Evalúa si tu ahorro responde a una meta clara o a miedo a perder control.",
+        "Considera poner parte de tu dinero a trabajar en inversiones acordes a tu perfil.",
+        "Practica tomar decisiones financieras sanas sin esperar tener certeza absoluta."
+      ]
+    }
+  };
+
+  const questions = [
+    {
+      id: "q1",
+      title: "Cuando recibes dinero extra, ¿qué haces primero?",
+      options: [
+        {
+          label: "Lo guardo o lo asigno a una meta",
+          description: "Prefiero sentir seguridad antes de decidir",
+          type: "A",
+          strength: "Cuando recibes dinero extra, tiendes a buscar seguridad y dirección antes de usarlo.",
+          weakness: "En ese mismo patrón, podrías postergar demasiado el disfrute o sentir tensión si el dinero no queda inmediatamente protegido."
+        },
+        {
+          label: "Lo dejo quieto porque no sé bien qué hacer",
+          description: "Prefiero pensarlo después",
+          type: "E",
+          strength: "Ante dinero inesperado, puedes evitar decisiones apresuradas y darte espacio antes de actuar.",
+          weakness: "Si ese espacio se vuelve postergación, podrías dejar pasar oportunidades o mantener el dinero sin una intención clara."
+        },
+        {
+          label: "Pienso en hacer o comprar algo lindo para / con amigos o familia",
+          description: "Para mí el dinero también puede fortalecer vínculos importantes",
+          type: "M",
+          strength: "Consideras que el dinero puede servir para crear momentos significativos con personas importantes para ti.",
+          weakness: "En algunos contextos podrías priorizar el bienestar de otros o la conexión emocional antes que tus propias metas financieras."
+        },
+        {
+          label: "Me doy un gusto o compro algo que quería",
+          description: "Siento que también merezco disfrutarlo",
+          type: "G",
+          strength: "Reconoces que el dinero también puede disfrutarse y convertirse en experiencias valiosas.",
+          weakness: "Cuando la emoción del momento pesa demasiado, podrías usar dinero extra sin integrarlo a una meta más amplia."
+        }
+      ]
+    },
+    {
+      id: "q2",
+      title: "¿Qué frase describe mejor tu relación con el presupuesto?",
+      options: [
+        {
+          label: "Me gusta saber exactamente a dónde va mi dinero",
+          description: "El control me da tranquilidad",
+          type: "A",
+          strength: "La claridad y el orden financiero pueden darte tranquilidad para tomar mejores decisiones.",
+          weakness: "Si la necesidad de control aumenta demasiado, podrías sentir frustración cuando un gasto no encaja perfectamente en el plan."
+        },
+        {
+          label: "Me cuesta sentarme a revisarlo",
+          description: "Sé que debería hacerlo, pero lo pospongo",
+          type: "E",
+          strength: "No sueles vivir obsesionado con los números, lo que puede darte flexibilidad mental.",
+          weakness: "Cuando evitas revisar tu presupuesto, puedes perder claridad sobre fugas de dinero o compromisos pendientes."
+        },
+        {
+          label: "No quiero vivir obsesionado con números",
+          description: "La vida no debería girar alrededor del dinero",
+          type: "M",
+          strength: "Puedes mantener perspectiva y recordar que el dinero no debe ocupar todo el centro de tu vida.",
+          weakness: "Si rechazas demasiado la estructura financiera, podrías descuidar herramientas que también protegen tu paz y tus relaciones."
+        },
+        {
+          label: "Lo intento, pero siempre aparecen gastos atractivos",
+          description: "Me cuesta decir que no a lo que disfruto",
+          type: "G",
+          strength: "Tienes sensibilidad para detectar oportunidades de disfrute y experiencias que aportan energía a tu vida.",
+          weakness: "En momentos de tentación, podrías mover límites financieros que tú mismo habías definido."
+        }
+      ]
+    },
+    {
+      id: "q3",
+      title: "Cuando tienes que tomar una decisión financiera importante, ¿qué tiendes a hacer?",
+      options: [
+        {
+          label: "La evito hasta que sea urgente",
+          description: "Me abruma tener que decidir",
+          type: "E",
+          strength: "Puedes reconocer cuando una decisión financiera te pesa emocionalmente, lo cual es una señal útil para pedir apoyo o simplificarla.",
+          weakness: "Si esperas hasta que sea urgente, podrías decidir con más presión y menos claridad."
+        },
+        {
+          label: "Busco que sea lo que mejor se adapta con amigos y familiares para poder mantener la conexión que tenemos y las conexiones de personas involucradas en esta decisión",
+          description: "Me importa cuidar los vínculos y a las personas afectadas",
+          type: "M",
+          strength: "Al decidir, tomas en cuenta el impacto humano y relacional de tus decisiones financieras.",
+          weakness: "En ciertas decisiones, podrías cargar con demasiadas expectativas externas y dejar en segundo plano tu propia estabilidad."
+        },
+        {
+          label: "Analizo riesgos, números y escenarios",
+          description: "Prefiero decidir con seguridad",
+          type: "A",
+          strength: "Tu análisis puede ayudarte a reducir riesgos y tomar decisiones financieras con mayor fundamento.",
+          weakness: "Si buscas demasiada certeza, podrías retrasar decisiones que necesitan avance aunque no exista garantía absoluta."
+        },
+        {
+          label: "Decido rápido si me emociona o me conviene ahora",
+          description: "Confío bastante en el impulso",
+          type: "G",
+          strength: "Tienes capacidad para actuar con rapidez cuando detectas una oportunidad o algo que te entusiasma.",
+          weakness: "Si la velocidad domina la decisión, podrías no revisar consecuencias que aparecerán después."
+        }
+      ]
+    },
+    {
+      id: "q4",
+      title: "¿Qué emoción aparece más cuando hablas de dinero?",
+      options: [
+        {
+          label: "Incomodidad",
+          description: "Preferiría hablar de otra cosa",
+          type: "E",
+          strength: "Reconocer incomodidad puede ser el primer paso para construir una relación más tranquila con el dinero.",
+          weakness: "Si la incomodidad te lleva a evitar conversaciones, podrías dejar decisiones importantes sin atender."
+        },
+        {
+          label: "Responsabilidad",
+          description: "Siento que debo administrarlo bien",
+          type: "A",
+          strength: "Tu sentido de responsabilidad puede ayudarte a cuidar recursos y compromisos financieros.",
+          weakness: "Si esa responsabilidad se vuelve carga, podrías vivir el dinero con exceso de presión o poca libertad."
+        },
+        {
+          label: "Conflicto interno",
+          description: "A veces lo asocio con ambición o culpa",
+          type: "M",
+          strength: "Tienes sensibilidad para cuestionar el uso del dinero y alinearlo con lo que consideras correcto.",
+          weakness: "Si aparece culpa con frecuencia, podrías limitar tu crecimiento financiero aunque tus intenciones sean sanas."
+        },
+        {
+          label: "Entusiasmo",
+          description: "Me gusta pensar en lo que puedo hacer con él",
+          type: "G",
+          strength: "El dinero puede activar en ti creatividad, movimiento y visión de posibilidades.",
+          weakness: "Cuando el entusiasmo sube mucho, podrías enfocarte más en lo inmediato que en el impacto futuro."
+        }
+      ]
+    },
+    {
+      id: "q5",
+      title: "Si estás bajo estrés, ¿qué comportamiento financiero es más probable?",
+      options: [
+        {
+          label: "Me cierro y no reviso mis números",
+          description: "Prefiero no enfrentar la situación",
+          type: "E",
+          strength: "Cuando hay estrés, tu sistema busca protegerse de la saturación emocional.",
+          weakness: "Si te cierras por mucho tiempo, el desorden financiero puede crecer y volverse más difícil de resolver."
+        },
+        {
+          label: "Ahorro más o reduzco gastos",
+          description: "Busco recuperar control",
+          type: "A",
+          strength: "Bajo presión, puedes activar disciplina y tomar medidas concretas para recuperar estabilidad.",
+          weakness: "Si reduces desde el miedo, podrías volverte demasiado restrictivo y afectar bienestar o decisiones necesarias."
+        },
+        {
+          label: "Me cuestiono si estoy dándole demasiada importancia al dinero",
+          description: "Me incomoda que ocupe tanto espacio mental",
+          type: "M",
+          strength: "Puedes observar cuándo el dinero empieza a ocupar demasiado espacio emocional o mental.",
+          weakness: "Si minimizas el tema para sentir alivio, podrías evitar decisiones financieras que sí necesitan atención."
+        },
+        {
+          label: "Compro algo o salgo para sentirme mejor",
+          description: "Busco alivio rápido",
+          type: "G",
+          strength: "Identificas que el dinero puede ayudarte a crear alivio, disfrute o cambio de estado emocional.",
+          weakness: "Si el gasto se vuelve una vía frecuente para regular emociones, puede afectar metas o generar culpa posterior."
+        }
+      ]
+    },
+    {
+      id: "q6",
+      title: "¿Qué te cuesta más en tu vida financiera?",
+      options: [
+        {
+          label: "Revisar cuentas, deudas o pendientes",
+          description: "Me cuesta empezar",
+          type: "E",
+          strength: "Identificar que te cuesta empezar permite diseñar sistemas simples y menos abrumadores.",
+          weakness: "Si no das el primer paso, las cuentas, deudas o pendientes pueden ocupar más energía mental de la necesaria."
+        },
+        {
+          label: "Gastar sin culpa en mí",
+          description: "Aunque pueda hacerlo, me cuesta soltar",
+          type: "A",
+          strength: "Tu prudencia puede evitar gastos innecesarios y proteger tus metas futuras.",
+          weakness: "Si la culpa aparece incluso cuando el gasto está planificado, podrías limitar disfrute sano o autocuidado."
+        },
+        {
+          label: "Aceptar que querer prosperar también es válido",
+          description: "A veces siento conflicto con la abundancia",
+          type: "M",
+          strength: "Tu deseo de prosperar con sentido puede ayudarte a buscar una relación más consciente con el dinero.",
+          weakness: "Si asocias prosperidad con conflicto, podrías frenar oportunidades que también podrían beneficiar a otros."
+        },
+        {
+          label: "Mantener límites cuando algo me gusta",
+          description: "Me cuesta frenar el impulso",
+          type: "G",
+          strength: "Tu capacidad de entusiasmarte puede ayudarte a vivir experiencias con intensidad y presencia.",
+          weakness: "Cuando algo te gusta mucho, podrías necesitar límites más claros para no afectar tu planificación."
+        }
+      ]
+    },
+    {
+      id: "q7",
+      title: "¿Cuál de las siguientes frases describe mejor tus creencias con respecto al dinero?",
+      options: [
+        {
+          label: "Viene fácil, se va fácil",
+          description: "El dinero circula y se disfruta",
+          type: "G",
+          strength: "Puedes ver el dinero como algo dinámico, útil para moverte, crear y disfrutar.",
+          weakness: "Si el dinero se percibe como demasiado pasajero, podrías no darle suficiente estructura para construir estabilidad."
+        },
+        {
+          label: "Guardar para un día lluvioso",
+          description: "La seguridad financiera es prioridad",
+          type: "A",
+          strength: "Tienes una orientación natural hacia la previsión y la protección ante imprevistos.",
+          weakness: "Si la preparación se basa demasiado en miedo, podrías vivir esperando problemas incluso cuando hay espacio para avanzar."
+        },
+        {
+          label: "La riqueza corrompe a las personas",
+          description: "El dinero puede alejarte de lo importante",
+          type: "M",
+          strength: "Tienes una brújula ética que busca evitar que el dinero desplace lo verdaderamente importante.",
+          weakness: "Si ves la riqueza principalmente como amenaza, podrías resistir crecimiento financiero que podría usarse con propósito."
+        },
+        {
+          label: "Administrar el dinero es abrumador",
+          description: "Se siente demasiado complicado",
+          type: "E",
+          strength: "Puedes reconocer cuándo necesitas simplificar el sistema financiero para hacerlo manejable.",
+          weakness: "Si lo percibes como demasiado complicado, podrías alejarte justo de las herramientas que te darían más calma."
+        }
+      ]
+    },
+    {
+      id: "q8",
+      title: "Si de repente recibes una suma muy grande de dinero, ¿qué harías?",
+      options: [
+        {
+          label: "Donaría una parte importante a una buena causa",
+          description: "Quiero que tenga propósito",
+          type: "M",
+          strength: "Te importa que el dinero tenga impacto y pueda beneficiar algo más grande que tú.",
+          weakness: "Si das demasiado rápido o sin estructura, podrías descuidar protección, impuestos, metas o necesidades propias."
+        },
+        {
+          label: "No haría nada aún",
+          description: "Me sentaría en ella hasta saber qué hacer",
+          type: "E",
+          strength: "Puedes evitar decisiones impulsivas cuando recibes una cantidad importante.",
+          weakness: "Si la pausa se vuelve indefinida, el dinero podría quedar sin estrategia o perder oportunidades de crecimiento."
+        },
+        {
+          label: "La pondría en el banco o en inversiones de bajo riesgo",
+          description: "Primero protegería el capital",
+          type: "A",
+          strength: "Tu primera reacción puede ser proteger el capital y evitar movimientos innecesariamente riesgosos.",
+          weakness: "Si solo priorizas protección, podrías limitar oportunidades de crecimiento o impacto planificado."
+        },
+        {
+          label: "Haría un viaje o una experiencia memorable",
+          description: "También se vale disfrutar",
+          type: "G",
+          strength: "Reconoces que una oportunidad financiera también puede traducirse en recuerdos y experiencias valiosas.",
+          weakness: "Si decides desde la emoción inicial, podrías usar una suma importante antes de diseñar una estrategia completa."
+        }
+      ]
+    },
+    {
+      id: "q9",
+      title: "Cuando sientes presión financiera, ¿qué reacción aparece primero?",
+      options: [
+        {
+          label: "Intento controlar todo y reducir gastos de inmediato",
+          description: "Me da seguridad sentir que tengo el control",
+          type: "A",
+          strength: "Ante presión financiera, puedes reaccionar con acción concreta y deseo de recuperar orden.",
+          weakness: "Si intentas controlarlo todo, podrías generar rigidez, ansiedad o decisiones demasiado defensivas."
+        },
+        {
+          label: "Evito revisar números porque me genera ansiedad",
+          description: "Prefiero no enfrentar la presión en ese momento",
+          type: "E",
+          strength: "Puedes notar cuándo los números activan ansiedad y cuándo necesitas un proceso más amable para revisarlos.",
+          weakness: "Si la ansiedad conduce a evitar, podrías perder visibilidad justo cuando más necesitas claridad."
+        },
+        {
+          label: "Me pregunto si estoy siendo egoísta por pensar tanto en dinero",
+          description: "Me cuesta separar dinero, culpa y propósito",
+          type: "M",
+          strength: "Tienes sensibilidad para no convertir el dinero en una prioridad desconectada de tus valores.",
+          weakness: "Si aparece culpa por atender tus finanzas, podrías abandonar decisiones que también protegen a quienes amas."
+        },
+        {
+          label: "Busco comprar, salir o darme algo para sentir alivio",
+          description: "El gasto puede sentirse como escape emocional",
+          type: "G",
+          strength: "Tienes facilidad para identificar caminos rápidos de alivio y recuperación emocional.",
+          weakness: "Si el alivio depende demasiado del gasto, podrías crear presión financiera adicional después."
+        }
+      ]
+    },
+    {
+      id: "q10",
+      title: "¿Cuál frase se parece más a tu comportamiento automático con el dinero?",
+      options: [
+        {
+          label: "Si no lo miro ahora, tal vez después lo resuelvo",
+          description: "Postergar me da alivio temporal",
+          type: "E",
+          strength: "Puedes reconocer que postergar a veces funciona como una estrategia temporal para bajar presión.",
+          weakness: "Si esa estrategia se repite, los pendientes pueden crecer y sentirse más pesados con el tiempo."
+        },
+        {
+          label: "Debo guardar todo lo posible por si algo pasa",
+          description: "La seguridad pesa mucho en mis decisiones",
+          type: "A",
+          strength: "Tu orientación a guardar puede ayudarte a prepararte para imprevistos y proteger estabilidad.",
+          weakness: "Si la seguridad domina todas las decisiones, podrías vivir con escasez emocional incluso teniendo recursos."
+        },
+        {
+          label: "No quiero que el dinero me vuelva una persona ambiciosa",
+          description: "La prosperidad puede generarme conflicto interno",
+          type: "M",
+          strength: "Quieres que tu crecimiento financiero conserve humildad, conexión y propósito.",
+          weakness: "Si confundes ambición con falta de valores, podrías limitar metas legítimas que podrían mejorar tu vida y tu impacto."
+        },
+        {
+          label: "Me lo merezco; después veo cómo lo acomodo",
+          description: "Primero busco disfrutar y luego ajustar",
+          type: "G",
+          strength: "Tienes permiso interno para disfrutar y reconocer tu esfuerzo.",
+          weakness: "Si ajustas después con frecuencia, podrías crear desorden o estrés que pudo prevenirse con límites previos."
+        }
+      ]
+    }
+  ];
+
+  let currentStep = 0;
+  let answers = {};
+  let latestResult = null;
+
+  const screen = document.getElementById("mp-screen");
+  const progressWrap = document.getElementById("mp-progress-wrap");
+  const progressBar = document.getElementById("mp-progress-bar");
+  const stepText = document.getElementById("mp-step-text");
+  const progressPercent = document.getElementById("mp-progress-percent");
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatPercent(value, total) {
+    return String(Math.round((value / total) * 100));
+  }
+
+  function getPercent(value) {
+    return formatPercent(value, questions.length);
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString("es-CR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function scrollToAppTop() {
+    const app = document.getElementById("money-personality-app");
+    if (!app) return;
+
+    setTimeout(function () {
+      app.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 80);
+  }
+
+  function updateProgress() {
+    if (currentStep >= 1 && currentStep <= questions.length) {
+      progressWrap.style.display = "block";
+
+      /* El progreso representa únicamente preguntas ya contestadas,
+         sin incluir la pregunta que se está mostrando. */
+      const completedQuestions = Math.max(0, currentStep - 1);
+      const percent = Math.round((completedQuestions / questions.length) * 100);
+
+      stepText.textContent = "Pregunta " + currentStep + " de " + questions.length;
+      progressPercent.textContent = percent + "%";
+      progressBar.style.width = percent + "%";
+    } else if (currentStep > questions.length) {
+      progressWrap.style.display = "block";
+      stepText.textContent = "Evaluación completada";
+      progressPercent.textContent = "100%";
+      progressBar.style.width = "100%";
+    } else {
+      progressWrap.style.display = "none";
+    }
+  }
+
+  function getProfileNames(keys) {
+    const names = keys.map(function (key) {
+      return profiles[key].name;
+    });
+
+    if (names.length === 0) return "";
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + " y " + names[1];
+
+    return names.slice(0, -1).join(", ") + " y " + names[names.length - 1];
+  }
+
+  function getVisibleProfileKeys(scoreData) {
+    return scoreData.activeKeys;
+  }
+
+  function getPieColors() {
+    return {
+      G: "#4F8FD8",
+      E: "#2F6EA8",
+      M: "#0B1F3A",
+      A: "#0F4C81"
+    };
+  }
+
+  function uniqueList(items) {
+    const seen = {};
+    const output = [];
+
+    items.forEach(function (item) {
+      const normalized = String(item || "").trim().toLowerCase();
+      if (!normalized || seen[normalized]) return;
+      seen[normalized] = true;
+      output.push(item);
+    });
+
+    return output;
+  }
+
+  function getPersonalizedInsights() {
+    const strengths = [];
+    const weaknesses = [];
+
+    questions.forEach(function (question) {
+      const answer = answers[question.id];
+
+      if (answer) {
+        strengths.push(answer.strength);
+        weaknesses.push(answer.weakness);
+      }
+    });
+
+    return {
+      strengths: uniqueList(strengths).slice(0, 10),
+      weaknesses: uniqueList(weaknesses).slice(0, 10)
+    };
+  }
+
+  function getScoreData() {
+    const profileKeys = Object.keys(profiles);
+    const scores = { G: 0, E: 0, M: 0, A: 0 };
+
+    Object.keys(answers).forEach(function (key) {
+      const type = answers[key].type;
+      if (scores[type] !== undefined) {
+        scores[type] += 1;
+      }
+    });
+
+    const activeKeys = profileKeys
+      .filter(function (key) {
+        return scores[key] > 0;
+      })
+      .sort(function (a, b) {
+        return scores[b] - scores[a];
+      });
+
+    const maxScore = activeKeys.length
+      ? Math.max.apply(null, activeKeys.map(function (key) { return scores[key]; }))
+      : 0;
+
+    const primaryKeys = profileKeys.filter(function (key) {
+      return scores[key] === maxScore && scores[key] > 0;
+    });
+
+    const remainingKeys = profileKeys.filter(function (key) {
+      return scores[key] > 0 && !primaryKeys.includes(key);
+    });
+
+    const secondaryScore = remainingKeys.length
+      ? Math.max.apply(null, remainingKeys.map(function (key) { return scores[key]; }))
+      : 0;
+
+    const secondaryKeys = remainingKeys.filter(function (key) {
+      return scores[key] === secondaryScore && secondaryScore > 0;
+    });
+
+    return {
+      scores: scores,
+      activeKeys: activeKeys,
+      primaryKeys: primaryKeys,
+      primaryKey: primaryKeys[0] || null,
+      primaryScore: maxScore,
+      secondaryKeys: secondaryKeys,
+      secondaryKey: secondaryKeys[0] || null,
+      secondaryScore: secondaryScore,
+      hasPrimaryTie: primaryKeys.length > 1,
+      hasSecondaryProfile: secondaryKeys.length > 0,
+      hasSecondaryTie: secondaryKeys.length > 1
+    };
+  }
+
+  function getResultMessageHtml(scoreData) {
+    if (scoreData.hasPrimaryTie) {
+      return `
+        <p class="mp-result-description" style="color:#fbbf24;">
+          Resultado mixto: ${getProfileNames(scoreData.primaryKeys)}.
+        </p>
+      `;
+    }
+
+    if (scoreData.hasSecondaryProfile) {
+      if (scoreData.hasSecondaryTie) {
+        return `
+          <p class="mp-result-description" style="color:#cbd5e1;">
+            También tienes fuertes las personalidades ${getProfileNames(scoreData.secondaryKeys)}.
+          </p>
+        `;
+      }
+
+      return `
+        <p class="mp-result-description" style="color:#cbd5e1;">
+          Perfil secundario detectado: ${getProfileNames(scoreData.secondaryKeys)}.
+        </p>
+      `;
+    }
+
+    return "";
+  }
+
+  function getInsightBlocksHtml(insights) {
+    return `
+      <div class="mp-note" style="margin-top:0;margin-bottom:20px;">
+        Estas fortalezas y riesgos reflejan tendencias observadas en tus respuestas. Pueden aparecer con distinta intensidad según el contexto, la emoción del momento y el tipo de decisión financiera.
+      </div>
+
+      <div class="mp-profile-block">
+        <h5>Fortalezas detectadas según tus respuestas</h5>
+        <ol class="mp-insight-list">
+          ${insights.strengths.map(function (item) {
+            return `<li>${item}</li>`;
+          }).join("")}
+        </ol>
+      </div>
+
+      <div class="mp-profile-block">
+        <h5>Riesgos detectados según tus respuestas</h5>
+        <ol class="mp-insight-list">
+          ${insights.weaknesses.map(function (item) {
+            return `<li>${item}</li>`;
+          }).join("")}
+        </ol>
+      </div>
+    `;
+  }
+
+  function getActionsHtml(scoreData) {
+    if (scoreData.hasPrimaryTie) {
+      return scoreData.primaryKeys.map(function (key) {
+        const profile = profiles[key];
+
+        return `
+          <div class="mp-recommendation-box">
+            <h5>Acciones para ${profile.name}</h5>
+            <ol class="mp-recommendation-list">
+              ${profile.actions.map(function (action) {
+                return `<li>${action}</li>`;
+              }).join("")}
+            </ol>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const profile = profiles[scoreData.primaryKey];
+
+    return `
+      <div class="mp-recommendation-box">
+        <ol class="mp-recommendation-list">
+          ${profile.actions.map(function (action) {
+            return `<li>${action}</li>`;
+          }).join("")}
+        </ol>
+      </div>
+    `;
+  }
+
+  function drawPieChartOnCanvas(canvas, scoreData, size, options) {
+    if (!canvas) return;
+
+    options = options || {};
+
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const canvasSize = size || 260;
+
+    canvas.width = canvasSize * dpr;
+    canvas.height = canvasSize * dpr;
+    canvas.style.width = canvasSize + "px";
+    canvas.style.height = canvasSize + "px";
+    ctx.scale(dpr, dpr);
+
+    const center = canvasSize / 2;
+    const radius = canvasSize / 2 - 12;
+    const total = questions.length;
+    const colors = getPieColors();
+    const strokeWidth = options.strokeWidth || 2;
+
+    ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+    const activeSegments = getVisibleProfileKeys(scoreData);
+
+    if (activeSegments.length === 1) {
+      const onlyKey = activeSegments[0];
+
+      ctx.beginPath();
+      ctx.arc(center, center, radius, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fillStyle = colors[onlyKey];
+      ctx.fill();
+    } else {
+      let startAngle = -Math.PI / 2;
+
+      Object.keys(profiles).forEach(function (key) {
+        const value = scoreData.scores[key];
+        const sliceAngle = (value / total) * Math.PI * 2;
+        const endAngle = startAngle + sliceAngle;
+
+        if (value > 0) {
+          ctx.beginPath();
+          ctx.moveTo(center, center);
+          ctx.arc(center, center, radius, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = colors[key];
+          ctx.fill();
+
+          if (!options.hideSegmentBorders) {
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = strokeWidth;
+            ctx.stroke();
+          }
+        }
+
+        startAngle = endAngle;
+      });
+    }
+
+    ctx.beginPath();
+    ctx.arc(center, center, radius * 0.47, 0, Math.PI * 2);
+    ctx.fillStyle = options.centerColor || "#111827";
+    ctx.fill();
+  }
+
+  function loadImageAsDataUrl(url) {
+    return new Promise(function (resolve) {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+
+      image.onload = function () {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = image.naturalWidth || image.width;
+          canvas.height = image.naturalHeight || image.height;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0);
+
+          resolve({
+            dataUrl: canvas.toDataURL("image/png"),
+            width: canvas.width,
+            height: canvas.height
+          });
+        } catch (error) {
+          console.warn("No se pudo convertir el logo para el PDF:", error);
+          resolve(null);
+        }
+      };
+
+      image.onerror = function () {
+        console.warn("No se pudo cargar el logo para el PDF.");
+        resolve(null);
+      };
+
+      image.src = url;
+    });
+  }
+
+  function startTestFromWelcome() {
+    const clientInput = document.getElementById("mp-client-name");
+    const advisorSelect = document.getElementById("mp-advisor-name");
+    const clientField = document.getElementById("mp-client-field");
+    const advisorField = document.getElementById("mp-advisor-field");
+
+    if (!clientInput || !advisorSelect || !clientField || !advisorField) return;
+
+    clientData.clientName = clientInput.value.trim();
+    clientData.advisorName = advisorSelect.value;
+
+    let hasError = false;
+
+    if (!clientData.clientName) {
+      clientField.classList.add("has-error");
+      hasError = true;
+    } else {
+      clientField.classList.remove("has-error");
+    }
+
+    if (!clientData.advisorName) {
+      advisorField.classList.add("has-error");
+      hasError = true;
+    } else {
+      advisorField.classList.remove("has-error");
+    }
+
+    if (hasError) {
+      if (!clientData.clientName) {
+        clientInput.focus();
+      } else {
+        advisorSelect.focus();
+      }
+      return;
+    }
+
+    currentStep = 1;
+    renderQuestion();
+  }
+
+  function renderWelcome() {
+    currentStep = 0;
+    updateProgress();
+    scrollToAppTop();
+
+    screen.innerHTML = `
+      <div class="mp-center">
+        <h2 class="mp-title">Test de Personalidad del Dinero</h2>
+
+        <p class="mp-subtitle">
+          Este diagnóstico te ayudará a descubrir cómo piensas, sientes y actúas frente al dinero.
+          No mide si eres bueno o malo con tus finanzas; revela tus patrones dominantes para que puedas tomar mejores decisiones.
+        </p>
+
+        <div class="mp-info-box">
+          <p class="mp-info-title">¿Qué descubrirás?</p>
+          <ul class="mp-info-list">
+            <li>Tu personalidad financiera dominante o resultado mixto</li>
+            <li>Tus fortalezas detectadas según tus respuestas</li>
+            <li>Los riesgos que pueden sabotear tu progreso</li>
+            <li>Acciones recomendadas para mejorar tu relación con el dinero</li>
+          </ul>
+        </div>
+
+        <p class="mp-time-note">El test toma aproximadamente 3-5 minutos.</p>
+
+        <div class="mp-data-grid">
+          <div class="mp-field" id="mp-client-field">
+            <label>Nombre Completo del Cliente</label>
+            <input
+              class="mp-input"
+              type="text"
+              id="mp-client-name"
+              placeholder="Nombre Apellidos"
+              value="${escapeHtml(clientData.clientName)}"
+              autocomplete="name"
+            >
+            <div class="mp-field-error">Ingresa el nombre del cliente.</div>
+          </div>
+
+          <div class="mp-field" id="mp-advisor-field">
+            <label>Asesor</label>
+            <select class="mp-select" id="mp-advisor-name">
+              <option value="" ${clientData.advisorName === "" ? "selected" : ""}>Seleccione</option>
+              <option value="Mario" ${clientData.advisorName === "Mario" ? "selected" : ""}>Mario</option>
+              <option value="Felipe" ${clientData.advisorName === "Felipe" ? "selected" : ""}>Felipe</option>
+            </select>
+            <div class="mp-field-error">Selecciona un asesor.</div>
+          </div>
+        </div>
+
+        <div class="mp-actions mp-actions-center">
+          <button class="mp-btn mp-btn-primary" type="button" id="mp-start-btn">
+            Comenzar <span>›</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("mp-start-btn").addEventListener("click", startTestFromWelcome);
+
+    document.getElementById("mp-client-name").addEventListener("input", function () {
+      if (this.value.trim()) {
+        document.getElementById("mp-client-field").classList.remove("has-error");
+      }
+    });
+
+    document.getElementById("mp-advisor-name").addEventListener("change", function () {
+      if (this.value) {
+        document.getElementById("mp-advisor-field").classList.remove("has-error");
+      }
+    });
+  }
+
+  function renderQuestion() {
+    updateProgress();
+    scrollToAppTop();
+
+    const question = questions[currentStep - 1];
+    const selected = answers[question.id];
+
+    screen.innerHTML = `
+      <div>
+        <h3 class="mp-question-title">${question.title}</h3>
+
+        <div class="mp-options">
+          ${question.options.map(function (option, index) {
+            const isSelected = selected && selected.index === index;
+            return `
+              <button class="mp-option ${isSelected ? "selected" : ""}" type="button" data-option-index="${index}">
+                <span class="mp-number">${index + 1}</span>
+                <span class="mp-option-text">
+                  <span class="mp-option-title">${option.label}</span>
+                </span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="mp-actions">
+          <button class="mp-btn mp-btn-secondary" type="button" id="mp-prev-btn">
+            ‹ Anterior
+          </button>
+
+          <button class="mp-btn mp-btn-primary" type="button" id="mp-next-btn" ${selected ? "" : "disabled"}>
+            ${currentStep === questions.length ? "Ver resultado" : "Siguiente"} <span>›</span>
+          </button>
+        </div>
+      </div>
+    `;
+
+    Array.from(screen.querySelectorAll(".mp-option")).forEach(function (button) {
+      button.addEventListener("click", function () {
+        const index = Number(button.getAttribute("data-option-index"));
+        selectAnswerByIndex(index);
+      });
+    });
+
+    document.getElementById("mp-prev-btn").addEventListener("click", function () {
+      if (currentStep === 1) {
+      
+        renderWelcome();
+      } else {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("mp-next-btn").addEventListener("click", goNextFromQuestion);
+  }
+
+  function selectAnswerByIndex(index) {
+    if (currentStep < 1 || currentStep > questions.length) return;
+
+    const question = questions[currentStep - 1];
+    const option = question.options[index];
+
+    if (!option) return;
+
+    answers[question.id] = {
+      question: question.title,
+      label: option.label,
+      description: option.description,
+      type: option.type,
+      index: index,
+      strength: option.strength,
+      weakness: option.weakness
+    };
+
+    renderQuestion();
+  }
+
+  function goNextFromQuestion() {
+    const question = questions[currentStep - 1];
+    if (!answers[question.id]) return;
+
+    if (currentStep === questions.length) {
+      calculateAndRenderResult();
+    } else {
+      currentStep += 1;
+      renderQuestion();
+    }
+  }
+
+  function calculateAndRenderResult() {
+    const scoreData = getScoreData();
+    const insights = getPersonalizedInsights();
+
+    latestResult = {
+      scoreData: scoreData,
+      insights: insights,
+      primaryProfile: profiles[scoreData.primaryKey],
+      answers: answers,
+      completedAt: new Date().toISOString(),
+      clientName: clientData.clientName,
+      advisorName: clientData.advisorName
+    };
+
+    sendResultToGHL(latestResult);
+    renderResult();
+  }
+
+  function renderResult() {
+    currentStep = questions.length + 1;
+    updateProgress();
+    scrollToAppTop();
+
+    const result = latestResult;
+    const scoreData = result.scoreData;
+    const insights = result.insights;
+    const profile = result.primaryProfile;
+    const pieColors = getPieColors();
+    const visibleProfileKeys = getVisibleProfileKeys(scoreData);
+
+    const resultLabel = scoreData.hasPrimaryTie ? "Resultado del test:" : "Tu personalidad del dinero:";
+    const resultName = scoreData.hasPrimaryTie ? getProfileNames(scoreData.primaryKeys) : profile.name;
+    const resultIcon = scoreData.hasPrimaryTie ? "MIX" : profile.icon;
+    const resultDescription = scoreData.hasPrimaryTie
+      ? "Tu resultado muestra un empate principal. Esto significa que no hay una sola personalidad dominante, sino varios patrones con el mismo peso en tus respuestas."
+      : profile.shortDescription;
+
+    screen.innerHTML = `
+      <div id="mp-result-card">
+        <div class="mp-result-hero">
+          <div class="mp-result-main">
+            <div class="mp-result-icon ${scoreData.hasPrimaryTie ? "mp-mix-icon" : ""}">${resultIcon}</div>
+            <div class="mp-result-title-wrap">
+              <div class="mp-result-label">${resultLabel}</div>
+              <div class="mp-result-profile">${resultName}</div>
+            </div>
+          </div>
+
+          <p class="mp-result-description">${resultDescription}</p>
+
+          ${getResultMessageHtml(scoreData)}
+
+          <div class="mp-actions mp-result-actions-top">
+            <button class="mp-btn mp-btn-download" type="button" id="mp-download-btn">
+              Descargar PDF
+            </button>
+
+            <a class="mp-btn mp-btn-primary" href="${CALENDAR_URL}" rel="noopener">
+              Agendar asesoría
+            </a>
+
+            <button class="mp-btn mp-btn-primary" type="button" id="mp-restart-btn-top">
+              Realizar Test Nuevamente
+            </button>
+          </div>
+        </div>
+
+        <div class="mp-section-box">
+          <h4 class="mp-section-title">Distribución de tu personalidad del dinero</h4>
+
+          <div class="mp-pie-area">
+            <div class="mp-pie-wrap">
+              <canvas id="mp-pie-chart"></canvas>
+            </div>
+
+            <div class="mp-legend">
+              ${visibleProfileKeys.map(function (key) {
+                const item = profiles[key];
+                const value = scoreData.scores[key];
+                const percent = getPercent(value);
+                const isPrimary = scoreData.primaryKeys.includes(key);
+                const displayName = isPrimary ? item.name.toUpperCase() : item.name;
+
+                return `
+                  <div class="mp-legend-item">
+                    <div class="mp-legend-left">
+                      <span class="mp-dot" style="background:${pieColors[key]};"></span>
+                      <span class="mp-legend-name ${isPrimary ? "mp-is-primary" : ""}">
+                        ${displayName}
+                      </span>
+                    </div>
+                    <span class="mp-legend-value">${percent}%</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="mp-section-box">
+          <h4 class="mp-section-title">Lectura personalizada según tus respuestas</h4>
+          <div class="mp-profile-grid">
+            ${getInsightBlocksHtml(insights)}
+          </div>
+        </div>
+
+        <div class="mp-section-box">
+          <h4 class="mp-section-title">Acciones recomendadas para mejorar</h4>
+          ${getActionsHtml(scoreData)}
+        </div>
+
+        <div class="mp-note">
+          <strong>Nota:</strong> Este resultado es una guía de autoconocimiento financiero. No busca etiquetarte, sino ayudarte a entender tus patrones dominantes para tomar mejores decisiones.
+        </div>
+
+        <div class="mp-actions mp-result-actions-top">
+          <button class="mp-btn mp-btn-download" type="button" id="mp-download-btn-bottom">
+            Descargar PDF
+          </button>
+
+          <a class="mp-btn mp-btn-primary" href="${CALENDAR_URL}" rel="noopener">
+            Agendar asesoría
+          </a>
+
+          <button class="mp-btn mp-btn-primary" type="button" id="mp-restart-btn-bottom">
+            Realizar Test Nuevamente
+          </button>
+        </div>
+
+        <div class="mp-actions">
+          <button class="mp-btn mp-btn-secondary" type="button" id="mp-back-result-btn">
+            ‹ Anterior
+          </button>
+        </div>
+      </div>
+    `;
+
+    drawPieChartOnCanvas(document.getElementById("mp-pie-chart"), scoreData, 260);
+
+    document.getElementById("mp-download-btn").addEventListener("click", downloadPDF);
+    document.getElementById("mp-download-btn-bottom").addEventListener("click", downloadPDF);
+
+    function restartMoneyPersonalityTest() {
+      answers = {};
+      latestResult = null;
+      currentStep = 1;
+      renderQuestion();
+    }
+
+    document.getElementById("mp-restart-btn-top").addEventListener("click", restartMoneyPersonalityTest);
+    document.getElementById("mp-restart-btn-bottom").addEventListener("click", restartMoneyPersonalityTest);
+
+    document.getElementById("mp-back-result-btn").addEventListener("click", function () {
+      currentStep = questions.length;
+      renderQuestion();
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    const active = document.activeElement;
+    const isTyping = active && ["INPUT", "SELECT", "TEXTAREA"].includes(active.tagName);
+
+    if (isTyping) return;
+
+    if (currentStep >= 1 && currentStep <= questions.length) {
+      const question = questions[currentStep - 1];
+
+      if (/^[1-9]$/.test(event.key)) {
+        const index = Number(event.key) - 1;
+
+        if (question.options[index]) {
+          event.preventDefault();
+          selectAnswerByIndex(index);
+          return;
+        }
+      }
+
+      if (event.key === "Enter") {
+        if (answers[question.id]) {
+          event.preventDefault();
+          goNextFromQuestion();
+        }
+      }
+    }
+  });
+
+  function sendResultToGHL(result) {
+    if (!GHL_WEBHOOK_URL) return;
+
+    const payload = {
+      client_name: result.clientName,
+      advisor_name: result.advisorName,
+      primary_personalities: result.scoreData.primaryKeys.map(function (key) {
+        return profiles[key].name;
+      }),
+      secondary_personalities: (!result.scoreData.hasPrimaryTie && result.scoreData.secondaryKeys.length === 1)
+        ? result.scoreData.secondaryKeys.map(function (key) { return profiles[key].name; })
+        : [],
+      strong_personalities: (!result.scoreData.hasPrimaryTie && result.scoreData.secondaryKeys.length > 1)
+        ? result.scoreData.secondaryKeys.map(function (key) { return profiles[key].name; })
+        : [],
+      completed_at: result.completedAt,
+      scores: result.scoreData.scores,
+      strengths: result.insights.strengths,
+      weaknesses: result.insights.weaknesses,
+      answers: Object.keys(result.answers).map(function (key) {
+        const answer = result.answers[key];
+        return {
+          question: answer.question,
+          answer: answer.label,
+          personality_code: answer.type,
+          strength: answer.strength,
+          weakness: answer.weakness
+        };
+      })
+    };
+
+    fetch(GHL_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(function (error) {
+      console.warn("No se pudo enviar el resultado a GoHighLevel:", error);
+    });
+  }
+
+  async function downloadPDF() {
+    if (!latestResult || !window.jspdf || !window.jspdf.jsPDF) {
+      alert("No se pudo generar el PDF. Intente nuevamente.");
+      return;
+    }
+
+    const buttons = [
+      document.getElementById("mp-download-btn"),
+      document.getElementById("mp-download-btn-bottom")
+    ].filter(Boolean);
+
+    const originalTexts = buttons.map(function (button) {
+      return button.textContent;
+    });
+
+    buttons.forEach(function (button) {
+      button.textContent = "Generando PDF...";
+      button.disabled = true;
+    });
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "pt", "letter");
+      const logoData = await loadImageAsDataUrl(LOGO_URL);
+
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 46;
+      const usableW = pageW - margin * 2;
+      const contentTop = 84;
+      const footerSafeY = pageH - 56;
+
+      const result = latestResult;
+      const scoreData = result.scoreData;
+      const insights = result.insights;
+      const profile = result.primaryProfile;
+      const pieColors = getPieColors();
+      const visibleProfileKeys = getVisibleProfileKeys(scoreData);
+
+      let y = contentTop;
+
+      function hexToRgb(hex) {
+        const clean = String(hex || "#000000").replace("#", "");
+        return {
+          r: parseInt(clean.substring(0, 2), 16),
+          g: parseInt(clean.substring(2, 4), 16),
+          b: parseInt(clean.substring(4, 6), 16)
+        };
+      }
+
+      function setFill(hex) {
+        const c = hexToRgb(hex);
+        pdf.setFillColor(c.r, c.g, c.b);
+      }
+
+      function setText(hex) {
+        const c = hexToRgb(hex);
+        pdf.setTextColor(c.r, c.g, c.b);
+      }
+
+      function setDraw(hex) {
+        const c = hexToRgb(hex);
+        pdf.setDrawColor(c.r, c.g, c.b);
+      }
+
+      function text(value, x, yPos, options) {
+        pdf.text(String(value || ""), x, yPos, options || {});
+      }
+
+      function drawLogo(x, yPos, maxW, maxH, fallbackColor) {
+        if (logoData && logoData.dataUrl) {
+          const ratio = logoData.width / logoData.height;
+          let logoW = maxW;
+          let logoH = logoW / ratio;
+
+          if (logoH > maxH) {
+            logoH = maxH;
+            logoW = logoH * ratio;
+          }
+
+          pdf.addImage(
+            logoData.dataUrl,
+            "PNG",
+            x,
+            yPos + (maxH - logoH) / 2,
+            logoW,
+            logoH
+          );
+        } else {
+          setText(fallbackColor || "#ffffff");
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(15);
+          text("MAP", x, yPos + maxH * 0.7);
+        }
+      }
+
+      function drawHeader() {
+        setFill("#173862");
+        pdf.rect(0, 0, pageW, 52, "F");
+
+        drawLogo(46, 10, 84, 31, "#ffffff");
+
+        setText("#ffffff");
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(9);
+        text("MAP Financial Advisors", pageW - 46, 30, { align: "right" });
+      }
+
+      function drawFooter(pageNumber, totalPages) {
+        setFill("#173862");
+        pdf.rect(0, pageH - 30, pageW, 30, "F");
+
+        setText("#ffffff");
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(7.6);
+        text("mapfinancialadvisors.com", 46, pageH - 11);
+
+        pdf.setFont("helvetica", "bold");
+        text(
+          "Página " + pageNumber + " de " + totalPages,
+          pageW - 46,
+          pageH - 11,
+          { align: "right" }
+        );
+      }
+
+      function addContentPage() {
+        pdf.addPage();
+        drawHeader();
+        y = contentTop;
+      }
+
+      function ensureSpace(requiredHeight) {
+        if (y + requiredHeight > footerSafeY) {
+          addContentPage();
+        }
+      }
+
+      function drawTextBox(title, body, options) {
+        options = options || {};
+        const fill = options.fill || "#f8fafc";
+        const stroke = options.stroke || "#d1d5db";
+        const titleColor = options.titleColor || "#111827";
+        const bodyColor = options.bodyColor || "#374151";
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9.8);
+        const lines = pdf.splitTextToSize(body, usableW - 36);
+        const boxH = Math.max(76, 42 + lines.length * 12);
+
+        ensureSpace(boxH + 18);
+
+        setFill(fill);
+        setDraw(stroke);
+        pdf.roundedRect(margin, y, usableW, boxH, 10, 10, "FD");
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        setText(titleColor);
+        text(title, margin + 18, y + 24);
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9.8);
+        setText(bodyColor);
+        pdf.text(lines, margin + 18, y + 46);
+
+        y += boxH + 18;
+      }
+
+      function drawListBox(title, intro, items, options) {
+        options = options || {};
+
+        let totalLines = 0;
+        const introLines = intro ? pdf.splitTextToSize(intro, usableW - 40) : [];
+
+        items.forEach(function (item, index) {
+          const lines = pdf.splitTextToSize((index + 1) + ". " + item, usableW - 40);
+          totalLines += lines.length;
+        });
+
+        const boxH = Math.max(
+          120,
+          52 + introLines.length * 11 + totalLines * 11 + items.length * 5
+        );
+
+        ensureSpace(boxH + 18);
+
+        setFill(options.fill || "#f8fafc");
+        setDraw(options.stroke || "#d1d5db");
+        pdf.roundedRect(margin, y, usableW, boxH, 10, 10, "FD");
+
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(13);
+        setText(options.titleColor || "#111827");
+        text(title, margin + 18, y + 24);
+
+        let lineY = y + 46;
+
+        if (introLines.length) {
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(9.2);
+          setText(options.bodyColor || "#374151");
+          pdf.text(introLines, margin + 18, lineY);
+          lineY += introLines.length * 11 + 10;
+        }
+
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9.2);
+        setText(options.bodyColor || "#374151");
+
+        items.forEach(function (item, index) {
+          const lines = pdf.splitTextToSize((index + 1) + ". " + item, usableW - 40);
+          pdf.text(lines, margin + 18, lineY);
+          lineY += lines.length * 11 + 5;
+        });
+
+        y += boxH + 18;
+      }
+
+      function drawActionsBox(title, actions) {
+        drawListBox(title, "", actions);
+      }
+
+      /* PORTADA */
+      drawHeader();
+
+      setText("#173862");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(10);
+      text("PERSONALIDAD DEL DINERO", margin, 126);
+
+      setText("#102039");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(30);
+      text("Test de Personalidad", margin, 168);
+      text("del Dinero", margin, 204);
+
+      setDraw("#D6E1EA");
+      pdf.setLineWidth(0.8);
+      pdf.line(margin, 232, pageW - margin, 232);
+
+      setText("#687386");
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      text("Preparado para:", margin, 292);
+
+      setText("#102039");
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(20);
+      text(result.clientName || "Sin nombre", margin, 322);
+
+      setText("#687386");
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10);
+      text(
+        "Asesor: " + result.advisorName + " | Fecha: " + formatDate(new Date()),
+        margin,
+        356
+      );
+
+      /* CONTENIDO ACTUAL DESDE PÁGINA 2 */
+      addContentPage();
+
+      const resultName = scoreData.hasPrimaryTie
+        ? getProfileNames(scoreData.primaryKeys)
+        : profile.name;
+
+      const resultHeadline = scoreData.hasPrimaryTie
+        ? "Resultado mixto:"
+        : "Tu Personalidad del Dinero:";
+
+      const resultDescription = scoreData.hasPrimaryTie
+        ? "Tu resultado muestra un empate principal. Esto significa que no hay una sola personalidad dominante, sino varios patrones con el mismo peso en tus respuestas."
+        : profile.shortDescription;
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      setText("#111827");
+      text(resultHeadline, pageW / 2, y, { align: "center" });
+
+      y += 30;
+
+      pdf.setFontSize(26);
+      setText("#173862");
+      text(resultName, pageW / 2, y, { align: "center" });
+
+      y += 28;
+
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(10.5);
+      setText("#374151");
+
+      const resultDescriptionLines = pdf.splitTextToSize(
+        resultDescription,
+        usableW - 24
+      );
+
+      pdf.text(resultDescriptionLines, pageW / 2, y, { align: "center" });
+
+      y += resultDescriptionLines.length * 14 + 26;
+
+      ensureSpace(220);
+
+      const pieCanvas = document.createElement("canvas");
+      drawPieChartOnCanvas(pieCanvas, scoreData, 220, {
+        strokeWidth: 1.5,
+        centerColor: "#ffffff",
+        hideSegmentBorders: true
+      });
+
+      const pieImage = pieCanvas.toDataURL("image/png");
+      pdf.addImage(pieImage, "PNG", margin + 18, y, 170, 170);
+
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(14);
+      setText("#111827");
+      text("Distribución del resultado", margin + 222, y + 18);
+
+      let legendY = y + 50;
+
+      visibleProfileKeys.forEach(function (key) {
+        const item = profiles[key];
+        const value = scoreData.scores[key];
+        const percent = getPercent(value);
+        const isPrimary = scoreData.primaryKeys.includes(key);
+        const displayName = isPrimary ? item.name.toUpperCase() : item.name;
+
+        setFill(pieColors[key]);
+        pdf.circle(margin + 228, legendY - 4, 5, "F");
+
+        pdf.setFont("helvetica", isPrimary ? "bold" : "normal");
+        pdf.setFontSize(10);
+        setText("#111827");
+        text(displayName, margin + 244, legendY);
+
+        pdf.setFont("helvetica", "bold");
+        setText(isPrimary ? "#4F8FD8" : "#173862");
+        text(percent + "%", margin + 430, legendY);
+
+        legendY += 26;
+      });
+
+      y += 198;
+
+      if (!scoreData.hasPrimaryTie && scoreData.hasSecondaryProfile) {
+        if (scoreData.hasSecondaryTie) {
+          drawTextBox(
+            "Personalidades también fuertes",
+            "También tienes fuertes las personalidades " + getProfileNames(scoreData.secondaryKeys) + ". Esto indica que, aunque tu patrón dominante es " + profile.name + ", aparecen varias tendencias relevantes con el mismo peso, por lo que tu comportamiento financiero puede variar según el contexto, la emoción del momento o el tipo de decisión."
+          );
+        } else {
+          drawTextBox(
+            "Perfil secundario",
+            "Tu perfil secundario es " + getProfileNames(scoreData.secondaryKeys) + ". Esto indica que, aunque tu patrón dominante es " + profile.name + ", también aparece una tendencia relevante que puede influir en tus decisiones financieras según el contexto."
+          );
+        }
+      }
+
+      drawListBox(
+        "Fortalezas detectadas según tus respuestas",
+        "Estas fortalezas reflejan patrones positivos observados en tus respuestas. Pueden aparecer con distinta intensidad según el contexto.",
+        insights.strengths
+      );
+
+      drawListBox(
+        "Riesgos detectados según tus respuestas",
+        "Estos riesgos no son defectos; son señales de atención para que puedas tomar mejores decisiones financieras.",
+        insights.weaknesses,
+        {
+          fill: "#fff7ed",
+          stroke: "#fed7aa",
+          titleColor: "#7c2d12",
+          bodyColor: "#7c2d12"
+        }
+      );
+
+      if (scoreData.hasPrimaryTie) {
+        scoreData.primaryKeys.forEach(function (key) {
+          const item = profiles[key];
+          drawActionsBox(
+            "Acciones recomendadas para " + item.name,
+            item.actions
+          );
+        });
+      } else {
+        drawActionsBox(
+          "Acciones recomendadas para mejorar",
+          profile.actions
+        );
+      }
+
+      drawTextBox(
+        "Nota final",
+        "Este resultado es una guía de autoconocimiento financiero. No busca etiquetarte, sino ayudarte a entender tus patrones dominantes para tomar mejores decisiones y conversar con tu asesor desde una perspectiva más clara."
+      );
+
+      const totalPages = pdf.getNumberOfPages();
+
+      for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+        pdf.setPage(pageNumber);
+        drawFooter(pageNumber, totalPages);
+      }
+
+      const fileClient = result.clientName
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+
+      pdf.save(
+        "personalidad-dinero-" + (fileClient || "cliente") + ".pdf"
+      );
+    } catch (error) {
+      console.error(error);
+      alert("Hubo un problema generando el PDF.");
+    } finally {
+      buttons.forEach(function (button, index) {
+        button.textContent = originalTexts[index];
+        button.disabled = false;
+      });
+    }
+  }
+
+  /* MAP TEST STANDARD — Dark / Light */
+  const mapMoneyThemeToggle = document.getElementById("mp-map-theme");
+  const mapMoneyThemeIcon = document.getElementById("mp-map-theme-icon");
+  const mapMoneyThemeText = document.getElementById("mp-map-theme-text");
+  const mapMoneyThemeRoot = document.getElementById("money-personality-app");
+
+  function setMapMoneyTheme(theme) {
+    if (!mapMoneyThemeRoot) return;
+
+    mapMoneyThemeRoot.setAttribute("data-theme", theme);
+    localStorage.setItem("map-theme", theme);
+
+    const nextIsLight = theme === "dark";
+
+    if (mapMoneyThemeIcon) mapMoneyThemeIcon.textContent = nextIsLight ? "☀" : "☾";
+    if (mapMoneyThemeText) mapMoneyThemeText.textContent = nextIsLight ? "Light" : "Dark";
+
+    if (mapMoneyThemeToggle) {
+      mapMoneyThemeToggle.setAttribute(
+        "aria-label",
+        "Cambiar a modo " + (nextIsLight ? "claro" : "oscuro")
+      );
+    }
+  }
+
+  const savedMapMoneyTheme = localStorage.getItem("map-theme");
+  setMapMoneyTheme(savedMapMoneyTheme === "light" ? "light" : "dark");
+
+  if (mapMoneyThemeToggle) {
+    mapMoneyThemeToggle.addEventListener("click", function () {
+      const current = mapMoneyThemeRoot.getAttribute("data-theme") || "dark";
+      setMapMoneyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  const mapMoneyYear = document.getElementById("mp-map-year");
+  if (mapMoneyYear) mapMoneyYear.textContent = new Date().getFullYear();
+
+  renderWelcome();
+})();
+</script>
+</body>
+</html>

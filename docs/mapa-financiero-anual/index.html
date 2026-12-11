@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa Financiero Anual | MAP Financial Advisors</title>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body style="margin:0;">
+<div id="mfa-app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+<style>
+:root{--mfa-blue:#081F5C;--mfa-button:#173862;--mfa-income-total:#9FCE63;--mfa-expense-total:#B02418;--mfa-balance:#EDEDED;--mfa-difference:#7B611D;--mfa-border:#C7CDD6;--mfa-warning-bg:#FFF3CD;--mfa-warning-text:#856404;--mfa-critical:#B02418;--mfa-light-bg:#F3F4F6;--mfa-light-card:#FFFFFF;--mfa-light-row:#F8FAFC;--mfa-light-row-alt:#EEF2F7}
+#mfa-app{font-family:Arial,Helvetica,sans-serif;color:#111827;max-width:98vw;width:98vw;margin-left:calc(50% - 49vw);margin-right:calc(50% - 49vw);padding:16px;background:var(--mfa-light-bg);box-sizing:border-box}
+#mfa-app *{box-sizing:border-box}
+.mfa-wrapper{border:1px solid var(--mfa-border);border-radius:14px;overflow:hidden;background:#E5E7EB;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.mfa-header{background:var(--mfa-button);color:#fff;padding:28px;text-align:center}
+.mfa-theme-wrap{text-align:right;margin-bottom:10px}
+.mfa-logo{max-height:110px;max-width:260px;display:block;margin:0 auto 18px}
+.mfa-header h1{margin:0;font-size:34px;letter-spacing:.5px}
+.mfa-header p{margin:12px auto 0;max-width:780px;font-size:16px;line-height:1.5}
+.mfa-body{padding:22px;background:var(--mfa-light-bg)}
+.mfa-card{border:1px solid var(--mfa-border);border-radius:12px;padding:22px;margin-bottom:24px;background:var(--mfa-light-card);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.mfa-card h2{margin:0 0 10px;font-size:24px;color:var(--mfa-blue)}
+.mfa-card p{margin:0 0 18px;line-height:1.5}
+.mfa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mfa-field label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+.mfa-field small{display:block;color:#4b5563;font-size:12px;margin-top:6px;line-height:1.4}
+.mfa-input,.mfa-select,.mfa-textarea{width:100%;border:1px solid #B8C0CC;border-radius:8px;padding:11px 12px;font-size:14px;background:#fff;color:#111827}
+.mfa-input:focus,.mfa-select:focus,.mfa-textarea:focus,.mfa-row-input:focus{outline:2px solid #A7B8D8;border-color:var(--mfa-blue)}
+.mfa-textarea{min-height:140px;resize:vertical}
+.mfa-currency-preview{border:1px solid var(--mfa-border);border-radius:12px;padding:18px;background:#E9EDF3;display:flex;align-items:center;gap:16px;min-height:88px}
+.mfa-currency-symbol{width:56px;height:56px;border-radius:14px;background:var(--mfa-button);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.mfa-currency-name{color:#4b5563;font-size:13px;line-height:1.4}
+.mfa-btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.mfa-btn{border:1px solid var(--mfa-button);background:var(--mfa-button);color:#fff;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.mfa-btn:hover{opacity:.92}
+.mfa-btn-secondary{background:#fff;color:var(--mfa-button);border:1px solid var(--mfa-button)}
+.mfa-btn-small{padding:8px 10px;font-size:12px}
+.mfa-btn-danger{background:#fff;color:var(--mfa-critical);border-color:var(--mfa-critical)}
+.mfa-section-title{color:#fff;padding:12px 16px;border-radius:8px 8px 0 0;font-weight:800;text-transform:uppercase;font-size:22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.mfa-section-title span:last-child{white-space:nowrap}
+.mfa-description{padding:12px 16px;border-left:1px solid var(--mfa-border);border-right:1px solid var(--mfa-border);color:#374151;background:#EEF2F7}
+.mfa-table-wrap{overflow-x:auto;border:1px solid var(--mfa-border);margin-bottom:12px;background:#fff}
+.mfa-table{width:100%;min-width:1280px;border-collapse:collapse;table-layout:fixed}
+.mfa-table th,.mfa-table td{border:1px solid var(--mfa-border);padding:8px;vertical-align:middle;font-size:13px}
+.mfa-table th{text-align:center}
+.mfa-table tbody tr:nth-child(odd) td{background:var(--mfa-light-row)}
+.mfa-table tbody tr:nth-child(even) td{background:var(--mfa-light-row-alt)}
+.mfa-table .mfa-top-head{background:var(--mfa-blue);color:#fff;font-weight:800;text-transform:uppercase;font-size:14px}
+.mfa-table .mfa-diff-head{background:var(--mfa-difference);color:#fff}
+.mfa-table .mfa-sub-head{background:#D8DEE8;color:#111827;font-weight:700;line-height:1.25}
+.mfa-row-input{width:100%;border:1px solid #B8C0CC;background:#fff;color:#111827;padding:8px;border-radius:6px;font-size:13px}
+.mfa-calc-cell{background:#DDE3EB!important;color:#111827;text-align:right;font-weight:700}
+.mfa-action-cell{background:#F8FAFC!important;text-align:center;white-space:nowrap}
+.mfa-total-row td{font-weight:800;background:#D8DEE8!important}
+.mfa-total-label{text-transform:uppercase}
+.mfa-accordion{border-radius:12px;overflow:hidden;border:1px solid var(--mfa-border);margin-top:18px}
+.mfa-accordion-item{border-bottom:2px solid rgba(255,255,255,.7)}
+.mfa-accordion-item:last-child{border-bottom:0}
+.mfa-accordion-bar{width:100%;border:0;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:1fr 160px 220px 50px;gap:14px;align-items:center;text-align:left}
+.mfa-accordion-name{font-size:30px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;line-height:1}
+.mfa-accordion-meta{font-size:16px;font-weight:900;text-align:right;white-space:nowrap}
+.mfa-accordion-icon{font-size:30px;font-weight:900;text-align:right}
+.mfa-accordion-detail{padding:18px;background:#F3F4F6;border-top:1px solid var(--mfa-border)}
+.mfa-accordion-description{margin:0 0 14px;line-height:1.5}
+.mfa-search-box{margin:0 0 14px;display:grid;grid-template-columns:1fr;gap:6px}
+.mfa-search-box label{font-size:13px;font-weight:800}
+.mfa-balance-panel{border:1px solid var(--mfa-border);border-radius:10px;overflow:hidden;margin:20px 0}
+.mfa-balance-row{display:grid;grid-template-columns:1fr 260px;border-bottom:1px solid var(--mfa-border)}
+.mfa-balance-row:last-child{border-bottom:0}
+.mfa-balance-label,.mfa-balance-value{padding:12px 16px;font-weight:800;text-align:right}
+.mfa-total-ingresos{background:var(--mfa-income-total)!important;color:#fff!important}
+.mfa-total-gastos{background:var(--mfa-expense-total)!important;color:#fff!important}
+.mfa-saldo{background:var(--mfa-balance)!important;color:#000!important}
+.mfa-message{padding:14px 16px;border-radius:10px;margin:14px 0;line-height:1.45;font-weight:600}
+.mfa-message-warning{background:var(--mfa-warning-bg);color:var(--mfa-warning-text)}
+.mfa-message-critical{background:var(--mfa-critical);color:#fff}
+.mfa-kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.mfa-kpi{border:1px solid var(--mfa-border);border-radius:10px;padding:16px;background:#fff}
+.mfa-kpi-label{font-size:13px;color:#4b5563;margin-bottom:8px;font-weight:700}
+.mfa-kpi-value{font-size:22px;font-weight:900;color:var(--mfa-blue)}
+.mfa-review-grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+.mfa-pie{width:300px;height:300px;border-radius:50%;margin:0 auto;border:1px solid var(--mfa-border);background:conic-gradient(#ddd 0 100%)}
+.mfa-legend{display:grid;gap:8px}
+.mfa-legend-item{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;font-size:14px;border-bottom:1px solid #CBD5E1;padding-bottom:6px}
+.mfa-color-dot{width:14px;height:14px;border-radius:3px}
+#mfa-app.mfa-dark{background:#111827;color:#f9fafb}
+#mfa-app.mfa-dark .mfa-wrapper{background:#1f2937;border-color:#374151;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#mfa-app.mfa-dark .mfa-body,#mfa-app.mfa-dark .mfa-card,#mfa-app.mfa-dark .mfa-description,#mfa-app.mfa-dark .mfa-table-wrap,#mfa-app.mfa-dark .mfa-kpi,#mfa-app.mfa-dark .mfa-currency-preview,#mfa-app.mfa-dark .mfa-accordion-detail{background:#1f2937;color:#f9fafb;border-color:#374151}
+#mfa-app.mfa-dark .mfa-card h2{color:#fff}
+#mfa-app.mfa-dark .mfa-input,#mfa-app.mfa-dark .mfa-select,#mfa-app.mfa-dark .mfa-textarea,#mfa-app.mfa-dark .mfa-row-input{background:#111827;color:#fff;border-color:#4b5563}
+#mfa-app.mfa-dark .mfa-table tbody tr:nth-child(odd) td,#mfa-app.mfa-dark .mfa-table tbody tr:nth-child(even) td{background:#374151;color:#fff}
+#mfa-app.mfa-dark .mfa-calc-cell,#mfa-app.mfa-dark .mfa-sub-head{background:#374151!important;color:#fff}
+#mfa-app.mfa-dark .mfa-total-row td{background:#111827!important;color:#fff}
+#mfa-app.mfa-dark .mfa-action-cell{background:#1f2937!important;color:#fff}
+#mfa-app.mfa-dark .mfa-btn-secondary{background:#111827;color:#fff;border-color:#fff}
+#mfa-app.mfa-dark .mfa-btn-danger{background:#111827;color:#ffb4b4;border-color:#ffb4b4}
+#mfa-app.mfa-dark .mfa-kpi-label,#mfa-app.mfa-dark .mfa-field small,#mfa-app.mfa-dark .mfa-currency-name{color:#d1d5db}
+#mfa-app.mfa-dark .mfa-kpi-value{color:#fff}
+@media(max-width:900px){#mfa-app{max-width:100%;width:100%;margin-left:0;margin-right:0;padding:10px}.mfa-grid,.mfa-kpi-grid,.mfa-review-grid{grid-template-columns:1fr}.mfa-header h1{font-size:26px}.mfa-balance-row{grid-template-columns:1fr}.mfa-balance-label,.mfa-balance-value{text-align:left}.mfa-pie{width:240px;height:240px}.mfa-accordion-bar{grid-template-columns:1fr 44px;gap:8px}.mfa-accordion-name{font-size:22px}.mfa-accordion-meta{grid-column:1/-1;text-align:left;font-size:14px}.mfa-accordion-icon{grid-column:2;grid-row:1;font-size:24px}}
+
+/* =========================================================
+   MAP TOOL STANDARD v1 — FASE 1
+   MAPA FINANCIERO ANUAL
+========================================================= */
+
+#mfa-app{
+  --map-navy:#173862;
+  --map-ivory:var(--map-identidad-fondo);
+  --map-ivory-border:var(--map-identidad-borde);
+  --map-cta:#4ca8eb;
+  --map-cta-hover:#3d95d2;
+  --map-green:#43c58a;
+  --map-red:#e56f6f;
+  --map-font-sans:Inter,Arial,Helvetica,sans-serif;
+  --map-font-serif:Georgia,"Times New Roman",serif;
+  --map-bg-a:#ffffff;
+  --map-bg-b:#f4f0ed;
+  --map-surface:#ffffff;
+  --map-field:#f7fafc;
+  --map-heading:#102039;
+  --map-text:#334155;
+  --map-muted:#687386;
+  --map-border:rgba(23,56,98,.14);
+  --map-shadow:0 18px 44px rgba(16,32,57,.08);
+  max-width:none!important;
+  width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:0!important;
+  padding:0!important;
+  background:var(--map-bg-a)!important;
+  color:var(--map-text)!important;
+  font-family:var(--map-font-sans)!important;
+}
+
+/* Ancho completo y sin relleno superior en el bloque de esta herramienta en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #mfa-app){
+  padding:0;
+}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #mfa-app) > .inner{
+  width:100%;
+  max-width:none;
+}
+body > #mfa-app,
+#preview-container .custom-code-container > #mfa-app{
+  width:100%!important;
+  margin-left:0!important;
+}
+
+#mfa-app.mfa-dark{
+  --map-bg-a:#06101d;
+  --map-bg-b:#0d2032;
+  --map-surface:#0d2032;
+  --map-field:#091827;
+  --map-heading:#f7fbff;
+  --map-text:#d7e2ed;
+  --map-muted:#9db0c1;
+  --map-border:rgba(112,178,228,.18);
+  --map-shadow:0 20px 50px rgba(0,0,0,.22);
+  background:var(--map-bg-a)!important;
+  color:var(--map-text)!important;
+}
+
+#mfa-app .mfa-wrapper{overflow:visible!important;border:0!important;border-radius:0!important;background:var(--map-bg-a)!important;box-shadow:none!important}
+#mfa-app .mfa-site-header{position:sticky;top:0;z-index:1200;width:100%;background:var(--map-ivory);border-bottom:1px solid var(--map-ivory-border)}
+#mfa-app .mfa-site-header-inner{width:min(1180px,calc(100% - 48px));min-height:96px;margin:0 auto;display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:32px}
+#mfa-app .mfa-site-logo{display:block;width:106px;margin:0}
+#mfa-app .mfa-site-logo img{display:block;width:100%;height:auto}
+#mfa-app .mfa-site-nav{display:flex;align-items:center;justify-content:center;gap:32px}
+#mfa-app .mfa-site-nav a{position:relative;padding:10px 0;color:var(--map-navy);text-decoration:none;font-size:16px;font-weight:550}
+#mfa-app .mfa-site-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--map-navy);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+#mfa-app .mfa-site-nav a:hover::after{transform:scaleX(1)}
+#mfa-app .mfa-site-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}
+#mfa-app .mfa-site-cta{display:inline-flex;min-height:54px;align-items:center;justify-content:center;padding:14px 25px;border:1px solid var(--map-cta);border-radius:8px;background:var(--map-cta);color:#06101d!important;text-decoration:none;font-size:16px;font-weight:750;line-height:1.2}
+#mfa-app .mfa-site-cta:hover{background:var(--map-cta-hover);border-color:var(--map-cta-hover)}
+#mfa-app .mfa-theme-toggle{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:3px;padding:5px 9px;border:1px solid var(--map-ivory-border);border-radius:999px;background:transparent;color:var(--map-navy);font-family:var(--map-font-sans);font-size:10.5px;font-weight:700;cursor:pointer}
+#mfa-app .mfa-theme-toggle:hover{background:rgba(23,56,98,.06)}
+#mfa-app .mfa-header{width:min(1180px,calc(100% - 48px));margin:24px auto 20px!important;padding:30px!important;border:1px solid var(--map-border)!important;border-radius:18px!important;background:var(--map-bg-b)!important;color:var(--map-text)!important;text-align:left!important;box-shadow:none!important}
+#mfa-app .mfa-header .mfa-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px}
+#mfa-app .mfa-header .mfa-intro-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 12px;color:#4c97cd;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#mfa-app .mfa-header .mfa-intro-eyebrow::before{content:"";width:30px;height:2px;background:currentColor}
+#mfa-app .mfa-header h1{margin:0!important;color:var(--map-heading)!important;font-family:var(--map-font-serif)!important;font-size:clamp(30px,4vw,44px)!important;font-weight:500!important;line-height:1.08!important;letter-spacing:-.025em!important}
+#mfa-app .mfa-header p{max-width:820px!important;margin:10px 0 0!important;color:var(--map-muted)!important;font-size:15px!important;line-height:1.65!important}
+#mfa-app .mfa-intro-badge{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--map-border);border-radius:999px;background:var(--map-surface);color:var(--map-muted);font-size:11.5px;font-weight:700;white-space:nowrap}
+#mfa-app .mfa-body{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:0 0 72px!important;background:var(--map-bg-a)!important;color:var(--map-text)!important}
+#mfa-app .mfa-card{margin-bottom:20px!important;padding:26px!important;border:1px solid var(--map-border)!important;border-radius:18px!important;background:var(--map-surface)!important;box-shadow:none!important}
+#mfa-app .mfa-card h2{margin:0 0 10px!important;color:var(--map-heading)!important;font-family:var(--map-font-serif)!important;font-size:clamp(27px,3vw,36px)!important;font-weight:500!important;line-height:1.12!important;letter-spacing:-.02em!important}
+#mfa-app .mfa-card h3{color:var(--map-heading)!important;font-family:var(--map-font-serif)!important;font-weight:500!important}
+#mfa-app .mfa-card > p,#mfa-app .mfa-accordion-description{color:var(--map-muted)!important}
+#mfa-app .mfa-field label{color:var(--map-heading)!important;font-size:13px!important;font-weight:700!important}
+#mfa-app .mfa-field small,#mfa-app .mfa-currency-name{color:var(--map-muted)!important}
+#mfa-app .mfa-input,#mfa-app .mfa-select,#mfa-app .mfa-textarea,#mfa-app .mfa-row-input{min-height:48px;border:1px solid var(--map-border)!important;border-radius:10px!important;background:var(--map-field)!important;color:var(--map-heading)!important;font-family:var(--map-font-sans)!important;font-size:14px!important}
+#mfa-app .mfa-row-input{min-height:40px}
+#mfa-app .mfa-input:focus,#mfa-app .mfa-select:focus,#mfa-app .mfa-textarea:focus,#mfa-app .mfa-row-input:focus{outline:none!important;border-color:#4ca8eb!important;box-shadow:0 0 0 3px rgba(76,168,235,.12)!important}
+#mfa-app .mfa-currency-preview{border-color:var(--map-border)!important;border-radius:14px!important;background:var(--map-bg-b)!important}
+#mfa-app .mfa-currency-symbol{background:#173862!important}
+#mfa-app .mfa-btn{display:inline-flex!important;min-height:46px;align-items:center;justify-content:center;border:1px solid #4ca8eb!important;border-radius:9px!important;background:#4ca8eb!important;color:#06101d!important;font-family:var(--map-font-sans)!important;font-size:13.5px!important;font-weight:800!important;box-shadow:none!important}
+#mfa-app .mfa-btn:hover{opacity:1!important;background:#3d95d2!important;border-color:#3d95d2!important}
+#mfa-app .mfa-btn-secondary{border-color:var(--map-border)!important;background:transparent!important;color:var(--map-heading)!important}
+#mfa-app:not(.mfa-dark) .mfa-btn-secondary{background:#fff!important;color:#173862!important}
+#mfa-app .mfa-btn-danger{border-color:rgba(229,111,111,.45)!important;background:transparent!important;color:#d95f5f!important}
+#mfa-app .mfa-btn-small{min-height:38px;padding:8px 11px!important;font-size:11.5px!important}
+#mfa-app .mfa-section-title{border-radius:10px 10px 0 0!important;font-size:18px!important;letter-spacing:.02em}
+#mfa-app .mfa-description{border-color:var(--map-border)!important;background:var(--map-bg-b)!important;color:var(--map-muted)!important}
+#mfa-app .mfa-table-wrap{border-color:var(--map-border)!important;background:var(--map-surface)!important}
+#mfa-app .mfa-table th,#mfa-app .mfa-table td{border-color:var(--map-border)!important}
+#mfa-app .mfa-table .mfa-top-head{background:#173862!important;color:#fff!important}
+#mfa-app .mfa-table .mfa-diff-head{background:#314a67!important;color:#fff!important}
+#mfa-app .mfa-table .mfa-sub-head{background:var(--map-bg-b)!important;color:var(--map-heading)!important}
+#mfa-app .mfa-table tbody tr:nth-child(odd) td,#mfa-app .mfa-table tbody tr:nth-child(even) td{background:var(--map-surface)!important;color:var(--map-text)!important}
+#mfa-app .mfa-calc-cell{background:var(--map-bg-b)!important;color:var(--map-heading)!important}
+#mfa-app .mfa-action-cell{background:var(--map-surface)!important}
+#mfa-app .mfa-total-row td{background:var(--map-bg-b)!important;color:var(--map-heading)!important}
+#mfa-app .mfa-accordion{border-color:var(--map-border)!important;border-radius:14px!important;background:var(--map-surface)!important}
+#mfa-app .mfa-accordion-item{border-bottom-color:var(--map-border)!important}
+#mfa-app .mfa-accordion-bar{min-height:76px;padding:15px 18px!important}
+#mfa-app .mfa-accordion-name{font-family:var(--map-font-serif)!important;font-size:24px!important;font-weight:600!important;letter-spacing:-.01em!important}
+#mfa-app .mfa-accordion-meta{font-size:14px!important;font-weight:800!important}
+#mfa-app .mfa-accordion-icon{font-size:24px!important}
+#mfa-app .mfa-accordion-detail{padding:20px!important;border-color:var(--map-border)!important;background:var(--map-surface)!important;color:var(--map-text)!important}
+#mfa-app .mfa-balance-panel{border-color:var(--map-border)!important;border-radius:12px!important}
+#mfa-app .mfa-balance-row{border-color:var(--map-border)!important}
+#mfa-app .mfa-total-ingresos{background:#5f9e63!important;color:#fff!important}
+#mfa-app .mfa-total-gastos{background:#a94b45!important;color:#fff!important}
+#mfa-app .mfa-saldo{background:var(--map-bg-b)!important;color:var(--map-heading)!important}
+#mfa-app .mfa-kpi{border-color:var(--map-border)!important;border-radius:14px!important;background:var(--map-surface)!important}
+#mfa-app .mfa-kpi-label{color:var(--map-muted)!important}
+#mfa-app .mfa-kpi-value{color:#4ca8eb!important}
+#mfa-app .mfa-legend-item{border-color:var(--map-border)!important;color:var(--map-text)!important}
+#mfa-app .mfa-message-warning{border:1px solid rgba(217,164,65,.24);background:rgba(217,164,65,.10)!important;color:var(--map-text)!important}
+#mfa-app .mfa-message-critical{border:1px solid rgba(229,111,111,.28);background:rgba(229,111,111,.12)!important;color:var(--map-text)!important}
+#mfa-app .mfa-site-footer{width:100%;padding:10px 0 8px;background:var(--map-ivory);color:var(--map-navy);border-top:1px solid var(--map-ivory-border)}
+#mfa-app .mfa-site-footer-inner{width:min(1180px,calc(100% - 48px));margin:0 auto}
+#mfa-app .mfa-site-footer-main{min-height:40px;display:flex;justify-content:space-between;gap:28px;align-items:center}
+#mfa-app .mfa-site-footer-logo{display:block;width:60px;height:auto}
+#mfa-app .mfa-site-footer-domain{color:var(--map-navy);font-size:11px;font-weight:700;text-decoration:none}
+#mfa-app .mfa-site-footer-bottom{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:5px;padding-top:6px;border-top:1px solid var(--map-ivory-border);color:#334155;font-size:9px;line-height:1.35}
+#mfa-app .mfa-site-footer-legal{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right}
+#mfa-app .mfa-site-footer-legal a{color:var(--map-navy);font-weight:600;text-decoration:none}
+#mfa-app .mfa-site-footer a:hover{text-decoration:underline}
+
+@media(max-width:980px){
+#mfa-app .mfa-site-header-inner{width:min(100% - 36px,760px);min-height:88px;grid-template-columns:1fr auto}
+#mfa-app .mfa-site-logo{width:96px}
+#mfa-app .mfa-site-nav{display:none}
+#mfa-app .mfa-site-cta{display:none}
+#mfa-app .mfa-header,#mfa-app .mfa-body,#mfa-app .mfa-site-footer-inner{width:min(100% - 36px,760px)}
+#mfa-app .mfa-grid,#mfa-app .mfa-kpi-grid,#mfa-app .mfa-review-grid{grid-template-columns:1fr!important}
+}
+
+@media(max-width:640px){
+#mfa-app .mfa-site-header-inner{width:min(100% - 28px,560px);min-height:80px;gap:12px}
+#mfa-app .mfa-site-logo{width:84px}
+#mfa-app .mfa-header,#mfa-app .mfa-body,#mfa-app .mfa-site-footer-inner{width:min(100% - 28px,560px)}
+#mfa-app .mfa-header{padding:22px 20px!important}
+#mfa-app .mfa-header .mfa-intro-grid{grid-template-columns:1fr}
+#mfa-app .mfa-intro-badge{justify-self:start}
+#mfa-app .mfa-card{padding:22px 18px!important}
+#mfa-app .mfa-accordion-name{font-size:20px!important}
+#mfa-app .mfa-site-footer-bottom{grid-template-columns:1fr;gap:4px}
+#mfa-app .mfa-site-footer-legal{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;text-align:left}
+}
+
+#mfa-app .mfa-header,#mfa-app .mfa-body{width:min(1440px,calc(100% - 48px))!important}
+#mfa-app .mfa-card{width:100%}
+#mfa-app .mfa-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+@media(min-width:1280px){
+#mfa-app .mfa-table{min-width:100%!important;width:100%!important;table-layout:fixed!important}
+#mfa-app .mfa-table th,#mfa-app .mfa-table td{padding-left:10px!important;padding-right:10px!important}
+#mfa-app .mfa-row-input{width:100%!important;min-width:0!important}
+}
+
+#mfa-app #mfa-pdf,#mfa-app #mfa-agenda{background:#4ca8eb!important;border-color:#4ca8eb!important;color:#06101d!important}
+#mfa-app #mfa-pdf:hover,#mfa-app #mfa-agenda:hover{background:#3d95d2!important;border-color:#3d95d2!important;color:#06101d!important}
+
+@media(max-width:980px){
+#mfa-app .mfa-site-header-inner,#mfa-app .mfa-header,#mfa-app .mfa-body,#mfa-app .mfa-site-footer-inner{width:min(100% - 36px,760px)!important}
+}
+
+@media(max-width:640px){
+#mfa-app .mfa-site-header-inner,#mfa-app .mfa-header,#mfa-app .mfa-body,#mfa-app .mfa-site-footer-inner{width:min(100% - 28px,560px)!important}
+}
+
+#mfa-app .mfa-card .mfa-btn-row > #mfa-download-pdf,
+#mfa-app .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary{
+background:#4ca8eb!important;border:1px solid #4ca8eb!important;color:#06101d!important;opacity:1!important
+}
+
+#mfa-app.mfa-dark .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary,
+#mfa-app:not(.mfa-dark) .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary{
+background:#4ca8eb!important;border-color:#4ca8eb!important;color:#06101d!important
+}
+
+#mfa-app .mfa-card .mfa-btn-row > #mfa-download-pdf:hover,
+#mfa-app .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary:hover,
+#mfa-app.mfa-dark .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary:hover,
+#mfa-app:not(.mfa-dark) .mfa-card .mfa-btn-row > a.mfa-btn.mfa-btn-secondary:hover{
+background:#3d95d2!important;border-color:#3d95d2!important;color:#06101d!important;opacity:1!important
+}
+</style>
+
+<script>
+(function(){
+const SITE_LOGO_URL="../assets/map-logo-web.webp";
+const LOGO_URL="https://luiscalvo-chino.github.io/Chino-PC-Master/imagenes/MAP%20Logo.png";
+const CALENDAR_URL="../agenda/";
+const NAME_MAX_LENGTH=19;
+
+const CURRENCIES={USD:{label:"Dólares — USD",symbol:"$"},CRC:{label:"Costa Rica — Colón costarricense",symbol:"₡"},EUR:{label:"Euros — EUR",symbol:"€"},MXN:{label:"México — Peso mexicano",symbol:"$"},COP:{label:"Colombia — Peso colombiano",symbol:"$"},CLP:{label:"Chile — Peso chileno",symbol:"$"},ARS:{label:"Argentina — Peso argentino",symbol:"$"},UYU:{label:"Uruguay — Peso uruguayo",symbol:"$"},PEN:{label:"Perú — Sol",symbol:"S/"},PYG:{label:"Paraguay — Guaraní",symbol:"₲"},BRL:{label:"Brasil — Real",symbol:"R$"},BOB:{label:"Bolivia — Boliviano",symbol:"Bs"},HNL:{label:"Honduras — Lempira",symbol:"L"},GTQ:{label:"Guatemala — Quetzal",symbol:"Q"},NIO:{label:"Nicaragua — Córdoba",symbol:"C$"},DOP:{label:"República Dominicana — Peso dominicano",symbol:"RD$"},PAB:{label:"Panamá — Balboa",symbol:"B/."}};
+const COLORS={ingresos:"#081F5C",totalIngresos:"#9FCE63",totalGastos:"#B02418",saldo:"#EDEDED",INVERTIR:"#75FB50",AHORRAR:"#2F6EBA",DAR:"#71F3FD",APRENDER:"#6C1280",DISFRUTAR:"#E234F7",VIVIR:"#B95F29",PLANIFICAR:"#F5C242",diferencia:"#7B611D"};
+const JAR_ORDER=["INVERTIR","AHORRAR","DAR","APRENDER","DISFRUTAR","VIVIR","PLANIFICAR"];
+const NEW_ROW_NAME={INVERTIR:"Nueva Inversión",AHORRAR:"Nuevo Ahorro",DAR:"Nueva Donación",APRENDER:"Nuevo Aprendizaje",DISFRUTAR:"Nuevo Disfrute",VIVIR:"Nuevo Gasto",PLANIFICAR:"Nuevo Gasto"};
+const currentYear=new Date().getFullYear();
+let initialDarkMode=true;
+try{initialDarkMode=localStorage.getItem("map-theme")!=="light"}catch(e){}
+
+const state={
+darkMode:initialDarkMode,
+search:{VIVIR:"",PLANIFICAR:""},
+expandedJars:{INVERTIR:false,AHORRAR:false,DAR:false,APRENDER:false,DISFRUTAR:false,VIVIR:false,PLANIFICAR:false},
+config:{pdfName:"",mapName:"Mapa Financiero Anual "+currentYear,year:currentYear,currency:"USD",workHours:2940,notes:""},
+incomeRows:[
+{name:"Salario principal",a:0,b:0,meta:0},
+{name:"Ingreso adicional",a:0,b:0,meta:0},
+{name:"Bonos / comision",a:0,b:0,meta:0},
+{name:"Aguinaldo",a:0,b:0,meta:0},
+{name:"Salario escolar",a:0,b:0,meta:0}
+],
+jars:{
+INVERTIR:{description:"Dinero que destinas a construir patrimonio, libertad financiera e ingresos futuros.",button:"+ Agregar inversión",rows:["Inversión 1","Inversión 2","Inversión 3","Inversión 4"].map(row)},
+AHORRAR:{description:"Dinero destinado a metas futuras, proyectos importantes o reservas de largo plazo.",button:"+ Agregar ahorro",rows:["Ahorro 1","Ahorro 2","Ahorro 3","Ahorro 4"].map(row)},
+DAR:{description:"Dinero que decides compartir, donar o aportar a causas, personas o proyectos importantes para ti.",button:"+ Agregar donación",rows:["Donación 1","Donación 2","Donación 3","Donación 4"].map(row)},
+APRENDER:{description:"Dinero que inviertes en educación, crecimiento personal, habilidades, cursos, libros o mentorías.",button:"+ Agregar aprendizaje",rows:["Aprendizaje 1","Aprendizaje 2","Aprendizaje 3","Aprendizaje 4"].map(row)},
+DISFRUTAR:{description:"Dinero separado intencionalmente para recreación, experiencias, gustos y disfrute sin culpa.",button:"+ Agregar disfrute",rows:["Disfrute 1","Disfrute 2","Disfrute 3"].map(row)},
+VIVIR:{description:"Tus gastos mensuales recurrentes para sostener tu estilo de vida.",button:"+ Agregar gasto mensual",rows:["Hipoteca Casa","Carro 1","Carro 2","Prestamo 1","Prestamo 2","Tarjeta 1","Tarjeta 2","Deuda Est. 1","Deuda Est. 2","Internet","Gas","Seguros","Alquiler","Condominio","Luz","Agua","Cable","Super 1","Super 2","Mayorista","Feria Agricultor","Tienda Conv. 1","Tienda Conv. 2","Belleza","Barberia","Gimnasio P1","Gimnasio P2","Deporte P1","Deporte P2","Farmacia","Psicologo","Terapeuta","Seguro Medico","Celular P1","Celular P2","Celular Hijo 1","Celular Hijo 2","Educacion H1","Educacion H2","Extras Hijo 1","Extras Hijo 2","Tutorias Hijo 1","Tutorias Hijo 2","Transporte P1","Transporte P2","Comida Afuera","Salidas FDS","Mesada Hijo 1","Mesada Hijo 2","Regalos Hijos","Recreacion","Hobbies","YouTube Premium","iTunes","Spotify","Suscripciones","Empleada Dom.","CCSS Empleada","Seguro Empleada","Jardinero","CCSS Jardinero","Seguro Jardinero","Chofer/Mensajero","CCSS Chofer","Seguro Chofer","Comida Mascotas","Juguetes Mascotas","Veterinario","Pelo Mascotas","QuickPass 1","QuickPass 2","Parqueos","Lavado Carros"].map(row)},
+PLANIFICAR:{description:"Gastos que ocurren una o dos veces al año.",button:"+ Agregar gasto anual",rows:["Imp. Municipales","Imp. Territoriales","Mantenimiento","Aceite","Keratina","Seguro Mayor 1","Seguro Mayor 2","Seguro Vida 1","Seguro Vida 2","Celular Nuevo 1","Celular Nuevo 2","Ropa 1","Ropa 2","Ropa Hijo 1","Ropa Hijo 2","Art. Deportivos","Accesorios","Seguro Veh. 1","Seguro Veh. 2","Mant. Veh. 1","Mant. Veh. 2","Vacaciones Dic","Vacaciones Medio","Semana Santa","Cumpleaños 1","Cumpleaños 2","Cumple Hijo 1","Cumple Hijo 2","Cena Navidad","Fiesta Fin Año","Matricula 1","Matricula 2","Utiles Hijo 1","Utiles Hijo 2","Extras Hijo 1","Extras Hijo 2","Regalo Cumple 1","Regalo Cumple 2","Regalo Hijo 1","Regalo Hijo 2","Reg. Familia","Reg. Amigos","Navidad P1","Navidad P2","Navidad Hijos","Aniversario","Dia Padre","Dia Madre","Dia Niño","Aguinaldo 1","Liquidacion 1","Aguinaldo 2","Liquidacion 2","Marchamo 1","Marchamo 2","RTV 1","RTV 2"].map(row)}
+}
+};
+
+const app=document.getElementById("mfa-app");
+
+function row(name){return{name:limitName(name),a:0,b:0,meta:0}}
+function limitName(value){return String(value||"").slice(0,NAME_MAX_LENGTH)}
+function getCurrency(){return CURRENCIES[state.config.currency]||CURRENCIES.USD}
+function n(value){const cleaned=String(value||"").replace(/,/g,"").replace(/[^\d.-]/g,"").trim();const num=Number(cleaned);return Number.isFinite(num)?num:0}
+function fmt(value){const currency=getCurrency();return currency.symbol+" "+Number(value||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2})}
+
+function getPdfCurrencyPrefix(){
+const code=state.config.currency;
+const pdfSafeOverrides={CRC:"CRC",PYG:"PYG",EUR:"EUR"};
+if(pdfSafeOverrides[code])return pdfSafeOverrides[code];
+const currency=CURRENCIES[code]||CURRENCIES.USD;
+return currency.symbol;
+}
+
+function fmtPdf(value){
+const prefix=getPdfCurrencyPrefix();
+const amount=Number(value||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+return prefix+" "+amount;
+}
+
+function pdfCurrencyDisplayLabel(){return getPdfCurrencyPrefix()+" — "+getCurrency().label}
+function moneyInputValue(value){const number=n(value);return number?fmt(number):""}
+function rawInputValue(value){const number=n(value);return number?String(number):""}
+function pct(value){return Number(value||0).toFixed(2)+"%"}
+function pctRounded(value){return Math.round(Number(value||0)*100)/100}
+
+function rowCalc(r){
+const a=n(r.a),b=n(r.b),c=a*12+b,monthly=c/12,perWorkHour=c/Math.max(n(state.config.workHours),1),perLifeHour=c/8760,meta=n(r.meta),diff=meta-c;
+return{a,b,c,monthly,perWorkHour,perLifeHour,meta,diff};
+}
+
+function columnTotals(rows){
+return rows.reduce((totals,r)=>{
+const c=rowCalc(r);
+totals.a+=c.a;totals.b+=c.b;totals.c+=c.c;totals.monthly+=c.monthly;totals.perWorkHour+=c.perWorkHour;totals.perLifeHour+=c.perLifeHour;totals.meta+=c.meta;totals.diff+=c.diff;
+return totals;
+},{a:0,b:0,c:0,monthly:0,perWorkHour:0,perLifeHour:0,meta:0,diff:0});
+}
+
+function rowsTotal(rows){return columnTotals(rows).c}
+function incomeTotal(){return rowsTotal(state.incomeRows)}
+function jarTotal(key){return rowsTotal(state.jars[key].rows)}
+function expensesTotal(){return JAR_ORDER.reduce((sum,key)=>sum+jarTotal(key),0)}
+function isBalanced(){const income=incomeTotal(),expenses=expensesTotal();return income>0&&Math.abs(income-expenses)<.01}
+function jarPercent(key){const income=incomeTotal();if(!income)return 0;return jarTotal(key)/income*100}
+
+function buildHeader(type){
+const isIncome=type==="income";
+const top=isIncome?["INGRESOS","INGRESOS A","INGRESOS B","INGRESOS C","INGRESOS","INGRESOS","INGRESOS","INGRESOS","DIFERENCIA","ACCIONES"]:["GASTOS","GASTOS A","GASTOS B","GASTOS C","GASTOS","GASTOS","GASTOS","GASTOS","DIFERENCIA","ACCIONES"];
+const subs=isIncome?["Tipo de ingresos","Mensuales","Anuales adicionales","Anuales totales<br>A x 12 meses + B","Anuales totales mensualizados<br>C ÷ 12 meses","Por hora trabajada<br>C ÷ horas trabajadas al año","Por hora de vida<br>C ÷ 8760 horas anuales","Nueva meta anual","Nueva meta - Ingresos C",""]:["Rubro","Mensuales","Anuales adicionales","Anuales totales<br>A x 12 meses + B","Anuales totales mensualizados<br>C ÷ 12 meses","Por hora trabajada<br>C ÷ horas trabajadas al año","Por hora de vida<br>C ÷ 8760 horas anuales","Nuevo presupuesto anual","Nuevo presupuesto anual - Gastos C",""];
+return`<thead><tr>${top.map((h,i)=>`<th class="${i===8?"mfa-top-head mfa-diff-head":"mfa-top-head"}">${h}</th>`).join("")}</tr><tr>${subs.map(h=>`<th class="mfa-sub-head">${h}</th>`).join("")}</tr></thead>`;
+}
+
+function renderTotalRow(rows,label){
+const t=columnTotals(rows);
+return`<tr class="mfa-total-row"><td class="mfa-total-label">${label}</td><td class="mfa-calc-cell">${fmt(t.a)}</td><td class="mfa-calc-cell">${fmt(t.b)}</td><td class="mfa-calc-cell">${fmt(t.c)}</td><td class="mfa-calc-cell">${fmt(t.monthly)}</td><td class="mfa-calc-cell">${fmt(t.perWorkHour)}</td><td class="mfa-calc-cell">${fmt(t.perLifeHour)}</td><td class="mfa-calc-cell">${fmt(t.meta)}</td><td class="mfa-calc-cell">${fmt(t.diff)}</td><td class="mfa-action-cell"></td></tr>`;
+}
+
+function rowMatchesSearch(rowName,jarKey){if(!state.search[jarKey])return true;return String(rowName||"").toLowerCase().includes(state.search[jarKey].toLowerCase())}
+
+function renderTableRows(rows,type,jarKey){
+return rows.map((r,index)=>{
+const c=rowCalc(r);
+const base=type==="income"?`incomeRows.${index}`:`jars.${jarKey}.rows.${index}`;
+const hidden=jarKey&&state.search[jarKey]&&!rowMatchesSearch(r.name,jarKey)?"display:none;":"";
+return`<tr data-row-name="${escapeHtml(r.name)}" data-search-row="${jarKey||""}" style="${hidden}"><td><input class="mfa-row-input" value="${escapeHtml(r.name)}" data-path="${base}.name" maxlength="${NAME_MAX_LENGTH}" title="Máximo ${NAME_MAX_LENGTH} caracteres"></td><td><input class="mfa-row-input mfa-money" value="${moneyInputValue(r.a)}" data-path="${base}.a" data-money="true" inputmode="decimal"></td><td><input class="mfa-row-input mfa-money" value="${moneyInputValue(r.b)}" data-path="${base}.b" data-money="true" inputmode="decimal"></td><td class="mfa-calc-cell">${fmt(c.c)}</td><td class="mfa-calc-cell">${fmt(c.monthly)}</td><td class="mfa-calc-cell">${fmt(c.perWorkHour)}</td><td class="mfa-calc-cell">${fmt(c.perLifeHour)}</td><td><input class="mfa-row-input mfa-money" value="${moneyInputValue(r.meta)}" data-path="${base}.meta" data-money="true" inputmode="decimal"></td><td class="mfa-calc-cell">${fmt(c.diff)}</td><td class="mfa-action-cell"><button class="mfa-btn mfa-btn-danger mfa-btn-small" data-delete-type="${type}" data-delete-key="${jarKey||""}" data-delete-index="${index}">Eliminar</button></td></tr>`;
+}).join("");
+}
+
+function renderSearchBox(key){
+if(!["VIVIR","PLANIFICAR"].includes(key))return"";
+return`<div class="mfa-search-box"><label>${key==="VIVIR"?"Buscar gasto mensual":"Buscar gasto anual"}</label><input class="mfa-input" data-search-jar="${key}" value="${escapeHtml(state.search[key])}" placeholder="${key==="VIVIR"?"Ejemplo: celular, transporte, seguro...":"Ejemplo: marchamo, vacaciones, regalos..."}"></div>`;
+}
+
+function renderAccordionSection(key){
+const jar=state.jars[key],expanded=state.expandedJars[key],total=jarTotal(key),percent=jarPercent(key),color=COLORS[key],textColor=needsDarkText(key)?"#111827":"#ffffff";
+return`<div class="mfa-accordion-item"><button class="mfa-accordion-bar" data-toggle-jar="${key}" style="background:${color}; color:${textColor};"><div class="mfa-accordion-name">${key}</div><div class="mfa-accordion-meta">${pct(percent)}</div><div class="mfa-accordion-meta">${fmt(total)}</div><div class="mfa-accordion-icon">${expanded?"−":"+"}</div></button>${expanded?`<div class="mfa-accordion-detail"><p class="mfa-accordion-description">${jar.description}</p>${renderSearchBox(key)}<div class="mfa-table-wrap"><table class="mfa-table">${buildHeader("expense")}<tbody>${renderTableRows(jar.rows,"expense",key)}${renderTotalRow(jar.rows,"Total "+key)}</tbody></table></div><button class="mfa-btn mfa-btn-secondary mfa-btn-small" data-add-jar="${key}">${jar.button}</button></div>`:""}</div>`;
+}
+
+function renderBalancePanel(){
+const income=incomeTotal(),expenses=expensesTotal(),diff=income-expenses;
+let message="";
+if(income<=0)message=`<div class="mfa-message mfa-message-warning">Ingresa al menos una fuente de ingreso para continuar con tu Mapa Financiero Anual.</div>`;
+else if(expenses<income)message=`<div class="mfa-message mfa-message-warning">Tienes ingreso sin asignar. Asigna el saldo restante a uno o varios frascos hasta llegar al 100%.</div>`;
+else if(expenses>income)message=`<div class="mfa-message mfa-message-critical">Tu mapa está sobreasignado. Estás asignando más dinero del que ingresa. Ajusta tus frascos hasta que el total asignado sea igual al total de ingresos.</div>`;
+return`<div class="mfa-balance-panel"><div class="mfa-balance-row"><div class="mfa-balance-label mfa-total-ingresos">TOTAL DE INGRESOS</div><div class="mfa-balance-value mfa-total-ingresos">${fmt(income)}</div></div><div class="mfa-balance-row"><div class="mfa-balance-label mfa-total-gastos">TOTAL DE GASTOS</div><div class="mfa-balance-value mfa-total-gastos">${fmt(expenses)}</div></div><div class="mfa-balance-row"><div class="mfa-balance-label mfa-saldo">SALDO</div><div class="mfa-balance-value mfa-saldo">${fmt(diff)}</div></div></div>${message}`;
+}
+
+function getWarnings(){
+const warnings=[],p={};
+JAR_ORDER.forEach(key=>p[key]=pctRounded(jarPercent(key)));
+if(p.VIVIR>55)warnings.push("VIVIR representa más del 55% de tus ingresos. Puede ser una oportunidad para revisar gastos mensuales, deudas y compromisos fijos.");
+if(p.PLANIFICAR>15)warnings.push("PLANIFICAR supera el 15% de tus ingresos. Revisa si tus gastos anuales están presionando demasiado tu flujo.");
+if(p.INVERTIR<10)warnings.push("INVERTIR está por debajo del 10% de tus ingresos. Puede ser una oportunidad para fortalecer la construcción de patrimonio.");
+if(p.DISFRUTAR>10)warnings.push("DISFRUTAR supera el 10% de tus ingresos. Revisa si el disfrute está desplazando otros frascos importantes.");
+if(p.DISFRUTAR<5)warnings.push("DISFRUTAR está por debajo del 5% de tus ingresos. Puede ser una oportunidad para incluir más disfrute intencional en tu mapa.");
+if(p.DAR>10)warnings.push("DAR supera el 10% de tus ingresos. Revisa si tu generosidad está alineada con tu flujo disponible.");
+if(p.DAR<5)warnings.push("DAR está por debajo del 5% de tus ingresos. Puede ser una oportunidad para revisar el espacio que quieres darle a la generosidad.");
+if(p.APRENDER>10)warnings.push("APRENDER supera el 10% de tus ingresos. Revisa si tu inversión en crecimiento está equilibrada con tus demás frascos.");
+if(p.APRENDER<5)warnings.push("APRENDER está por debajo del 5% de tus ingresos. Puede ser una oportunidad para invertir más en educación y crecimiento.");
+if(p.AHORRAR>15)warnings.push("AHORRAR supera el 15% de tus ingresos. Es positivo ahorrar, pero revisa que no afecte tu liquidez o disfrute presente.");
+if(p.AHORRAR<5)warnings.push("AHORRAR está por debajo del 5% de tus ingresos. Puede ser una oportunidad para fortalecer tus metas futuras y reservas.");
+return warnings;
+}
+
+function pieGradient(){
+let start=0;
+const parts=JAR_ORDER.map(key=>{const value=jarPercent(key),end=start+value,segment=`${COLORS[key]} ${start}% ${end}%`;start=end;return segment});
+return`conic-gradient(${parts.join(", ")})`;
+}
+
+function renderReview(){
+const income=incomeTotal(),expenses=expensesTotal(),warnings=getWarnings();
+return`<div class="mfa-card" id="mfa-review"><h2>Revisión del plan</h2><p>Revisa cómo se distribuye tu ingreso anual entre los diferentes frascos de tu Mapa Financiero Anual.</p><div class="mfa-kpi-grid"><div class="mfa-kpi"><div class="mfa-kpi-label">Ingresos anuales</div><div class="mfa-kpi-value">${fmt(income)}</div></div><div class="mfa-kpi"><div class="mfa-kpi-label">Gastos anuales</div><div class="mfa-kpi-value">${fmt(expenses)}</div></div><div class="mfa-kpi"><div class="mfa-kpi-label">Flujo libre anual</div><div class="mfa-kpi-value">${fmt(income-expenses)}</div></div><div class="mfa-kpi"><div class="mfa-kpi-label">Ingresos mensualizados</div><div class="mfa-kpi-value">${fmt(income/12)}</div></div><div class="mfa-kpi"><div class="mfa-kpi-label">Gastos mensualizados</div><div class="mfa-kpi-value">${fmt(expenses/12)}</div></div><div class="mfa-kpi"><div class="mfa-kpi-label">Porcentaje asignado</div><div class="mfa-kpi-value">${pct(expenses/income*100)}</div></div></div><div class="mfa-review-grid"><div><p><strong>Distribución porcentual de tus ingresos por frasco.</strong></p><div class="mfa-pie" style="background:${pieGradient()}"></div></div><div class="mfa-legend">${JAR_ORDER.map(key=>`<div class="mfa-legend-item"><span class="mfa-color-dot" style="background:${COLORS[key]}"></span><strong>${key}</strong><span>${pct(jarPercent(key))}</span></div>`).join("")}</div></div>${warnings.length?`<div style="margin-top:20px;"><h3 style="color:var(--mfa-blue);">Oportunidades de mejora</h3>${warnings.map(w=>`<div class="mfa-message mfa-message-warning">⚠️ ${w}</div>`).join("")}</div>`:""}</div><div class="mfa-card"><h2>Notas</h2><p>Antes de descargar tu PDF, escribe tus reflexiones principales:</p><p>- ¿Qué ajustes quieres hacer este año?<br>- ¿Qué metas quieres priorizar?<br>- ¿Qué conversaciones pendientes necesitas tener con tu pareja, familia o contigo mismo?</p><textarea class="mfa-textarea" data-config="notes" data-max-lines="15" placeholder="Escribe tus notas aquí...">${escapeHtml(state.config.notes)}</textarea><div class="mfa-btn-row"><button class="mfa-btn" id="mfa-download-pdf">Descargar PDF</button><a class="mfa-btn mfa-btn-secondary" href="${CALENDAR_URL}">Agendar sesión 1 a 1</a></div></div>`;
+}
+
+function render(){
+const income=incomeTotal(),balanced=isBalanced(),currency=getCurrency();
+app.classList.toggle("mfa-dark",state.darkMode);
+const themeLabel=state.darkMode?"Light":"Dark";
+const themeIcon=state.darkMode?"☀":"☾";
+
+app.innerHTML=`
+<div class="mfa-wrapper">
+<header class="mfa-site-header">
+<div class="mfa-site-header-inner">
+<a class="mfa-site-logo" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors">
+<img src="${SITE_LOGO_URL}" alt="MAP Financial Advisors" width="600" height="453">
+</a>
+<nav class="mfa-site-nav" aria-label="Navegación de la herramienta">
+<a href="../inicio/">Inicio</a>
+<a href="../presupuesto-anual/">Conozca la herramienta</a>
+</nav>
+<div class="mfa-site-controls">
+<a class="mfa-site-cta" href="${CALENDAR_URL}" rel="noopener">Agendar asesoría</a>
+<button type="button" class="mfa-theme-toggle" id="mfa-toggle-theme" aria-label="Cambiar a modo ${state.darkMode?"claro":"oscuro"}">
+<span aria-hidden="true">${themeIcon}</span><span>${themeLabel}</span>
+</button>
+</div>
+</div>
+</header>
+
+<section class="mfa-header">
+<div class="mfa-intro-grid">
+<div class="mfa-intro-copy">
+<div class="mfa-intro-eyebrow">Herramienta de organización financiera</div>
+<h1>Mapa Financiero Anual</h1>
+<p>Construya su Mapa Financiero Anual asignando el 100% de sus ingresos a los frascos que organizan sus decisiones durante el año.</p>
+</div>
+<div class="mfa-intro-badge">Datos privados en su navegador</div>
+</div>
+</section>
+
+<div class="mfa-body">
+<div class="mfa-card">
+<h2>Configure su mapa</h2>
+<p>Antes de empezar, configure su Mapa Financiero Anual. Utilice siempre la misma unidad para todos los montos.</p>
+<div class="mfa-grid">
+<div class="mfa-field"><label>Nombre para el PDF</label><input class="mfa-input" data-config="pdfName" value="${escapeHtml(state.config.pdfName)}" placeholder="Nombre Apellidos"></div>
+<div class="mfa-field"><label>Nombre del mapa</label><input class="mfa-input" data-config="mapName" value="${escapeHtml(state.config.mapName)}"></div>
+<div class="mfa-field"><label>Año del mapa</label><input class="mfa-input" data-config="year" value="${state.config.year}" inputmode="numeric"></div>
+<div class="mfa-field"><label>Moneda</label><select class="mfa-select" data-config="currency">${Object.keys(CURRENCIES).map(code=>`<option value="${code}" ${state.config.currency===code?"selected":""}>${CURRENCIES[code].symbol} — ${CURRENCIES[code].label}</option>`).join("")}</select><small>Seleccione la moneda que quiere visualizar en su Mapa Financiero Anual.</small></div>
+<div class="mfa-field"><label>Horas trabajadas al año</label><input class="mfa-input" data-config="workHours" value="${state.config.workHours}" inputmode="numeric"><small>Este valor se utiliza para calcular cuánto representa cada monto por hora trabajada. Si no sabe qué poner, puede dejar el valor recomendado.</small></div>
+<div class="mfa-currency-preview"><div class="mfa-currency-symbol">${currency.symbol}</div><div><strong>Moneda seleccionada</strong><div class="mfa-currency-name">${currency.label}</div><div style="margin-top:6px;font-weight:800;">Ejemplo: ${fmt(1000000)}</div></div></div>
+</div>
+</div>
+
+<div class="mfa-card">
+<div class="mfa-section-title" style="background:${COLORS.ingresos};"><span>INGRESOS</span><span>${fmt(income)}</span></div>
+<div class="mfa-description">Todo el dinero que recibe durante el año, ya sea mensual, variable o anual.</div>
+<div class="mfa-table-wrap"><table class="mfa-table">${buildHeader("income")}<tbody>${renderTableRows(state.incomeRows,"income")}${renderTotalRow(state.incomeRows,"Total de ingresos")}</tbody></table></div>
+<button class="mfa-btn mfa-btn-secondary mfa-btn-small" id="mfa-add-income">+ Agregar ingreso</button>
+</div>
+
+${income>0?`
+<div class="mfa-card"><h2>Frascos</h2><p>Asigne sus ingresos a los frascos. Haga clic en cada barra de color para desplegar o cerrar el detalle.</p>${renderBalancePanel()}<div class="mfa-accordion">${JAR_ORDER.map(renderAccordionSection).join("")}</div></div>
+<div class="mfa-card"><h2>Balance del mapa</h2>${renderBalancePanel()}</div>
+${balanced?renderReview():""}
+`:`<div class="mfa-message mfa-message-warning">Ingrese al menos una fuente de ingreso para continuar con su Mapa Financiero Anual.</div>`}
+</div>
+
+<footer class="mfa-site-footer">
+<div class="mfa-site-footer-inner">
+<div class="mfa-site-footer-main">
+<a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img src="${SITE_LOGO_URL}" alt="MAP Financial Advisors" class="mfa-site-footer-logo" width="600" height="453"></a>
+<a class="mfa-site-footer-domain" href="../inicio/">mapfinancialadvisors.com</a>
+</div>
+<div class="mfa-site-footer-bottom">
+<span>© ${new Date().getFullYear()} MAP Financial Advisors.</span>
+<span class="mfa-site-footer-legal"><span>Herramienta educativa y de planificación. No sustituye una asesoría patrimonial personalizada.</span><a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a></span>
+</div>
+</div>
+</footer>
+</div>`;
+
+bindEvents();
+}
+
+function updateConfigValue(element){
+const key=element.getAttribute("data-config");
+let value=element.value;
+if(key==="notes"){
+value=String(value||"").replace(/\r\n?/g,"\n").split("\n").slice(0,15).join("\n");
+if(element.value!==value)element.value=value;
+}
+state.config[key]=value;
+if(key==="workHours"||key==="year")state.config[key]=n(value);
+}
+
+function applySearchFilter(key){
+const term=String(state.search[key]||"").toLowerCase();
+app.querySelectorAll(`[data-search-row="${key}"]`).forEach(row=>{
+const name=String(row.getAttribute("data-row-name")||"").toLowerCase();
+row.style.display=!term||name.includes(term)?"":"none";
+});
+}
+
+function bindEvents(){
+const themeBtn=document.getElementById("mfa-toggle-theme");
+if(themeBtn)themeBtn.addEventListener("click",()=>{
+  state.darkMode=!state.darkMode;
+  try{localStorage.setItem("map-theme",state.darkMode?"dark":"light")}catch(e){}
+  render();
+});
+app.querySelectorAll("[data-toggle-jar]").forEach(btn=>{btn.addEventListener("click",e=>{const key=e.currentTarget.getAttribute("data-toggle-jar");state.expandedJars[key]=!state.expandedJars[key];render()})});
+app.querySelectorAll("[data-search-jar]").forEach(input=>{input.addEventListener("input",e=>{const key=e.target.getAttribute("data-search-jar");state.search[key]=e.target.value;applySearchFilter(key)})});
+app.querySelectorAll("[data-config]").forEach(input=>{input.addEventListener("input",e=>updateConfigValue(e.target));input.addEventListener("change",e=>{updateConfigValue(e.target);render()});input.addEventListener("blur",e=>{updateConfigValue(e.target);render()})});
+app.querySelectorAll("[data-path]").forEach(input=>{
+input.addEventListener("focus",e=>{if(e.target.getAttribute("data-money")==="true"){const value=getPath(e.target.getAttribute("data-path"));e.target.value=rawInputValue(value);setTimeout(()=>e.target.select(),0)}});
+input.addEventListener("click",e=>{if(e.target.getAttribute("data-money")==="true"){setTimeout(()=>e.target.select(),0)}});
+input.addEventListener("input",e=>{setPath(e.target.getAttribute("data-path"),e.target.value)});
+input.addEventListener("change",e=>{setPath(e.target.getAttribute("data-path"),e.target.value);render()});
+input.addEventListener("blur",e=>{setPath(e.target.getAttribute("data-path"),e.target.value);render()});
+});
+const addIncome=document.getElementById("mfa-add-income");
+if(addIncome)addIncome.addEventListener("click",()=>{state.incomeRows.push({name:"Nuevo Ingreso",a:0,b:0,meta:0});render()});
+app.querySelectorAll("[data-add-jar]").forEach(btn=>{btn.addEventListener("click",e=>{const key=e.target.getAttribute("data-add-jar");state.jars[key].rows.push({name:limitName(NEW_ROW_NAME[key]||"Nuevo Gasto"),a:0,b:0,meta:0});state.expandedJars[key]=true;render()})});
+app.querySelectorAll("[data-delete-type]").forEach(btn=>{btn.addEventListener("click",e=>{const type=e.target.getAttribute("data-delete-type"),key=e.target.getAttribute("data-delete-key"),index=Number(e.target.getAttribute("data-delete-index"));if(type==="income")state.incomeRows.splice(index,1);else{state.jars[key].rows.splice(index,1);state.expandedJars[key]=true}render()})});
+const pdfBtn=document.getElementById("mfa-download-pdf");
+if(pdfBtn)pdfBtn.addEventListener("click",generatePdf);
+}
+
+function getPath(path){const parts=path.split(".");let target=state;for(let i=0;i<parts.length;i++)target=target[parts[i]];return target}
+function setPath(path,value){const parts=path.split(".");let target=state;for(let i=0;i<parts.length-1;i++)target=target[parts[i]];const last=parts[parts.length-1];if(last==="name")target[last]=limitName(value);else target[last]=["a","b","meta"].includes(last)?n(value):value}
+function needsDarkText(key){return["INVERTIR","DAR","PLANIFICAR"].includes(key)}
+function escapeHtml(str){return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function rowHasValue(r){const c=rowCalc(r);return Math.abs(c.a)>0||Math.abs(c.b)>0||Math.abs(c.meta)>0||Math.abs(c.c)>0}
+function filteredRows(rows){return rows.filter(rowHasValue)}
+function hexToRgb(hex){const clean=String(hex||"#000000").replace("#","");return{r:parseInt(clean.substring(0,2),16),g:parseInt(clean.substring(2,4),16),b:parseInt(clean.substring(4,6),16)}}
+function readableColor(hex){const rgb=hexToRgb(hex),brightness=(rgb.r*299+rgb.g*587+rgb.b*114)/1000;return brightness>150?"#111827":"#ffffff"}
+
+async function mfaPdfImageData(url){
+return new Promise((resolve,reject)=>{
+const img=new Image();
+img.crossOrigin="anonymous";
+img.onload=()=>{
+try{
+const canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth||img.width;
+canvas.height=img.naturalHeight||img.height;
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0);
+resolve(canvas.toDataURL("image/png"));
+}catch(e){reject(e)}
+};
+img.onerror=reject;
+img.src=url+(url.includes("?")?"&":"?")+"pdf="+Date.now();
+});
+}
+
+async function generatePdf(){
+if(!isBalanced())return;
+if(!window.jspdf||!window.jspdf.jsPDF){
+alert("No se pudo cargar el generador de PDF. Recargue la página e inténtelo nuevamente.");
+return;
+}
+
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF({orientation:"landscape",unit:"pt",format:"letter",compress:true});
+const pageW=doc.internal.pageSize.getWidth();
+const pageH=doc.internal.pageSize.getHeight();
+const margin=24;
+const usableW=pageW-margin*2;
+const bottomLimit=pageH-58;
+const headerCardH=54;
+let y=margin;
+
+let logoData=null;
+try{logoData=await mfaPdfImageData(LOGO_URL)}catch(e){}
+
+const baseCol=[
+{key:"name",w:106,align:"left"},
+{key:"a",w:72,align:"right"},
+{key:"b",w:76,align:"right"},
+{key:"c",w:82,align:"right"},
+{key:"monthly",w:82,align:"right"},
+{key:"perWorkHour",w:82,align:"right"},
+{key:"perLifeHour",w:76,align:"right"},
+{key:"meta",w:82,align:"right"},
+{key:"diff",w:86,align:"right",isDifference:true}
+];
+
+const baseTableW=baseCol.reduce((s,c)=>s+c.w,0);
+const tableX=margin;
+const tableW=usableW;
+const scale=tableW/baseTableW;
+const col=baseCol.map(c=>Object.assign({},c,{w:c.w*scale}));
+const rowH=16;
+const totalH=17;
+const headerTopH=18;
+const headerSubH=48;
+const labelW=175;
+const radius=9;
+
+function setFill(hex){const c=hexToRgb(hex);doc.setFillColor(c.r,c.g,c.b)}
+function setText(hex){const c=hexToRgb(hex);doc.setTextColor(c.r,c.g,c.b)}
+function setDraw(hex){const c=hexToRgb(hex);doc.setDrawColor(c.r,c.g,c.b)}
+function rect(x,y,w,h,fillColor,strokeColor){if(fillColor)setFill(fillColor);setDraw(strokeColor||"#CBD5E1");doc.rect(x,y,w,h,fillColor?"FD":"S")}
+function roundRect(x,y,w,h,r,fillColor,strokeColor){if(fillColor)setFill(fillColor);setDraw(strokeColor||fillColor||"#CBD5E1");doc.setLineWidth(.45);doc.roundedRect(x,y,w,h,r,r,fillColor?"FD":"S")}
+function text(value,x,y,options={}){if(doc.setCharSpace)doc.setCharSpace(0);doc.text(String(value??""),x,y,options)}
+function addLogo(x,y,maxW,maxH){if(!logoData)return;try{const p=doc.getImageProperties(logoData),ratio=p.width/p.height;let w=maxW,h=w/ratio;if(h>maxH){h=maxH;w=h*ratio}doc.addImage(logoData,"PNG",x,y,w,h)}catch(e){}}
+function drawTopRoundedBand(x,y,w,h,r,color,stroke){roundRect(x,y,w,h,r,color,stroke||color);setFill(color);doc.rect(x,y+r,w,h-r,"F")}
+function drawRightTopRoundedBand(x,y,w,h,r,color,stroke){roundRect(x,y,w,h,r,color,stroke||color);setFill(color);doc.rect(x,y,w-r,h,"F");doc.rect(x,y+r,w,h-r,"F")}
+function drawBottomRoundedBand(x,y,w,h,r,color,stroke){roundRect(x,y,w,h,r,color,stroke||color);setFill(color);doc.rect(x,y,w,h-r,"F")}
+function drawFullBand(x,y,w,h,color,stroke){rect(x,y,w,h,color,stroke||color)}
+function drawVerticalLines(x,y,h){let lineX=x;setDraw("#E2E8F0");doc.setLineWidth(0.4);for(let i=0;i<col.length-1;i++){lineX+=col[i].w;doc.line(lineX,y,lineX,y+h)}}
+function drawHorizontalLine(x,y,w){setDraw("#D9E1EC");doc.setLineWidth(0.4);doc.line(x,y,x+w,y)}
+function drawOuterBorder(x,y,w,h,r){setDraw("#CBD5E1");doc.setLineWidth(0.55);doc.roundedRect(x,y,w,h,r,r,"S")}
+
+function drawInternalHeader(){
+setFill("#173862");doc.rect(0,0,pageW,52,"F");
+addLogo(30,8,72,34);
+setText("#FFFFFF");doc.setFont("helvetica","bold");doc.setFontSize(10);text("MAPA FINANCIERO ANUAL",pageW-30,21,{align:"right"});
+setText("#CFE9FB");doc.setFont("helvetica","normal");doc.setFontSize(7.5);text("MAP Financial Advisors",pageW-30,34,{align:"right"});
+}
+
+function addContentPage(){doc.addPage();drawInternalHeader();y=78}
+function checkPage(neededHeight){if(y+neededHeight>bottomLimit)addContentPage()}
+
+function drawHeader(){
+setFill("#173862");doc.rect(0,0,pageW,52,"F");
+addLogo(30,8,72,34);
+setText("#FFFFFF");doc.setFont("helvetica","bold");doc.setFontSize(10);text("MAPA FINANCIERO ANUAL",pageW-30,21,{align:"right"});
+setText("#CFE9FB");doc.setFont("helvetica","normal");doc.setFontSize(7.5);text("MAP Financial Advisors",pageW-30,34,{align:"right"});
+y=78;
+setText("#102039");doc.setFont("helvetica","bold");doc.setFontSize(22);text("Mapa Financiero Anual",margin,y);
+y+=20;setText("#687386");doc.setFont("helvetica","normal");doc.setFontSize(9);text("Preparado para: "+(state.config.pdfName||"Sin nombre"),margin,y);
+y+=14;text("Nombre del mapa: "+state.config.mapName,margin,y);
+y+=14;text("Año: "+state.config.year+" | Moneda: "+pdfCurrencyDisplayLabel()+" | Fecha: "+new Date().toLocaleDateString("es-CR"),margin,y);
+y+=28;
+}
+
+function drawSummary(){
+const boxGap=14,boxW=(usableW-boxGap)/2,boxH=48;
+const items=[{label:"TOTAL DE INGRESOS",value:fmtPdf(incomeTotal()),color:COLORS.totalIngresos,text:"#FFFFFF"},{label:"TOTAL DE GASTOS",value:fmtPdf(expensesTotal()),color:COLORS.totalGastos,text:"#FFFFFF"}];
+items.forEach((item,i)=>{const x=margin+i*(boxW+boxGap);roundRect(x,y,boxW,boxH,10,item.color,item.color);setText(item.text);doc.setFont("helvetica","bold");doc.setFontSize(9);text(item.label,x+boxW/2,y+18,{align:"center"});doc.setFontSize(15);text(item.value,x+boxW/2,y+37,{align:"center"})});
+y+=66;
+}
+
+function makePieDataUrl(size){
+const canvas=document.createElement("canvas");canvas.width=size;canvas.height=size;
+const ctx=canvas.getContext("2d"),cx=size/2,cy=size/2,r=size*.46;
+ctx.clearRect(0,0,size,size);let start=-Math.PI/2;
+JAR_ORDER.forEach(key=>{const value=jarPercent(key);if(value<=0)return;const end=start+(value/100)*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end,false);ctx.closePath();ctx.fillStyle=COLORS[key];ctx.fill();start=end});
+ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle="#CBD5E1";ctx.lineWidth=2;ctx.stroke();
+return canvas.toDataURL("image/png");
+}
+
+function drawPieChart(){
+const cardH=142;roundRect(margin,y,usableW,cardH,12,"#FFFFFF","#D9E1EC");
+setText("#081F5C");doc.setFont("helvetica","bold");doc.setFontSize(11);text("Distribución por frascos",margin+18,y+22);
+const pieUrl=makePieDataUrl(520);doc.addImage(pieUrl,"PNG",margin+49,y+36,96,96);
+let legendX=margin+185,legendY=y+42;
+JAR_ORDER.forEach(key=>{roundRect(legendX,legendY-8,9,9,2,COLORS[key],COLORS[key]);setText("#111827");doc.setFont("helvetica","bold");doc.setFontSize(7.5);text(key,legendX+15,legendY);doc.setFont("helvetica","normal");text(pct(jarPercent(key)),legendX+120,legendY,{align:"right"});text(fmtPdf(jarTotal(key)),legendX+260,legendY,{align:"right"});legendY+=14});
+y+=cardH+18;
+}
+
+function drawNotes(){
+const noteText=String(state.config.notes||"").trim();
+if(!noteText)return;
+const lines=doc.splitTextToSize(noteText,usableW-28).slice(0,15);
+const noteFontSize=8,noteLineHeightFactor=1.12,noteLineHeight=noteFontSize*noteLineHeightFactor,topPadding=18,bottomPadding=11;
+const h=Math.max(40,topPadding+Math.max(0,lines.length-1)*noteLineHeight+bottomPadding);
+setText("#081F5C");doc.setFont("helvetica","bold");doc.setFontSize(12);text("Notas",margin,y);y+=10;
+roundRect(margin,y,usableW,h,10,"#F8FAFC","#D9E1EC");setText("#111827");doc.setFont("helvetica","normal");doc.setFontSize(noteFontSize);doc.text(lines,margin+14,y+topPadding,{lineHeightFactor:noteLineHeightFactor});y+=h+18;
+}
+
+function tableHeaderLabels(type){
+const isIncome=type==="income";
+const main=isIncome?"INGRESOS":"GASTOS",a=isIncome?"INGRESOS A":"GASTOS A",b=isIncome?"INGRESOS B":"GASTOS B",c=isIncome?"INGRESOS C":"GASTOS C",meta=isIncome?"Nueva Meta Anual":"Nuevo Presupuesto",diff=isIncome?"Nueva Meta -\nIngresos C":"Nueva Meta -\nGastos C";
+return{top:[main,a,b,c,main,main,main,main,"DIFERENCIA"],sub:["","Mensuales","Anuales\nAdicionales","Anuales Totales\nA x 12 meses + B","Anuales Totales\nMensualizados\nC ÷ 12 meses","Por hora trabajada\nC ÷ "+state.config.workHours+" horas","Por hora de vida\nC ÷ 8760 horas anuales",meta,diff]};
+}
+
+function rowValues(r){const c=rowCalc(r);return{name:r.name,a:fmtPdf(c.a),b:fmtPdf(c.b),c:fmtPdf(c.c),monthly:fmtPdf(c.monthly),perWorkHour:fmtPdf(c.perWorkHour),perLifeHour:fmtPdf(c.perLifeHour),meta:fmtPdf(c.meta),diff:fmtPdf(c.diff)}}
+function totalValues(rows,label){const t=columnTotals(rows);return{name:label,a:fmtPdf(t.a),b:fmtPdf(t.b),c:fmtPdf(t.c),monthly:fmtPdf(t.monthly),perWorkHour:fmtPdf(t.perWorkHour),perLifeHour:fmtPdf(t.perLifeHour),meta:fmtPdf(t.meta),diff:fmtPdf(t.diff)}}
+
+function pdfTableHeader(type){
+const labels=tableHeaderLabels(type),h=headerTopH+headerSubH;checkPage(h+14);
+const startY=y,headerFill="#173862",subFill="#F8FAFC",subBorder="#D6E1EA";
+roundRect(tableX,startY,tableW,h,8,"#FFFFFF",subBorder);
+drawTopRoundedBand(tableX,startY,tableW,headerTopH,8,headerFill,headerFill);
+let diffX=tableX;for(let i=0;i<col.length-1;i++)diffX+=col[i].w;
+const diffW=col[col.length-1].w;
+drawRightTopRoundedBand(diffX,startY,diffW,headerTopH,8,COLORS.diferencia,COLORS.diferencia);
+drawBottomRoundedBand(tableX,startY+headerTopH,tableW,headerSubH,8,subFill,subBorder);
+let x=tableX;setText("#FFFFFF");doc.setFont("helvetica","bold");doc.setFontSize(7.1);
+col.forEach((column,i)=>{text(labels.top[i],x+column.w/2,startY+12,{align:"center"});x+=column.w});
+x=tableX;setText("#334155");doc.setFont("helvetica","bold");doc.setFontSize(6.55);
+col.forEach((column,i)=>{const lines=doc.splitTextToSize(labels.sub[i],column.w-9);doc.text(lines,x+column.w/2,startY+headerTopH+14,{align:"center"});x+=column.w});
+x=tableX;setDraw("#E8EDF2");doc.setLineWidth(.25);for(let i=0;i<col.length-1;i++){x+=col[i].w;doc.line(x,startY+headerTopH+4,x,startY+h-4)}
+setDraw("#D6E1EA");doc.setLineWidth(.3);doc.line(tableX,startY+headerTopH,tableX+tableW,startY+headerTopH);
+y=startY+h+10;
+}
+
+function pdfTableRow(values,options={}){
+const h=options.h||18,fillColor=options.fill||"#FFFFFF",borderColor=options.border||"#D6E1EA",isTotal=!!options.total,accent=options.accent||null;
+checkPage(h+5);const rowY=y;
+roundRect(tableX,rowY,tableW,h,5.5,fillColor,borderColor);
+if(accent){setFill(accent);doc.roundedRect(tableX,rowY,4.5,h,2.2,2.2,"F")}
+let cursor=tableX;setDraw("#E8EDF2");doc.setLineWidth(.22);for(let i=0;i<col.length-1;i++){cursor+=col[i].w;doc.line(cursor,rowY+3,cursor,rowY+h-3)}
+cursor=tableX;const textY=rowY+h/2+2.2;
+col.forEach((column,index)=>{const value=String(values[column.key]??"");doc.setFont("helvetica",isTotal||(column.key==="name"&&options.boldName)?"bold":"normal");doc.setFontSize(isTotal?6.45:6.35);setText(options.valueColor&&options.valueColor[column.key]?options.valueColor[column.key]:"#334155");if(column.align==="right"){text(value,cursor+column.w-6,textY,{align:"right"})}else{const clipped=value.length>26?value.slice(0,25)+"…":value;text(clipped,cursor+7,textY)}cursor+=column.w});
+y+=h+4;
+}
+
+function pdfTableTotal(rows,label,accentColor){
+const visible=filteredRows(rows);if(!visible.length)return;
+pdfTableRow(totalValues(visible,label),{h:19,fill:"#F4F7FA",border:"#CCD9E4",total:true,accent:accentColor||"#173862"});
+y+=5;
+}
+
+function drawHeaderBlock(type){pdfTableHeader(type)}
+
+function drawIncomeBlock(){
+const visible=filteredRows(state.incomeRows);if(!visible.length)return;
+pdfTableHeader("income");
+visible.forEach((r,i)=>{pdfTableRow(rowValues(r),{fill:i%2===0?"#FFFFFF":"#F9FBFC",border:"#D6E1EA"})});
+pdfTableTotal(visible,"Total INGRESOS",COLORS.ingresos);
+}
+
+function drawSectionLabelBlock(label,colorValue,percent){
+const visibleText=needsDarkText(label)?"#102039":"#FFFFFF",pillH=22,jarLabelW=labelW;
+checkPage(pillH+8);roundRect(margin,y,jarLabelW,pillH,6,colorValue,colorValue);
+setText(visibleText);doc.setFont("helvetica","bold");doc.setFontSize(8.4);text(label,margin+11,y+14.5);doc.setFontSize(7.8);text(pct(percent),margin+jarLabelW-11,y+14.5,{align:"right"});y+=pillH+7;
+}
+
+function drawJarBlock(key){
+const visible=filteredRows(state.jars[key].rows);if(!visible.length)return;
+const required=22+7+(visible.length*(rowH+4))+24;
+if(y+required>bottomLimit){addContentPage();pdfTableHeader("expense")}
+drawSectionLabelBlock(key,COLORS[key],jarPercent(key));
+if(y+rowH+4+24>bottomLimit){addContentPage();pdfTableHeader("expense");drawSectionLabelBlock(key,COLORS[key],jarPercent(key))}
+visible.forEach((r,i)=>{
+if(y+rowH+4+24>bottomLimit){addContentPage();pdfTableHeader("expense");drawSectionLabelBlock(key,COLORS[key],jarPercent(key))}
+pdfTableRow(rowValues(r),{fill:i%2===0?"#FFFFFF":"#F9FBFC",border:"#D6E1EA"});
+});
+pdfTableTotal(visible,"Total "+key,COLORS[key]);
+}
+
+function drawFinalIncomeExpenseSummary(){
+const incomeRows=filteredRows(state.incomeRows);
+const jarSummaries=JAR_ORDER.map(key=>({key,rows:filteredRows(state.jars[key].rows)})).filter(item=>item.rows.length);
+if(!incomeRows.length&&!jarSummaries.length)return;
+const visibleRowCount=(incomeRows.length?1:0)+jarSummaries.length;
+const needed=34+(headerTopH+headerSubH)+(visibleRowCount*25)+28;
+if(y+needed>bottomLimit)addContentPage();
+
+setText("#102039");doc.setFont("helvetica","bold");doc.setFontSize(14);text("Resumen final del Mapa Financiero Anual",margin,y);
+y+=18;setText("#687386");doc.setFont("helvetica","normal");doc.setFontSize(8);text("Comparación consolidada de los ingresos y la distribución total de cada frasco.",margin,y);y+=16;
+
+const startY=y,h=headerTopH+headerSubH,headerFill="#173862",subFill="#F8FAFC",subBorder="#D6E1EA";
+roundRect(tableX,startY,tableW,h,8,"#FFFFFF",subBorder);
+drawTopRoundedBand(tableX,startY,tableW,headerTopH,8,headerFill,headerFill);
+let diffX=tableX;for(let i=0;i<col.length-1;i++)diffX+=col[i].w;
+const diffW=col[col.length-1].w;
+drawRightTopRoundedBand(diffX,startY,diffW,headerTopH,8,COLORS.diferencia,COLORS.diferencia);
+drawBottomRoundedBand(tableX,startY+headerTopH,tableW,headerSubH,8,subFill,subBorder);
+
+const topLabels=["RESUMEN","A","B","C","TOTAL","TOTAL","TOTAL","META / PRESUPUESTO","DIFERENCIA"];
+const subLabels=["Concepto","Mensuales","Anuales\nAdicionales","Anuales Totales\nA x 12 meses + B","Anuales Totales\nMensualizados\nC ÷ 12 meses","Por hora trabajada\nC ÷ "+state.config.workHours+" horas","Por hora de vida\nC ÷ 8760 horas anuales","Meta anual /\nNuevo presupuesto","Diferencia"];
+
+let x=tableX;setText("#FFFFFF");doc.setFont("helvetica","bold");doc.setFontSize(7.05);
+col.forEach((column,i)=>{text(topLabels[i],x+column.w/2,startY+12,{align:"center"});x+=column.w});
+x=tableX;setText("#334155");doc.setFont("helvetica","bold");doc.setFontSize(6.45);
+col.forEach((column,i)=>{const lines=doc.splitTextToSize(subLabels[i],column.w-9);doc.text(lines,x+column.w/2,startY+headerTopH+14,{align:"center"});x+=column.w});
+x=tableX;setDraw("#E8EDF2");doc.setLineWidth(.25);for(let i=0;i<col.length-1;i++){x+=col[i].w;doc.line(x,startY+headerTopH+4,x,startY+h-4)}
+setDraw("#D6E1EA");doc.setLineWidth(.3);doc.line(tableX,startY+headerTopH,tableX+tableW,startY+headerTopH);
+y=startY+h+8;
+
+function drawSummaryRow(values,labelColor,options={}){
+const rowY=y,rowHeight=21,fillColor=options.fill||"#FFFFFF",borderColor="#D6E1EA",textColor="#334155";
+roundRect(tableX,rowY,tableW,rowHeight,6,fillColor,borderColor);
+setFill(labelColor);doc.roundedRect(tableX,rowY,5,rowHeight,2.5,2.5,"F");
+let cursor=tableX;setDraw("#E8EDF2");doc.setLineWidth(.22);for(let i=0;i<col.length-1;i++){cursor+=col[i].w;doc.line(cursor,rowY+3,cursor,rowY+rowHeight-3)}
+cursor=tableX;setText(textColor);doc.setFont("helvetica",options.bold?"bold":"normal");doc.setFontSize(options.bold?6.5:6.35);
+const ty=rowY+rowHeight/2+2.3;
+col.forEach(column=>{const value=String(values[column.key]??"");if(column.align==="right"){text(value,cursor+column.w-6,ty,{align:"right"})}else{text(value,cursor+9,ty)}cursor+=column.w});
+y+=rowHeight+4;
+}
+
+if(incomeRows.length)drawSummaryRow(totalValues(incomeRows,"TOTAL DE INGRESOS"),COLORS.totalIngresos,{fill:"#F7FAF8",bold:true});
+jarSummaries.forEach((item,index)=>{drawSummaryRow(totalValues(item.rows,item.key),COLORS[item.key],{fill:index%2===0?"#FFFFFF":"#F9FBFC",bold:true})});
+y+=5;
+}
+
+function drawAllFooters(){
+const pageCount=doc.internal.getNumberOfPages();
+for(let i=1;i<=pageCount;i++){
+doc.setPage(i);
+const footerY=pageH-42;
+setFill("#173862");doc.rect(0,footerY,pageW,42,"F");
+setText("#FFFFFF");doc.setFont("helvetica","normal");doc.setFontSize(7.2);text("Mapa Financiero Anual",30,footerY+24);
+setText("#BFD9EC");text("mapfinancialadvisors.com",pageW/2,footerY+24,{align:"center"});
+setText("#FFFFFF");doc.setFont("helvetica","bold");text("Página "+i+" de "+pageCount,pageW-30,footerY+24,{align:"right"});
+}
+}
+
+drawHeader();
+drawSummary();
+drawPieChart();
+drawNotes();
+addContentPage();
+drawIncomeBlock();
+drawHeaderBlock("expense");
+JAR_ORDER.forEach(key=>drawJarBlock(key));
+drawFinalIncomeExpenseSummary();
+drawAllFooters();
+
+const filename=(state.config.mapName||"Mapa Financiero Anual").replace(/[^\w\s-]/g,"").trim().replace(/\s+/g,"-")+".pdf";
+doc.save(filename);
+}
+
+render();
+})();
+</script>
+</body>
+</html>

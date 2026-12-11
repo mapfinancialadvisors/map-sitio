@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asistencia Viajera | MAP Financial Advisors</title>
+<style>
+:root{
+  --map-navy:#173862;
+  --map-dark:#06101d;
+  --map-dark-surface:#0d2032;
+  --map-white:#ffffff;
+  --map-cream:#f4f0ed;
+  --map-ink:#102039;
+  --map-text:#334155;
+  --map-muted:#687386;
+  --map-cta:#4ca8eb;
+  --map-cta-hover:#3d95d2;
+  --map-border-light:rgba(23,56,98,.14);
+  --map-border-dark:rgba(112,178,228,.18);
+  --map-serif:Georgia,"Times New Roman",serif;
+  --map-sans:Inter,Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+#map-travel-page,#map-travel-page *{box-sizing:border-box}
+#map-travel-page{
+  --map-ivory:var(--map-identidad-fondo);
+  --map-ivory-border:var(--map-identidad-borde);
+  --map-header-height:96px;
+  width:100vw;max-width:none;margin-left:calc(50% - 50vw);overflow-x:clip;
+  font-family:var(--map-sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+
+/* Contenedores del bloque Asistencia Viajera en GHL. */
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-travel-page){padding:0}
+#preview-container :is(.c-section,.c-row,.c-column):has(.custom-code-container > #map-travel-page) > .inner{width:100%;max-width:none}
+body > #map-travel-page,
+#preview-container .custom-code-container > #map-travel-page{width:100%;margin-left:0}
+#map-travel-page[data-theme="light"]{
+  --bg-a:#fff;--bg-b:#f4f0ed;--surface:#fff;--heading:#102039;
+  --copy:#334155;--muted:#687386;--border:var(--map-border-light);
+  background:var(--bg-a);color:var(--copy)
+}
+#map-travel-page[data-theme="dark"]{
+  --bg-a:#06101d;--bg-b:#0d2032;--surface:#0d2032;--heading:#f7fbff;
+  --copy:#d7e2ed;--muted:#a9bbcb;--border:var(--map-border-dark);
+  background:var(--bg-a);color:var(--copy)
+}
+#map-travel-page a{color:inherit;text-decoration:none}
+#map-travel-page img{display:block;max-width:100%}
+button{font:inherit}
+.map-container{width:min(1180px,calc(100% - 48px));margin:auto}
+.map-section{padding:92px 0}
+.map-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;color:#4c97cd;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.map-eyebrow:before{content:"";width:30px;height:2px;background:currentColor}
+.map-heading,.map-heading-medium{margin:0;color:var(--heading);font-family:var(--map-serif);font-weight:500;letter-spacing:-.035em}
+.map-heading{font-size:clamp(42px,5vw,68px);line-height:1.05}
+.map-heading-medium{font-size:clamp(34px,4vw,52px);line-height:1.1}
+.map-lead{max-width:780px;margin:22px 0 0;color:var(--muted);font-size:clamp(18px,2vw,21px);line-height:1.72}
+
+/* Buttons: same visual weight */
+.map-button,.map-copy-button{
+  display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 24px;
+  border:1px solid var(--map-cta);border-radius:9px;background:var(--map-cta);
+  color:#06101d!important;-webkit-text-fill-color:#06101d!important;font-weight:800;line-height:1.2;cursor:pointer
+}
+.map-button:hover,.map-copy-button:hover{background:var(--map-cta-hover);border-color:var(--map-cta-hover)}
+/* ENCABEZADO Y MENÚ MÓVIL */
+#map-travel-page .map-header{position:sticky;top:0;z-index:1000;background:var(--map-ivory);border-bottom:1px solid var(--map-ivory-border)}
+#map-travel-page .map-header-inner{display:grid;min-height:var(--map-header-height);grid-template-columns:180px 1fr auto;align-items:center;gap:32px}
+#map-travel-page .map-logo{display:block;width:106px}
+#map-travel-page .map-logo img{width:100%;height:auto}
+#map-travel-page .map-nav{display:flex;align-items:center;justify-content:center;gap:32px}
+#map-travel-page .map-nav a{position:relative;padding:10px 0;color:var(--map-navy);font-size:16px;font-weight:550}
+#map-travel-page .map-nav a::after{content:"";position:absolute;right:0;bottom:2px;left:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+#map-travel-page .map-nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+#map-travel-page .map-header-controls{display:flex;align-items:center;gap:10px}
+#map-travel-page .map-header-controls .map-button{min-height:54px;padding:14px 25px;border-radius:8px;font-size:16px;font-weight:750;white-space:nowrap}
+#map-travel-page .map-theme-toggle{display:inline-flex;min-height:32px;align-items:center;justify-content:center;gap:3px;padding:5px 9px;border:1px solid var(--map-ivory-border);border-radius:999px;background:transparent;color:var(--map-navy);font-size:10.5px;font-weight:700;cursor:pointer}
+#map-travel-page .map-theme-toggle:hover{background:rgba(23,56,98,.06)}
+#map-travel-page .map-mobile-toggle{display:none;min-height:48px;align-items:center;gap:18px;padding:10px 4px;border:0;background:transparent;color:var(--map-navy);font:700 16px var(--map-sans);cursor:pointer}
+#map-travel-page .map-hamburger{display:grid;width:24px;gap:5px}
+#map-travel-page .map-hamburger span{display:block;height:2px;border-radius:10px;background:currentColor}
+#map-travel-page .map-mobile-panel{position:fixed;z-index:1600;inset:0;display:grid;grid-template-rows:auto 1fr;visibility:hidden;overflow-y:auto;padding:28px;background:var(--map-navy);opacity:0;transform:translateY(-10px);transition:.18s ease}
+#map-travel-page .map-mobile-panel.is-open{visibility:visible;opacity:1;transform:none}
+#map-travel-page .map-mobile-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#map-travel-page .map-mobile-logo{width:125px;height:auto;padding:6px;border-radius:6px;background:var(--map-ivory)}
+#map-travel-page .map-mobile-controls{display:flex;align-items:center;gap:10px}
+#map-travel-page .map-mobile-top .map-theme-toggle{background:var(--map-ivory)}
+#map-travel-page .map-mobile-close{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+#map-travel-page .map-mobile-links{display:grid;align-content:center;gap:6px}
+#map-travel-page .map-mobile-links a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#fff;font-family:var(--map-serif);font-size:27px;line-height:1.2}
+#map-travel-page main [id]{scroll-margin-top:calc(var(--map-header-height) + 1px)}
+
+/* Hero */
+.map-hero{padding:94px 0 82px;background:var(--bg-b)}
+.map-hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:72px}
+.map-provider-label{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--heading);font-size:12px;font-weight:800}
+.map-provider-dot{width:7px;height:7px;border-radius:50%;background:var(--map-cta)}
+.map-hero strong{color:#4c97cd}
+.map-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.map-helper{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.65}
+.map-visual{padding:34px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
+.map-visual-label{color:#4c97cd;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.map-visual h2{margin:18px 0 0;color:var(--heading);font-family:var(--map-serif);font-size:34px;font-weight:500;line-height:1.12}
+.map-visual p{margin:18px 0 0;color:var(--muted);font-size:15px}
+.map-flight{display:grid;margin-top:28px;grid-template-columns:repeat(2,1fr);gap:12px}
+.map-flight-card{padding:18px;border:1px solid var(--border);border-radius:13px;background:var(--bg-b)}
+.map-flight-card strong{display:block;color:#4ca8eb;font-size:15px}.map-flight-card span{display:block;margin-top:5px;color:var(--muted);font-size:13px}
+
+/* Strips / sections */
+.map-value-strip{background:var(--bg-a);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.map-value-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.map-value{padding:23px;text-align:center;border-right:1px solid var(--border)}.map-value:last-child{border-right:0}
+.map-value strong{display:block;color:var(--heading);font-size:13px;letter-spacing:.07em;text-transform:uppercase}.map-value span{display:block;margin-top:5px;color:var(--muted);font-size:13px}
+.map-explanation,.map-discount,.map-certificate,.map-faq{background:var(--bg-a)}
+.map-services,.map-tutorial,.map-responsibility,.map-cta{background:var(--bg-b)}
+.map-explanation-grid{display:grid;grid-template-columns:.83fr 1.17fr;gap:82px;align-items:start}
+.map-definition{position:sticky;top:132px;padding:30px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.map-definition small{color:#4c97cd;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.map-definition p{margin:16px 0 0;color:var(--heading);font-family:var(--map-serif);font-size:25px;line-height:1.38}
+.map-copy p{margin:24px 0 0;color:var(--copy);font-size:17px;line-height:1.8}.map-copy strong{color:var(--heading)}
+.map-notice{margin-top:26px;padding:20px 22px;border-left:4px solid #4ca8eb;background:rgba(76,168,235,.10);color:var(--copy);font-size:14px}
+
+/* Services */
+.map-card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:46px}
+.map-card{padding:30px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.map-card h3{margin:0 0 8px;color:var(--heading);font-family:var(--map-serif);font-size:25px;font-weight:500}
+.map-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.map-disclaimer{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.65}
+
+/* Discount */
+.map-discount-box{display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
+.map-code-side{display:grid;place-items:center;padding:44px;background:var(--bg-b);text-align:center}
+.map-code-side small{color:#4c97cd;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.map-code{margin:12px 0 22px;color:var(--heading);font-family:var(--map-serif);font-size:clamp(44px,6vw,70px)}
+.map-discount-copy{padding:46px}.map-discount-copy h2{margin:0;color:var(--heading);font-family:var(--map-serif);font-size:clamp(34px,4vw,49px);font-weight:500;line-height:1.1}.map-discount-copy p{color:var(--muted);font-size:16px}
+.map-checks{display:grid;gap:10px;margin-top:20px}.map-check{display:grid;grid-template-columns:24px 1fr;gap:10px;color:var(--copy);font-size:14px}.map-check b{color:#4ca8eb}
+
+/* Tutorial */
+.map-steps{display:grid;gap:16px;margin-top:42px}
+.map-step{display:grid;grid-template-columns:74px 1fr;gap:22px;padding:26px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.map-step-number{display:grid;width:58px;height:58px;place-items:center;border-radius:12px;background:rgba(76,168,235,.12);color:var(--heading);font-family:var(--map-serif);font-size:24px}
+.map-step h3{margin:2px 0 8px;color:var(--heading);font-size:19px}.map-step p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}.map-step p+p{margin-top:10px}
+.map-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.map-tag{padding:7px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px}
+
+/* Certificate / responsibility */
+.map-two-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}.map-info-card{padding:30px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.map-info-card h3{margin:0;color:var(--heading);font-family:var(--map-serif);font-size:27px;font-weight:500}.map-info-card p{color:var(--muted);font-size:15px}
+.map-responsibility-box{display:grid;grid-template-columns:.75fr 1.25fr;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface)}.map-responsibility-title,.map-responsibility-copy{padding:40px}.map-responsibility-title{background:var(--bg-a)}.map-responsibility-title small{color:#4c97cd;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.map-responsibility-title h2{color:var(--heading);font-family:var(--map-serif);font-size:36px;font-weight:500;line-height:1.12}.map-responsibility-copy p{color:var(--copy);font-size:15px;line-height:1.75}
+
+/* FAQ */
+.map-faq-list{display:grid;max-width:940px;gap:12px;margin-top:38px}.map-faq-item{border:1px solid var(--border);border-radius:13px;background:var(--surface);overflow:hidden}.map-faq-item summary{padding:20px 24px;color:var(--heading);font-weight:750;cursor:pointer}.map-faq-answer{padding:0 24px 20px;color:var(--muted);font-size:14px;line-height:1.7}
+
+/* CTA */
+.map-cta-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}.map-cta-actions{display:grid;min-width:270px;gap:10px}
+
+/* Pie de página */
+/* FOOTER */
+#map-travel-page .map-footer{background:var(--map-ivory);padding:10px 0 8px;color:var(--map-navy);border-top:1px solid var(--map-ivory-border)}
+#map-travel-page .map-footer-main{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+#map-travel-page .map-footer-logo{width:60px;height:auto}
+#map-travel-page .map-footer-domain{color:var(--map-navy);font-size:11px;font-weight:700}
+#map-travel-page .map-footer-bottom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px;margin-top:5px;padding-top:6px;border-top:1px solid var(--map-ivory-border);color:var(--map-text);font-size:9px;line-height:1.35}
+#map-travel-page .map-footer-legal{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right}
+#map-travel-page .map-footer-legal a{color:var(--map-navy);font-weight:600}
+#map-travel-page .map-footer a:hover{text-decoration:underline}
+
+
+
+@media(max-width:980px){
+ .map-container{width:min(100% - 36px,760px)}
+ .map-hero-grid,.map-explanation-grid,.map-discount-box,.map-responsibility-box,.map-cta-grid{grid-template-columns:1fr}
+ .map-card-grid,.map-two-grid{grid-template-columns:1fr}.map-definition{position:static}
+}
+
+@media(max-width:640px){
+ .map-container{width:min(100% - 28px,560px)}.map-section{padding:60px 0}
+ .map-hero{padding:58px 0 52px}.map-heading{font-size:clamp(40px,12vw,54px)}.map-heading-medium{font-size:clamp(34px,10vw,44px)}
+ .map-hero-actions{display:grid}.map-button,.map-copy-button{width:100%}.map-flight{grid-template-columns:1fr}
+ .map-value-grid{grid-template-columns:1fr}.map-value{border-right:0;border-bottom:1px solid var(--border)}.map-value:last-child{border-bottom:0}
+ .map-step{grid-template-columns:1fr}.map-discount-copy,.map-code-side{padding:26px 22px}.map-cta-actions{width:100%;min-width:0}
+}
+
+@media(min-width:981px) and (max-width:1220px){
+  #map-travel-page .map-header-inner{grid-template-columns:106px 1fr auto;column-gap:20px}
+  #map-travel-page .map-nav{gap:16px}
+  #map-travel-page .map-nav a{font-size:15px}
+  #map-travel-page .map-header-controls{gap:7px}
+  #map-travel-page .map-header-controls .map-button{padding-left:16px;padding-right:16px;font-size:14px}
+}
+@media(max-width:980px){
+  #map-travel-page{--map-header-height:88px}
+  #map-travel-page .map-nav,#map-travel-page .map-header-controls{display:none}
+  #map-travel-page .map-mobile-toggle{display:inline-flex}
+  #map-travel-page .map-header-inner{grid-template-columns:1fr auto}
+  #map-travel-page .map-logo{width:96px}
+}
+@media(max-width:640px){
+  #map-travel-page{--map-header-height:80px}
+  #map-travel-page .map-logo{width:84px}
+  #map-travel-page .map-footer-bottom{grid-template-columns:1fr;gap:4px}
+  #map-travel-page .map-footer-legal{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;text-align:left}
+}
+
+#map-travel-page .map-header .map-nav a,
+#map-travel-page[data-theme="light"] .map-header .map-nav a,
+#map-travel-page[data-theme="dark"] .map-header .map-nav a{
+  color:var(--map-navy) !important;
+  -webkit-text-fill-color:var(--map-navy) !important;
+  opacity:1 !important;
+}
+#map-travel-page .map-header .map-nav a:hover{
+  color:var(--map-navy) !important;
+  opacity:.82 !important;
+}
+#map-travel-page .map-theme-toggle,
+#map-travel-page[data-theme="light"] .map-theme-toggle,
+#map-travel-page[data-theme="dark"] .map-theme-toggle{
+  background:transparent !important;
+  border-color:var(--map-ivory-border) !important;
+  color:var(--map-navy) !important;
+  -webkit-text-fill-color:var(--map-navy) !important;
+}
+#map-travel-page .map-theme-toggle:hover{
+  background:rgba(23,56,98,.06) !important;
+}
+#map-travel-page .map-mobile-top .map-theme-toggle{
+  background:var(--map-ivory) !important;
+}
+#map-travel-page .map-mobile-links a,
+#map-travel-page .map-mobile-links a:visited{
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+</style>
+<link rel="stylesheet" href="../assets/identidad.css">
+</head>
+<body>
+<div id="map-travel-page" data-theme="dark">
+
+<div class="map-mobile-panel" id="map-mobile-panel" aria-hidden="true">
+  <div class="map-mobile-top">
+    <img class="map-mobile-logo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453">
+    <div class="map-mobile-controls">
+      <button class="map-theme-toggle" type="button" data-map-travel-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button>
+      <button class="map-mobile-close" id="map-mobile-close" type="button" aria-label="Cerrar menú">×</button>
+    </div>
+  </div>
+  <nav class="map-mobile-links" aria-label="Navegación móvil">
+    <a href="../inicio/">Inicio</a>
+    <a href="#que-es">Qué es</a>
+    <a href="#servicios">Qué puede contemplar</a>
+    <a href="#tutorial">Tutorial</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
+    <a href="https://www.redbridgeassist.com/?ref=RTBP0188" target="_blank" rel="noopener noreferrer">Cotizar asistencia</a>
+    <a href="../agenda/">Agendar asesoría</a>
+  </nav>
+</div>
+
+<header class="map-header"><div class="map-container map-header-inner">
+  <a class="map-logo" href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+  <nav class="map-nav" aria-label="Navegación principal">
+      <a href="../inicio/">Inicio</a>
+      <a href="#que-es">Qué es</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+  <div class="map-header-controls">
+    <a class="map-button" href="https://www.redbridgeassist.com/?ref=RTBP0188" target="_blank" rel="noopener noreferrer">Cotizar asistencia</a>
+      <a class="map-button" href="../agenda/">Agendar asesoría</a>
+    <button class="map-theme-toggle" type="button" data-map-travel-theme aria-label="Cambiar a modo claro"><span aria-hidden="true">☀</span><span>Light</span></button></div>
+  <button class="map-mobile-toggle" id="map-mobile-toggle" type="button" aria-controls="map-mobile-panel" aria-expanded="false">
+    <span>Menú</span><span class="map-hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+</div></header>
+
+<main>
+<section class="map-hero">
+  <div class="map-container map-hero-grid">
+    <div>
+      <div class="map-provider-label"><span class="map-provider-dot"></span>Servicio provisto por Redbridge Assist</div>
+      <div class="map-eyebrow">Asistencia viajera</div>
+      <h1 class="map-heading">Viaje con acceso a asistencia ante <strong>emergencias e imprevistos.</strong></h1>
+      <p class="map-lead">Conozca el proceso para cotizar y adquirir directamente en la plataforma de Redbridge Assist el plan que corresponda a su viaje.</p>
+      <div class="map-hero-actions">
+        <a class="map-button" href="https://www.redbridgeassist.com/?ref=RTBP0188" target="_blank" rel="noopener noreferrer">Cotizar mi asistencia viajera</a>
+        <a class="map-button" href="#tutorial">Ver tutorial paso a paso</a>
+      </div>
+      <p class="map-helper">La cotización, selección del plan, pago y emisión del certificado se realizan directamente en la plataforma de Redbridge Assist. No es necesario coordinar previamente con un asesor.</p>
+    </div>
+    <aside class="map-visual">
+      <div class="map-visual-label">Compra directa</div>
+      <h2>Complete los datos de su viaje, compare las opciones y reciba su certificado por correo.</h2>
+      <div class="map-flight">
+        <div class="map-flight-card"><strong>Cotice</strong><span>Según destino y fechas</span></div>
+        <div class="map-flight-card"><strong>Compare</strong><span>Planes y condiciones</span></div>
+        <div class="map-flight-card"><strong>Pague</strong><span>Directamente a Redbridge</span></div>
+        <div class="map-flight-card"><strong>Guarde</strong><span>Su certificado digital</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="map-value-strip">
+  <div class="map-container map-value-grid">
+    <div class="map-value"><strong>Cotización en línea</strong><span>Sin intermediación obligatoria</span></div>
+    <div class="map-value"><strong>Plan seleccionable</strong><span>Según viaje y disponibilidad</span></div>
+    <div class="map-value"><strong>Pago directo</strong><span>En la plataforma de Redbridge</span></div>
+    <div class="map-value"><strong>Certificado digital</strong><span>Enviado al correo registrado</span></div>
+  </div>
+</section>
+
+<section class="map-section map-explanation" id="que-es">
+  <div class="map-container map-explanation-grid">
+    <aside class="map-definition">
+      <small>Definición sencilla</small>
+      <p>Es un programa de asistencia para atender determinadas emergencias e inconvenientes que pueden ocurrir durante un viaje, de acuerdo con el plan contratado.</p>
+    </aside>
+    <div class="map-copy">
+      <div class="map-eyebrow">Antes de viajar</div>
+      <h2 class="map-heading-medium">Una forma de prepararse para situaciones que podrían alterar su viaje.</h2>
+      <p>Durante un viaje pueden presentarse emergencias médicas, problemas con vuelos, equipaje, documentos u otras situaciones que requieren orientación y coordinación.</p>
+      <p>Redbridge Assist ofrece diferentes planes y opciones de asistencia. La disponibilidad y el alcance dependen del país de residencia, las características del viaje, el plan seleccionado y el certificado emitido.</p>
+      <p>Antes de realizar el pago, revise cuidadosamente <strong>la tabla de servicios, límites, deducibles, condiciones, exclusiones y beneficios opcionales.</strong></p>
+      <div class="map-notice"><strong>Separación de responsabilidades:</strong> Redbridge Assist provee y coordina los productos y servicios de asistencia. MAP Financial Advisors facilita el acceso mediante este enlace y presenta el tutorial, pero no emite el certificado ni administra las asistencias o reclamaciones.</div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-services" id="servicios">
+  <div class="map-container">
+    <div class="map-eyebrow">Qué puede contemplar</div>
+    <h2 class="map-heading-medium">Categorías generales que pueden aparecer según el plan seleccionado.</h2>
+    <p class="map-lead">No significa que todas estén incluidas automáticamente. Revise siempre la cotización y el certificado aplicable.</p>
+
+    <div class="map-card-grid">
+
+      <article class="map-card">
+        <h3>Asistencia médica y dental</h3>
+        <p>Coordinación de servicios ante determinadas emergencias médicas o dentales ocurridas durante el viaje, hasta los límites indicados en el plan.</p>
+      </article>
+
+      <article class="map-card">
+        <h3>Inconvenientes del viaje</h3>
+        <p>Algunos planes pueden contemplar servicios relacionados con demoras, cancelaciones, conexiones, cambios o interrupciones del viaje.</p>
+      </article>
+
+      <article class="map-card">
+        <h3>Equipaje y documentos</h3>
+        <p>Puede existir asistencia relacionada con localización, demora o pérdida de equipaje, así como orientación ante documentos extraviados.</p>
+      </article>
+
+      <article class="map-card">
+        <h3>Asistencia legal y traslados</h3>
+        <p>Determinados planes pueden incluir orientación legal, evacuaciones, traslados o repatriaciones, sujetos a límites y requisitos definidos.</p>
+      </article>
+
+    </div>
+
+    <p class="map-disclaimer">El programa de asistencia viajera no debe interpretarse como un plan de salud. El certificado y las condiciones emitidas por Redbridge son los documentos que determinan los servicios aplicables.</p>
+  </div>
+</section>
+
+<section class="map-section map-discount">
+  <div class="map-container">
+    <div class="map-discount-box">
+      <div class="map-code-side">
+        <div>
+          <small>Código de referencia</small>
+          <div class="map-code" id="map-code-value">RTBP0188</div>
+          <button class="map-copy-button" id="map-copy-button" type="button">Copiar código</button>
+        </div>
+      </div>
+      <div class="map-discount-copy">
+        <div class="map-eyebrow">Revise antes de pagar</div>
+        <h2>Verifique que el código aparezca y que se refleje el 5% de descuento.</h2>
+        <p>Al ingresar desde los botones de esta página, el código <strong>RTBP0188</strong> debería aparecer automáticamente en la plataforma.</p>
+        <div class="map-checks">
+          <div class="map-check"><b>✓</b><span>Confirme que el código esté visible en la cotización.</span></div>
+          <div class="map-check"><b>✓</b><span>Revise que el descuento se haya aplicado antes de continuar al pago.</span></div>
+          <div class="map-check"><b>✓</b><span>Si no aparece, ingréselo manualmente o vuelva a abrir el enlace de esta página.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-tutorial" id="tutorial">
+  <div class="map-container">
+    <div class="map-eyebrow">Tutorial de solicitud</div>
+    <h2 class="map-heading-medium">Adquiera su asistencia viajera directamente en seis pasos.</h2>
+    <p class="map-lead">La plataforma lo guiará durante la cotización. Revise toda la información antes de confirmar la compra.</p>
+    <div class="map-steps">
+      <article class="map-step"><div class="map-step-number">01</div><div><h3>Ingrese los datos del viaje</h3><p>Complete país de residencia, destino, fechas y cantidad de viajeros según lo solicite la plataforma.</p></div></article>
+      <article class="map-step"><div class="map-step-number">02</div><div><h3>Compare las alternativas disponibles</h3><p>Revise los planes que la plataforma presente para su cotización y compare servicios, límites y condiciones.</p></div></article>
+      <article class="map-step"><div class="map-step-number">03</div><div><h3>Revise el plan y sus opciones</h3><p>Revise montos, límites, deducibles y servicios antes de seleccionar.</p><div class="map-tags"><span class="map-tag">Deducible</span><span class="map-tag">Cancelación de viaje</span><span class="map-tag">Deportes de mayor riesgo</span><span class="map-tag">Preexistencias</span><span class="map-tag">Mascotas</span><span class="map-tag">Futura mamá</span><span class="map-tag">Asistencia legal VIP</span></div></div></article>
+      <article class="map-step"><div class="map-step-number">04</div><div><h3>Complete los datos personales</h3><p>Ingrese la información de todas las personas incluidas y revise nombres, fechas de nacimiento, identificación, correo y fechas del viaje.</p></div></article>
+      <article class="map-step"><div class="map-step-number">05</div><div><h3>Revise los beneficios opcionales</h3><p>Si la cotización los muestra, valore los beneficios adicionales y revise costo, límite, condiciones y exclusiones antes de agregarlos.</p></div></article>
+      <article class="map-step"><div class="map-step-number">06</div><div><h3>Realice el pago y guarde su certificado</h3><p>Complete el pago directamente en Redbridge Assist. El certificado será enviado al correo registrado; guárdelo y revise datos, contactos, límites, condiciones y exclusiones antes de viajar.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-certificate">
+  <div class="map-container">
+    <div class="map-eyebrow">Después de la compra</div>
+    <h2 class="map-heading-medium">Conserve el certificado y revise la información aplicable a su plan.</h2>
+    <div class="map-two-grid">
+      <div class="map-info-card"><h3>Guarde el documento</h3><p>Revise el correo utilizado durante la compra, descargue el certificado y manténgalo disponible durante el viaje.</p></div>
+      <div class="map-info-card"><h3>Revise cómo solicitar asistencia</h3><p>Consulte los contactos, instrucciones, límites, exclusiones y condiciones indicados en el certificado antes de necesitar el servicio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-responsibility">
+  <div class="map-container">
+    <div class="map-responsibility-box">
+      <div class="map-responsibility-title"><small>Información importante</small><h2>MAP facilita el acceso. Redbridge provee la asistencia.</h2></div>
+      <div class="map-responsibility-copy">
+        <p><strong>MAP Financial Advisors</strong> presenta información general, comparte un enlace de referencia y explica cómo completar la adquisición en línea.</p>
+        <p><strong>Redbridge Assist</strong> es responsable de la plataforma, la cotización, el cobro, la emisión del certificado, la prestación y coordinación de los servicios, el servicio al cliente y la gestión de solicitudes o reclamaciones.</p>
+        <p>La información de esta página no reemplaza la cotización, el certificado, la tabla de servicios, las condiciones generales, las exclusiones ni las políticas oficiales de Redbridge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-faq" id="preguntas">
+  <div class="map-container">
+    <div class="map-eyebrow">Preguntas frecuentes</div>
+    <h2 class="map-heading-medium">Respuestas antes de realizar la cotización.</h2>
+    <div class="map-faq-list">
+      <details class="map-faq-item"><summary>¿Necesito un asesor para adquirir la asistencia?</summary><div class="map-faq-answer"><p>No. Puede ingresar al enlace, completar la cotización, seleccionar el plan y realizar el pago directamente en la plataforma de Redbridge Assist.</p></div></details>
+      <details class="map-faq-item"><summary>¿Quién proporciona los servicios de asistencia?</summary><div class="map-faq-answer"><p>Los productos y servicios son proporcionados y coordinados por <strong>Redbridge Assist</strong>. MAP Financial Advisors facilita el acceso y presenta este tutorial.</p></div></details>
+      <details class="map-faq-item"><summary>¿Dónde recibiré el certificado?</summary><div class="map-faq-answer"><p>El certificado será enviado al correo electrónico registrado durante el proceso de compra. Revise también las carpetas de correo no deseado o promociones.</p></div></details>
+      <details class="map-faq-item"><summary>¿Qué hago si el código no aparece?</summary><div class="map-faq-answer"><p>Antes de pagar, confirme que aparezca <strong>RTBP0188</strong> y que el 5% de descuento se refleje en la cotización.</p></div></details>
+      <details class="map-faq-item"><summary>¿Qué hago si no encuentro mi certificado?</summary><div class="map-faq-answer"><p>Revise el correo utilizado durante la compra y el correo no deseado. También puede utilizar la sección My Account de Redbridge o comunicarse directamente con su servicio al cliente.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="map-section map-cta">
+  <div class="map-container map-cta-grid">
+    <div>
+      <div class="map-eyebrow">Cotización directa</div>
+      <h2 class="map-heading-medium">Prepare su viaje y revise el plan que mejor se ajuste a sus datos.</h2>
+      <p class="map-lead">Ingrese a la plataforma de Redbridge Assist, complete la información y confirme el código de descuento antes de pagar.</p>
+      <p class="map-helper">La apertura del enlace lo llevará a un sitio externo administrado por Redbridge Assist.</p>
+    </div>
+
+    <div class="map-cta-actions">
+      <a class="map-button" href="https://www.redbridgeassist.com/?ref=RTBP0188" target="_blank" rel="noopener noreferrer">Cotizar mi asistencia viajera</a>
+      <a class="map-button" href="../agenda/">Agendar asesoría</a>
+      <a class="map-button" href="#tutorial">Revisar nuevamente los pasos</a>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="map-footer">
+  <div class="map-container">
+    <div class="map-footer-main">
+      <a href="../inicio/" aria-label="Ir al inicio de MAP Financial Advisors"><img class="map-footer-logo" src="../assets/map-logo-web.webp" alt="MAP Financial Advisors" width="600" height="453"></a>
+      <a class="map-footer-domain" href="../inicio/">mapfinancialadvisors.com</a>
+    </div>
+    <div class="map-footer-bottom">
+      <span>© <span id="map-year"></span> MAP Financial Advisors.</span>
+      <span class="map-footer-legal">
+        <span>Los planes y servicios son proporcionados y administrados por Redbridge Assist. El certificado emitido determina los servicios, límites, condiciones y exclusiones aplicables.</span>
+        <a href="https://www.mapfinancialadvisors.com/politica-de-privacidad">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  const root=document.getElementById("map-travel-page");
+  const themeButtons=root.querySelectorAll("[data-map-travel-theme]");
+  const themeKey="map-theme";
+
+  function setTheme(theme){
+    root.dataset.theme=theme;
+    const nextIsLight=theme==="dark";
+    themeButtons.forEach(button=>{
+      button.firstElementChild.textContent=nextIsLight?"☀":"☾";
+      button.lastElementChild.textContent=nextIsLight?"Light":"Dark";
+      button.setAttribute("aria-label","Cambiar a modo "+(nextIsLight?"claro":"oscuro"));
+    });
+  }
+
+  let initialTheme="dark";
+  try {
+    if(localStorage.getItem(themeKey)==="light") initialTheme="light";
+  } catch {
+    // El selector también funciona si el navegador restringe el almacenamiento.
+  }
+  setTheme(initialTheme);
+  themeButtons.forEach(button=>button.addEventListener("click",()=>{
+    const theme=root.dataset.theme==="dark"?"light":"dark";
+    setTheme(theme);
+    try {
+      localStorage.setItem(themeKey,theme);
+    } catch {
+      // El tema sigue activo durante la visita.
+    }
+  }));
+
+  const mobile=root.querySelector("#map-mobile-panel");
+  const openButton=root.querySelector("#map-mobile-toggle");
+  const closeButton=root.querySelector("#map-mobile-close");
+  let previousOverflow="";
+
+  function openMenu(){
+    if(mobile.classList.contains("is-open")) return;
+    previousOverflow=document.documentElement.style.overflow;
+    mobile.classList.add("is-open");
+    mobile.setAttribute("aria-hidden","false");
+    openButton.setAttribute("aria-expanded","true");
+    document.documentElement.style.overflow="hidden";
+    closeButton.focus({preventScroll:true});
+  }
+
+  function closeMenu(){
+    if(!mobile.classList.contains("is-open")) return;
+    openButton.focus({preventScroll:true});
+    mobile.classList.remove("is-open");
+    mobile.setAttribute("aria-hidden","true");
+    openButton.setAttribute("aria-expanded","false");
+    document.documentElement.style.overflow=previousOverflow;
+  }
+
+  openButton.addEventListener("click",openMenu);
+  closeButton.addEventListener("click",closeMenu);
+  mobile.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape") closeMenu();
+  });
+ const copy=document.getElementById("map-copy-button");
+
+ copy.addEventListener("click",async()=>{
+   try{
+     await navigator.clipboard.writeText("RTBP0188");
+     copy.textContent="Código copiado";
+     setTimeout(()=>copy.textContent="Copiar código",1600);
+   }
+   catch(e){
+     copy.textContent="RTBP0188";
+   }
+ });
+
+  root.querySelector("#map-year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
