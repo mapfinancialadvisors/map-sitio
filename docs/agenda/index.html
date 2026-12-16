@@ -6,16 +6,70 @@
 <title>Agenda | MAP Financial Advisors</title>
 <link rel="stylesheet" href="../assets/identidad.css">
 <style>
-body { margin: 0; background: #06101d; }
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
+  background: #06101d;
+}
 .map-agenda-reservas {
-  width: min(1080px, calc(100% - 24px));
+  display: grid;
+  flex: 1;
+  align-content: center;
+  width: min(760px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 20px 0;
+  padding: clamp(36px, 7vw, 80px) 0;
+  color: #f3f1eb;
   text-align: center;
   font-family: Inter, Arial, Helvetica, sans-serif;
 }
-.map-agenda-reservas iframe { display: block; width: 100%; min-height: 760px; border: 0; }
-.map-agenda-reservas a { color: #8fd0ff; }
+.map-agenda-reservas h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  line-height: 1.15;
+}
+.map-agenda-descripcion {
+  max-width: 58ch;
+  margin: 16px auto 28px;
+  color: #ccd9e8;
+  line-height: 1.6;
+}
+.map-agenda-asesores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.map-agenda-asesor {
+  padding: 24px;
+  border: 1px solid #304760;
+  border-radius: 14px;
+  background: #102033;
+}
+.map-agenda-asesor h2 { margin: 0 0 16px; font-size: 1.25rem; }
+.map-agenda-enlace {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #8fd0ff;
+  color: #06101d;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.map-agenda-enlace:hover { background: #c1e5ff; }
+.map-agenda-enlace:focus-visible { outline: 2px solid #f3f1eb; outline-offset: 4px; }
+@media (max-width: 540px) {
+  .map-agenda-asesores { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -178,11 +232,20 @@ body { margin: 0; background: #06101d; }
     </div>
   </header>
 </div>
-<main class="map-agenda-reservas" aria-label="Agenda de asesorías">
-  <iframe id="map-calendario-agenda" title="Diagnóstico Patrimonial Gratuito" src="https://api.leadconnectorhq.com/widget/booking/Pah4CMpJWwhssQLF72xm"></iframe>
-  <p><a href="https://api.leadconnectorhq.com/widget/booking/Pah4CMpJWwhssQLF72xm" target="_blank" rel="noopener">Abrir calendario en otra pestaña</a></p>
+<main class="map-agenda-reservas" aria-labelledby="map-agenda-titulo">
+  <h1 id="map-agenda-titulo">Diagnóstico Patrimonial Gratuito</h1>
+  <p class="map-agenda-descripcion">Elija con quién quiere tener su videollamada de 45 minutos. Seleccione un horario y complete el cuestionario patrimonial para confirmar su cita.</p>
+  <ul class="map-agenda-asesores">
+    <li class="map-agenda-asesor">
+      <h2>Mario Calvo</h2>
+      <a class="map-agenda-enlace" href="https://cal.com/mapfinancialadvisors/diagnostico-patrimonial">Reservar con Mario</a>
+    </li>
+    <li class="map-agenda-asesor">
+      <h2>Felipe Calvo</h2>
+      <a class="map-agenda-enlace" href="https://cal.com/mapfinancialadvisors/diagnostico-patrimonial-felipe">Reservar con Felipe</a>
+    </li>
+  </ul>
 </main>
-<script src="https://link.ghlespanol.com/js/form_embed.js" defer></script>
 <style>
   body:has(> #map-agenda-footer) {
     margin: 0;
