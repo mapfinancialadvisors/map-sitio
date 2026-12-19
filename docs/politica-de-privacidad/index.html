@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Centro Legal y Privacidad de MAP Financial Advisors para Latinoamérica.">
+  <title>Centro Legal y Privacidad | MAP Financial Advisors</title>
+  <link rel="stylesheet" href="../assets/identidad.css">
+  <style>
+    html, body { margin: 0; padding: 0; }
+    #map-legal-page,
+    #map-legal-page * {
+      box-sizing: border-box;
+    }
+
+    #map-legal-page {
+      --map-navy: #173862;
+      --map-ivory: var(--map-identidad-fondo);
+      --map-ivory-border: var(--map-identidad-borde);
+      --map-header-height: 96px;
+      --map-navy-dark: #0e2746;
+      --map-cta: #4ca8eb;
+      --map-cta-hover: #3d95d2;
+      --map-cta-text: #06101d;
+      --map-cream: #f4f0ed;
+      --map-cream-dark: #e9e2db;
+      --map-white: #ffffff;
+      --map-ink: #102039;
+      --map-text: #334155;
+      --map-muted: #687386;
+      --map-border: rgba(23, 56, 98, 0.14);
+      --map-shadow: 0 22px 55px rgba(16, 32, 57, 0.12);
+
+      position: relative;
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin-left: 0;
+      overflow-x: clip;
+      background: var(--map-white);
+      color: var(--map-text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background .18s ease, color .18s ease;
+    }
+
+    body > #map-legal-page,
+    #preview-container .custom-code-container > #map-legal-page {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    #map-legal-page main [id] {
+      scroll-margin-top: calc(var(--map-header-height) + 8px);
+    }
+
+    #map-legal-page[data-theme="light"] {
+      --map-white: #ffffff;
+      --map-ink: #102039;
+      --map-text: #334155;
+      --map-muted: #687386;
+      --map-border: rgba(23, 56, 98, 0.14);
+      --map-shadow: 0 22px 55px rgba(16, 32, 57, 0.12);
+      background: #ffffff;
+      color: #334155;
+    }
+
+    #map-legal-page[data-theme="dark"] {
+      --map-white: #f7fbff;
+      --map-ink: #f7fbff;
+      --map-text: #d7e2ed;
+      --map-muted: #92a7bb;
+      --map-border: rgba(112, 178, 228, 0.18);
+      --map-shadow: 0 26px 60px rgba(0, 0, 0, 0.28);
+      background: #06101d;
+      color: #d7e2ed;
+    }
+
+    #map-legal-page img {
+      display: block;
+      max-width: 100%;
+    }
+
+    #map-legal-page a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #map-legal-page button,
+    #map-legal-page a {
+      font-family: inherit;
+    }
+
+    #map-legal-page .map-container {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    #map-legal-page .map-section {
+      padding: 96px 0;
+    }
+
+    #map-legal-page .map-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--map-cta);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    #map-legal-page .map-eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    #map-legal-page .map-heading {
+      max-width: 850px;
+      margin: 0;
+      color: var(--map-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    #map-legal-page .map-heading-medium {
+      max-width: 820px;
+      margin: 0;
+      color: var(--map-ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    #map-legal-page .map-lead {
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: var(--map-text);
+      font-size: clamp(18px, 2vw, 21px);
+      line-height: 1.7;
+    }
+
+    #map-legal-page .map-button {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 25px;
+      border: 1px solid var(--map-cta);
+      border-radius: 8px;
+      background: var(--map-cta);
+      color: var(--map-cta-text);
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.2;
+      cursor: pointer;
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background 180ms ease;
+    }
+
+    #map-legal-page .map-button:hover {
+      transform: translateY(-2px);
+      border-color: var(--map-cta-hover);
+      background: var(--map-cta-hover);
+      box-shadow: 0 10px 24px rgba(76, 168, 235, 0.18);
+    }
+
+    #map-legal-page .map-button-secondary {
+      border-color: rgba(23, 56, 98, 0.28);
+      background: transparent;
+      color: var(--map-navy);
+      box-shadow: none;
+    }
+
+    #map-legal-page[data-theme="dark"] .map-button-secondary {
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    #map-legal-page .map-header {
+      position: sticky;
+      z-index: 1000;
+      top: 0;
+      width: 100%;
+      border-bottom: 1px solid var(--map-ivory-border);
+      background: var(--map-ivory);
+    }
+
+    #map-legal-page .map-header-inner {
+      display: grid;
+      min-height: var(--map-header-height);
+      grid-template-columns: 180px 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+
+    #map-legal-page .map-logo-link {
+      display: inline-flex;
+      width: 106px;
+      align-items: center;
+    }
+
+    #map-legal-page .map-logo-link img {
+      width: 100%;
+      height: auto;
+    }
+
+    #map-legal-page .map-logo-fallback {
+      display: none;
+      color: var(--map-navy);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    #map-legal-page .map-desktop-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    #map-legal-page .map-desktop-nav a {
+      position: relative;
+      padding: 10px 0;
+      color: var(--map-navy);
+      font-size: 16px;
+      font-weight: 550;
+      white-space: nowrap;
+    }
+
+    #map-legal-page .map-desktop-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    #map-legal-page .map-desktop-nav a:is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+
+    #map-legal-page .map-header-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    #map-legal-page .map-header-cta {
+      min-height: 54px;
+      padding: 14px 25px;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    #map-legal-page .map-theme-toggle {
+      display: inline-flex;
+      min-height: 32px;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 9px;
+      border: 1px solid var(--map-ivory-border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--map-navy);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #map-legal-page .map-theme-toggle:hover {
+      background: rgba(23, 56, 98, 0.06);
+    }
+
+    #map-legal-page .map-mobile-toggle {
+      display: none;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 4px;
+      border: 0;
+      background: transparent;
+      color: var(--map-navy);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #map-legal-page .map-hamburger {
+      display: grid;
+      width: 24px;
+      gap: 5px;
+    }
+
+    #map-legal-page .map-hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 10px;
+      background: currentColor;
+    }
+
+    #map-legal-page .map-mobile-panel {
+      position: fixed;
+      z-index: 1500;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      visibility: hidden;
+      overflow-y: auto;
+      padding: 28px;
+      background: var(--map-navy);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 180ms ease;
+    }
+
+    #map-legal-page .map-mobile-panel.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #map-legal-page .map-mobile-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #map-legal-page .map-mobile-panel-logo {
+      width: 125px;
+      height: auto;
+      padding: 6px;
+      border-radius: 6px;
+      background: var(--map-ivory);
+    }
+
+    #map-legal-page .map-mobile-panel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #map-legal-page .map-mobile-close {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: transparent;
+      color: #ffffff;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    #map-legal-page .map-mobile-links {
+      display: grid;
+      align-content: center;
+      gap: 7px;
+    }
+
+    #map-legal-page .map-mobile-links a {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      line-height: 1.2;
+    }
+
+    #map-legal-page .map-mobile-panel-footer {
+      display: grid;
+      align-self: end;
+      gap: 12px;
+    }
+
+    #map-legal-page .map-theme-toggle-mobile {
+      background: var(--map-ivory);
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    #map-legal-page .map-footer {
+      padding: 10px 0 8px;
+      border-top: 1px solid var(--map-ivory-border);
+      background: var(--map-ivory);
+      color: var(--map-navy);
+    }
+
+    #map-legal-page .map-footer-main {
+      min-height: 40px;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: center;
+    }
+
+    #map-legal-page .map-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+    }
+
+    #map-legal-page .map-footer-logo {
+      width: 60px;
+      height: auto;
+    }
+
+    #map-legal-page .map-footer-domain {
+      color: var(--map-navy);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    #map-legal-page .map-footer-bottom {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 5px;
+      padding-top: 6px;
+      border-top: 1px solid var(--map-ivory-border);
+      color: #334155;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    #map-legal-page .map-footer-legal {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      text-align: right;
+    }
+
+    #map-legal-page .map-footer-privacy {
+      color: var(--map-navy);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #map-legal-page .map-footer a:hover {
+      text-decoration: underline;
+    }
+
+
+    #map-legal-page { --legal-surface: #fff; --legal-backdrop: #f7f8fa; --legal-link: #173862; }
+    #map-legal-page[data-theme="dark"] { --legal-surface: #101f30; --legal-backdrop: #06101d; --legal-link: #8fd0ff; }
+    #map-legal-page .map-legal-intro { padding: 68px 0 42px; }
+    #map-legal-page .map-legal-intro .map-lead { max-width: 880px; }
+    #map-legal-page .map-legal-layout { display: grid; grid-template-columns: 278px minmax(0, 1fr); gap: 36px; align-items: start; padding-bottom: 72px; }
+    #map-legal-page .map-legal-index { position: sticky; top: calc(var(--map-header-height) + 24px); border: 1px solid var(--map-border); border-radius: 16px; padding: 23px; background: var(--legal-surface); }
+    #map-legal-page .map-legal-index h2 { margin: 0 0 12px; color: var(--map-ink); font-size: 18px; }
+    #map-legal-page .map-legal-index ol { margin: 0; padding-left: 21px; }
+    #map-legal-page .map-legal-index li { padding: 9px 0; color: var(--map-text); font-size: 14px; }
+    #map-legal-page .map-legal-index a { color: var(--legal-link); font-weight: 650; }
+    #map-legal-page .map-legal-index a:hover { text-decoration: underline; }
+    #map-legal-page .map-legal-content { min-width: 0; display: grid; gap: 24px; }
+    #map-legal-page .map-legal-section { padding: clamp(22px, 3.5vw, 42px); background: var(--legal-surface); border: 1px solid var(--map-border); border-radius: 16px; overflow-wrap: anywhere; }
+    #map-legal-page .map-legal-section h2 { margin: 0 0 23px; color: var(--map-ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(27px, 3vw, 36px); line-height: 1.2; font-weight: 500; letter-spacing: -0.025em; }
+    #map-legal-page .map-legal-section h3 { margin: 28px 0 9px; font-size: 19px; line-height: 1.4; color: var(--map-ink); font-weight: 700; }
+    #map-legal-page .map-legal-section p, #map-legal-page .map-legal-section ul { font-size: 16px; line-height: 1.8; margin: 0 0 15px; }
+    #map-legal-page .map-legal-section ul { padding-left: 24px; }
+    #map-legal-page .map-legal-section li { margin-bottom: 5px; }
+    #map-legal-page .map-legal-section li::marker { color: var(--legal-link); }
+    #map-legal-page .map-legal-section a { color: var(--legal-link); text-decoration: underline; text-underline-offset: 3px; }
+    #map-legal-page .map-legal-section > :last-child { margin-bottom: 0; }
+    #map-legal-page :focus-visible { outline: 2px solid #4ca8eb; outline-offset: 3px; }
+    @media (max-width: 1200px) {
+      #map-legal-page .map-header-inner { grid-template-columns: 106px 1fr auto; column-gap: 20px; }
+      #map-legal-page .map-desktop-nav { gap: 14px; }
+      #map-legal-page .map-desktop-nav a, #map-legal-page .map-header-cta { font-size: 14px; }
+      #map-legal-page .map-header-cta { padding-inline: 16px; }
+    }
+    @media (max-width: 980px) {
+      #map-legal-page { --map-header-height: 88px; }
+      #map-legal-page .map-container { width: min(calc(100% - 36px), 760px); }
+      #map-legal-page .map-header-inner { grid-template-columns: 1fr auto; }
+      #map-legal-page .map-logo-link { width: 96px; }
+      #map-legal-page .map-desktop-nav, #map-legal-page .map-header-controls { display: none; }
+      #map-legal-page .map-mobile-toggle { display: inline-flex; }
+      #map-legal-page .map-legal-layout { grid-template-columns: 1fr; gap: 22px; }
+      #map-legal-page .map-legal-index { position: static; }
+    }
+    @media (max-width: 640px) {
+      #map-legal-page { --map-header-height: 80px; }
+      #map-legal-page .map-container { width: min(calc(100% - 28px), 560px); }
+      #map-legal-page .map-logo-link { width: 84px; }
+      #map-legal-page .map-legal-intro { padding: 44px 0 26px; }
+      #map-legal-page .map-legal-layout { padding-bottom: 44px; }
+      #map-legal-page .map-heading { font-size: 42px; }
+      #map-legal-page .map-footer-bottom { grid-template-columns: 1fr; gap: 4px; }
+      #map-legal-page .map-footer-legal { justify-content: flex-start; flex-wrap: wrap; gap: 4px 14px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div id="map-legal-page" data-theme="dark">
+  <!-- MENÚ MÓVIL -->
+  <div class="map-mobile-panel" id="map-mobile-panel" aria-hidden="true">
+    <div class="map-mobile-panel-top">
+      <img
+        class="map-mobile-panel-logo"
+        src="../assets/map-logo-web.webp"
+        alt="MAP Financial Advisors"
+        width="600"
+        height="453"
+      >
+
+      <div class="map-mobile-panel-controls">
+        <button
+          type="button"
+          class="map-theme-toggle map-theme-toggle-mobile"
+          id="map-theme-toggle-mobile"
+          aria-label="Cambiar a modo claro"
+        >
+          <span class="map-theme-icon" aria-hidden="true">☀</span>
+          <span class="map-theme-text">Light</span>
+        </button>
+        <button
+          type="button"
+          class="map-mobile-close"
+          id="map-mobile-close"
+          aria-label="Cerrar menú"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <nav class="map-mobile-links" aria-label="Navegación móvil">
+      <a href="../inicio/">Inicio</a>
+      <a href="../nosotros/">Nosotros</a>
+      <a href="../inicio/#map-ingenieria">Qué hacemos</a>
+      <a href="../inicio/#map-herramientas">Herramientas</a>
+      <a href="../inicio/#map-cursos">Cursos</a>
+      <a href="../inicio/#map-asesoria">Asesoría</a>
+    </nav>
+
+    <div class="map-mobile-panel-footer">
+      <a
+        href="../agenda/"
+        class="map-button"
+      >
+        Agendar asesoría
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="map-header">
+    <div class="map-container map-header-inner">
+
+      <a
+        class="map-logo-link"
+        href="../inicio/"
+        aria-label="Ir al inicio"
+      >
+        <img
+          src="../assets/map-logo-web.webp"
+          alt="MAP Financial Advisors"
+          width="600"
+          height="453"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+        >
+        <span class="map-logo-fallback">MAP</span>
+      </a>
+
+      <nav class="map-desktop-nav" aria-label="Navegación principal">
+        <a href="../inicio/">Inicio</a>
+        <a href="../nosotros/">Nosotros</a>
+        <a href="../inicio/#map-ingenieria">Qué hacemos</a>
+        <a href="../inicio/#map-herramientas">Herramientas</a>
+        <a href="../inicio/#map-cursos">Cursos</a>
+        <a href="../inicio/#map-asesoria">Asesoría</a>
+      </nav>
+
+      <div class="map-header-controls">
+        <a
+          href="../agenda/"
+          class="map-button map-header-cta"
+        >
+          Agendar asesoría
+        </a>
+
+        <button
+          type="button"
+          class="map-theme-toggle"
+          id="map-theme-toggle"
+          aria-label="Cambiar a modo claro"
+        >
+          <span class="map-theme-icon" aria-hidden="true">☀</span>
+          <span class="map-theme-text">Light</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="map-mobile-toggle"
+        id="map-mobile-toggle"
+        aria-controls="map-mobile-panel"
+        aria-expanded="false"
+      >
+        <span>Menú</span>
+        <span class="map-hamburger" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <main>
+    <div class="map-container map-legal-intro">
+      <h1 class="map-heading">Centro Legal y Privacidad</h1>
+      <p class="map-lead">Este Centro Legal explica cómo MAP Financial Advisors gestiona la información de las personas que utilizan nuestros servicios de educación financiera y asesoría patrimonial en Latinoamérica, las condiciones de uso del sitio y los canales disponibles para ejercer sus derechos. Aplicamos criterios comunes de privacidad a nuestros servicios, de acuerdo con la normativa que resulte aplicable en cada caso.</p>
+    </div>
+    <div class="map-container map-legal-layout">
+      <nav class="map-legal-index" aria-label="Índice del Centro Legal">
+        <h2>Índice</h2>
+        <ol>
+          <li><a href="#privacidad">Política de privacidad</a></li>
+          <li><a href="#cookies">Cookies y almacenamiento en el navegador</a></li>
+          <li><a href="#terminos">Términos y condiciones de uso</a></li>
+          <li><a href="#eliminacion">Solicitud de eliminación de datos personales</a></li>
+          <li><a href="#aviso-regulatorio">Aviso regulatorio</a></li>
+        </ol>
+      </nav>
+      <div class="map-legal-content">
+      <section class="map-legal-section" id="privacidad" aria-labelledby="privacidad-titulo">
+        <h2 id="privacidad-titulo">1. Política de privacidad</h2>
+        <h3>¿Qué datos recibimos?</h3>
+        <p>Recibimos los datos que usted facilita al solicitar una asesoría, completar un formulario, inscribirse en un programa educativo o comunicarse con MAP Financial Advisors. Pueden incluir su nombre, correo electrónico, teléfono e información económica o patrimonial relacionada con el servicio solicitado. También podemos recibir información técnica necesaria para el funcionamiento del sitio.</p>
+        <p>Las calculadoras y herramientas financieras realizan sus cálculos en el navegador. Los datos que usted envíe mediante un formulario se tratarán de acuerdo con la finalidad informada.</p>
+        <p>Nuestros servicios están dirigidos a personas mayores de edad (18 años cumplidos). Si recibimos inadvertidamente datos de menores, gestionaremos su eliminación conforme a la legislación aplicable.</p>
+        <h3>¿Para qué usamos su información?</h3>
+        <ul>
+          <li>Atender consultas y solicitudes de cotización o asesoría patrimonial.</li>
+          <li>Programar citas y brindar seguimiento a los servicios solicitados.</li>
+          <li>Gestionar la inscripción y el envío de materiales educativos, incluido el Reto de 30 días.</li>
+          <li>Enviar comunicaciones promocionales cuando usted haya dado su consentimiento adicional y voluntario.</li>
+          <li>Mantener el funcionamiento y la seguridad del sitio y atender las obligaciones legales aplicables.</li>
+        </ul>
+        <p>Al solicitar sus datos indicaremos la finalidad y cuáles son necesarios para atender su solicitud. Usted podrá retirar su consentimiento. Cuando falten datos indispensables, puede quedar limitada nuestra capacidad de prestar el servicio solicitado.</p>
+        <h3>¿Con quién compartimos sus datos?</h3>
+        <p>Para gestionar nuestros servicios podemos recurrir a los siguientes proveedores tecnológicos:</p>
+        <ul>
+          <li>GitHub Pages y Cloudflare, para el funcionamiento y alojamiento del sitio.</li>
+          <li>Cal.com, para reservar citas.</li>
+          <li>Systeme.io, para gestionar inscripciones, formularios y correos.</li>
+          <li>iCloud Mail e iCloud Drive, para correspondencia y almacenamiento de expedientes.</li>
+          <li>WhatsApp, para comunicaciones iniciadas o autorizadas por usted.</li>
+        </ul>
+        <p>En las solicitudes de cotización y asesoría, la información estrictamente necesaria se comparte con las entidades financieras, aseguradoras u otros destinatarios correspondientes, previa autorización del titular.</p>
+        <p>MAP Financial Advisors forma parte de Goque Group mediante una franquicia. Las gestiones de seguros de vida y salud que se realizan a través de esta relación se sujetan a la política de privacidad de Goque aplicable a sus franquicias. Su departamento de servicio al cliente puede acceder a la información necesaria para tramitar y dar seguimiento a estas solicitudes. La documentación médica se entrega directamente a la aseguradora según sus procedimientos y se rige por las condiciones de privacidad aplicables de dicha entidad. Puede solicitar la política correspondiente de Goque en su <a href="https://goquegroup.com/contacto/">sitio de contacto</a>.</p>
+        <p>Aplicamos las mismas condiciones de privacidad a los datos de nuestros usuarios, independientemente de su país de residencia. Cuando intervienen proveedores ubicados en distintos países, el tratamiento y las transferencias de información se realizan conforme a las finalidades informadas, las autorizaciones correspondientes y los requisitos legales aplicables.</p>
+        <h3>Protección y conservación de la información</h3>
+        <p>Protegemos los expedientes almacenados en iCloud Drive y en las computadoras utilizadas para nuestra actividad profesional mediante contraseñas, bloqueo automático y autenticación de doble factor en iCloud. El acceso interno en MAP, incluidos los datos del Reto de 30 días, se limita a sus dos profesionales responsables. Goque puede acceder a la documentación necesaria para las gestiones de seguros descritas anteriormente.</p>
+        <p>Conservamos los datos durante el tiempo necesario para prestar los servicios solicitados. Aplicamos los siguientes plazos ordinarios:</p>
+        <ul>
+          <li>Clientes activos, durante la relación profesional.</li>
+          <li>Clientes que finalizaron la asesoría, hasta cinco años desde su finalización.</li>
+          <li>Prospectos que no contrataron, hasta doce meses desde el último contacto.</li>
+          <li>Cuestionarios patrimoniales de prospectos que no contrataron, hasta seis meses desde que se completaron.</li>
+          <li>Participantes del Reto de 30 días, hasta doce meses desde la finalización del programa o su última interacción, según corresponda.</li>
+        </ul>
+        <p>Transcurridos estos plazos, se eliminará o anonimizará la información que haya dejado de ser necesaria. Podrán conservarse los datos requeridos por obligaciones legales o contractuales, o para ejercer o defender derechos cuando exista fundamento legal. Al retirar su consentimiento comercial, podremos conservar la información mínima necesaria para respetar y acreditar esa decisión.</p>
+        <h3>Sus derechos y datos de contacto</h3>
+        <p>Usted puede solicitar gratuitamente el acceso, actualización, corrección o eliminación de sus datos y retirar su consentimiento. También puede ejercer los derechos adicionales que le reconozca la normativa aplicable, como la oposición al tratamiento o la portabilidad, cuando correspondan. También puede cancelar las comunicaciones comerciales mediante el enlace incluido en los correos o escribiéndonos directamente.</p>
+        <p>Para ejercer sus derechos o realizar una consulta sobre privacidad, puede comunicarse con MAP Financial Advisors en <a href="mailto:admin@mapfinancialadvisors.com">admin@mapfinancialadvisors.com</a>. Nuestra ubicación profesional de contacto es San José, Costa Rica. Atenderemos las solicitudes conforme a la normativa aplicable y usted podrá acudir a la autoridad de protección de datos competente.</p>
+        <h3>Vigencia</h3>
+        <p>Podremos actualizar esta política cuando cambien nuestros servicios o las obligaciones legales aplicables. La versión vigente se encontrará publicada en este sitio.</p>
+      </section>
+
+      <section class="map-legal-section" id="cookies" aria-labelledby="cookies-titulo">
+        <h2 id="cookies-titulo">2. Cookies y almacenamiento en el navegador</h2>
+        <p>Nuestro sitio emplea almacenamiento local para recordar preferencias como el modo claro u oscuro. Los servicios externos integrados pueden utilizar cookies o tecnologías similares de acuerdo con sus políticas de privacidad.</p>
+        <p>Usted puede administrar o eliminar estos datos mediante la configuración de su navegador. Algunas funciones del sitio pueden verse afectadas al hacerlo.</p>
+      </section>
+
+      <section class="map-legal-section" id="terminos" aria-labelledby="terminos-titulo">
+        <h2 id="terminos-titulo">3. Términos y condiciones de uso</h2>
+        <h3>Alcance de los contenidos</h3>
+        <p>Los artículos, materiales educativos, calculadoras y recursos de este sitio tienen una finalidad informativa y educativa. Sus resultados son orientativos y dependen de los datos y supuestos utilizados. Las asesorías patrimoniales personalizadas se prestan por los canales habilitados para ese servicio, según las condiciones aplicables a cada caso.</p>
+        <h3>Decisiones y resultados</h3>
+        <p>Cada usuario es responsable de sus decisiones financieras. Las simulaciones y proyecciones no constituyen una garantía de rentabilidad, ahorro, cobertura o resultados futuros. La disponibilidad y las condiciones de los productos o servicios pueden variar según el país, la entidad y las características de cada solicitud. Revise la información de la entidad correspondiente antes de contratar.</p>
+        <h3>Propiedad intelectual</h3>
+        <p>Los contenidos de MAP Financial Advisors y los materiales de terceros están protegidos por los derechos de propiedad intelectual que correspondan. Su utilización y reproducción deberán respetar las autorizaciones de sus respectivos titulares.</p>
+        <h3>Servicios y enlaces externos</h3>
+        <p>El sitio puede ofrecer acceso a plataformas de terceros para agendar citas, inscribirse en actividades educativas o consultar información. Los servicios de dichos proveedores se rigen por sus propias condiciones. MAP Financial Advisors podrá actualizar los contenidos y las condiciones de uso de su sitio cuando sea necesario.</p>
+      </section>
+
+      <section class="map-legal-section" id="eliminacion" aria-labelledby="eliminacion-titulo">
+        <h2 id="eliminacion-titulo">4. Solicitud de eliminación de datos personales</h2>
+        <p>Si desea solicitar la eliminación de su información, escriba a <a href="mailto:admin@mapfinancialadvisors.com">admin@mapfinancialadvisors.com</a> indicando los datos que desea eliminar. Cuando corresponda, verificaremos su identidad y evaluaremos la solicitud conforme a las obligaciones legales de conservación. Le informaremos de la resolución por correo electrónico.</p>
+      </section>
+
+      <section class="map-legal-section" id="aviso-regulatorio" aria-labelledby="aviso-regulatorio-titulo">
+        <h2 id="aviso-regulatorio-titulo">5. Aviso regulatorio</h2>
+        <p>MAP Financial Advisors desarrolla actividades de educación financiera y asesoría patrimonial. Los recursos publicados en este sitio tienen carácter educativo e informativo. La información general se complementa con la atención personalizada que corresponda a los servicios solicitados.</p>
+        <p>Las gestiones de seguros de vida y salud se realizan en el marco de la relación de franquicia con Goque Group. La disponibilidad de productos y la prestación de servicios sujetos a regulación dependen de las condiciones de cada mercado y de las autorizaciones que correspondan a las entidades y profesionales que intervengan. Las coberturas, exclusiones y demás condiciones de contratación son las contempladas en la documentación de la entidad correspondiente.</p>
+        <p>Para conocer el alcance regulatorio de un producto o servicio específico, consulte su documentación contractual y, cuando corresponda, los registros públicos de las autoridades competentes del mercado respectivo.</p>
+      </section>
+      </div>
+    </div>
+  </main>
+  <!-- FOOTER -->
+  <footer class="map-footer">
+    <div class="map-container">
+
+      <div class="map-footer-main">
+        <a
+          class="map-footer-brand"
+          href="../inicio/"
+          aria-label="MAP Financial Advisors"
+        >
+          <img
+            class="map-footer-logo"
+            src="../assets/map-logo-web.webp"
+            alt="MAP Financial Advisors"
+            width="600"
+            height="453"
+          >
+        </a>
+
+        <a
+          class="map-footer-domain"
+          href="../inicio/"
+        >
+          mapfinancialadvisors.com
+        </a>
+      </div>
+
+      <div class="map-footer-bottom">
+        <span>
+          © <span id="map-year"></span> MAP Financial Advisors.
+        </span>
+
+        <span class="map-footer-legal">
+          <span>Información educativa e informativa. El contenido no sustituye una asesoría personalizada.</span>
+          <a class="map-footer-privacy" href="#privacidad">
+            Privacidad
+          </a>
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+<script>
+(function () {
+  const root = document.getElementById("map-legal-page");
+
+  if (!root || root.dataset.initialized === "true") {
+    return;
+  }
+
+  root.dataset.initialized = "true";
+
+  /* =========================
+     DARK / LIGHT
+  ========================== */
+  const themeToggle = document.getElementById("map-theme-toggle");
+  const themeToggleMobile = document.getElementById("map-theme-toggle-mobile");
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("map-theme"); } catch (error) {}
+  const initialTheme = savedTheme === "light" ? "light" : "dark";
+
+  function setMapTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("map-theme", theme); } catch (error) {}
+
+    const nextIsLight = theme === "dark";
+    const icon = nextIsLight ? "☀" : "☾";
+    const label = nextIsLight ? "Light" : "Dark";
+
+    [themeToggle, themeToggleMobile].forEach(function (button) {
+      if (!button) return;
+
+      const iconEl = button.querySelector(".map-theme-icon");
+      const textEl = button.querySelector(".map-theme-text");
+
+      if (iconEl) iconEl.textContent = icon;
+      if (textEl) textEl.textContent = label;
+
+      button.setAttribute(
+        "aria-label",
+        "Cambiar a modo " + (nextIsLight ? "claro" : "oscuro")
+      );
+    });
+  }
+
+  setMapTheme(initialTheme);
+
+  [themeToggle, themeToggleMobile].forEach(function (button) {
+    if (!button) return;
+
+    button.addEventListener("click", function () {
+      const current = root.getAttribute("data-theme") || "dark";
+      setMapTheme(current === "dark" ? "light" : "dark");
+    });
+  });
+
+  /* =========================
+     MENÚ MÓVIL
+  ========================== */
+  const mobilePanel = document.getElementById("map-mobile-panel");
+  const mobileToggle = document.getElementById("map-mobile-toggle");
+  const mobileClose = document.getElementById("map-mobile-close");
+  let previousOverflow = "";
+
+  function openMenu() {
+    if (!mobilePanel || !mobileToggle || mobilePanel.classList.contains("is-open")) return;
+
+    previousOverflow = document.documentElement.style.overflow;
+    mobilePanel.classList.add("is-open");
+    mobilePanel.setAttribute("aria-hidden", "false");
+    mobileToggle.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
+    if (mobileClose) mobileClose.focus({preventScroll: true});
+  }
+
+  function closeMenu() {
+    if (!mobilePanel || !mobileToggle || !mobilePanel.classList.contains("is-open")) return;
+
+    mobileToggle.focus({preventScroll: true});
+    mobilePanel.classList.remove("is-open");
+    mobilePanel.setAttribute("aria-hidden", "true");
+    mobileToggle.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = previousOverflow;
+  }
+
+  if (mobileToggle) {
+    mobileToggle.addEventListener("click", openMenu);
+  }
+
+  if (mobileClose) {
+    mobileClose.addEventListener("click", closeMenu);
+  }
+
+  if (mobilePanel) {
+    mobilePanel.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  /* =========================
+     AÑO
+  ========================== */
+  const year = document.getElementById("map-year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+})();
+</script>
+
+</body>
+</html>
